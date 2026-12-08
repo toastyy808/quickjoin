@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Piano Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E9; --bg2:#FFEED3; --surface:#FFFFFF; --surface2:#FFF1DC;
+  --ink:#17201E; --muted:#5C6B66; --line:#E8DCC8;
+  --teal:#0E3D3A; --teal2:#14524E; --amber:#E9A426; --amber2:#FFC94A; --coral:#E85A3C; --green:#1B8A5A; --greenBg:#DFF5E9;
+  --staffLine:#C3A97B; --keyWhite:#FFFEF9; --keyBlack:#17201E; --shadow:0 18px 40px rgba(23,32,30,.12);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101817; --bg2:#0B1211; --surface:#1A2422; --surface2:#22302D;
+    --ink:#F3EDE0; --muted:#A8B8B2; --line:#2E3F3B;
+    --teal:#7ED3C6; --teal2:#A7E8DD; --amber:#F2B33D; --amber2:#FFC94A; --coral:#FF7A5C; --green:#4ADE9E; --greenBg:#17382B;
+    --staffLine:#54685E; --keyWhite:#F7F2E4; --keyBlack:#0B100F; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(900px 500px at 15% -5%, rgba(233,164,38,.22), transparent 60%), radial-gradient(700px 400px at 95% 0%, rgba(20,82,78,.14), transparent 60%), var(--bg);color:var(--ink);line-height:1.45}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:10px 14px 12px;min-height:100dvh;display:flex;flex-direction:column;gap:10px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px}
+.brandMark{width:30px;height:30px;border-radius:9px;background:var(--teal);color:#FFF6E9;display:grid;place-items:center;font-size:16px}
+@media (prefers-color-scheme: dark){.brandMark{color:#101817}}
+.micPill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.dot{width:9px;height:9px;border-radius:50%;background:#B9B0A0;flex:none}
+.dot.on{background:var(--green);box-shadow:0 0 0 5px var(--greenBg)}
+.dot.err{background:var(--coral)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero{grid-template-columns:1fr}}
+.heroCard{background:var(--teal);color:#FFF7E8;border-radius:18px;padding:14px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+@media (prefers-color-scheme: dark){.heroCard{background:#173E3A;color:#FFF7E8}}
+.heroCard::after{content:"♪  ♫  ♩";position:absolute;right:14px;top:6px;font-size:30px;opacity:.14;letter-spacing:.2em;transform:rotate(-6deg)}
+.heroCard h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1;letter-spacing:-.02em;margin:0 0 6px}
+.heroCard h1 em{color:var(--amber2);font-style:italic}
+.heroCard p{margin:0 0 10px;color:rgba(255,247,232,.86);max-width:62ch;font-size:13.5px;line-height:1.45}
+.heroBtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:9px 14px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;gap:7px;transition:transform .15s, opacity .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btnAmber{background:var(--amber);color:#1E1600}
+.btnGhost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btnTeal{background:var(--teal);color:#FFF6E9}
+@media (prefers-color-scheme: dark){.btnTeal{color:#101817}}
+.btnSoft{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btnCoral{background:var(--coral);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.sideCard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
+.sideCard h3{margin:0 0 4px;font-size:14px}
+.sideCard p{margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.4}
+.meterWrap{background:var(--surface2);border-radius:12px;padding:9px 10px}
+.meterLabel{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:5px}
+.meterFill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--amber));transition:width .08s}
+.sensRow{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.sensRow label{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sensRow label span{color:var(--ink)}
+.sensRow input[type=range]{width:100%;accent-color:var(--amber);margin:4px 0 2px;cursor:pointer}
+.sensRow p{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.midiRow{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.midiRow p{margin:5px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.midiRow .btn{padding:7px 12px;font-size:13px}
+.detectedRow{display:flex;gap:8px;margin-top:8px}
+.detectedBox{flex:1;text-align:center;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:6px}
+.detectedBox small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.detectedBox strong{font-family:"DM Mono",monospace;font-size:18px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sectionHead h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin:0;letter-spacing:-.01em;display:inline}
+.sectionHead p{margin:0;color:var(--muted);font-size:12.5px;display:inline;margin-left:8px}
+.songs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.songCard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;width:100%;color:var(--ink);transition:border-color .15s, transform .15s;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:start}
+.songCard:hover{transform:translateY(-1px)}
+.songCard.active{border-color:var(--amber);box-shadow:0 0 0 3px rgba(233,164,38,.22)}
+.songEmoji{font-size:22px;line-height:1.1;grid-row:span 2}
+.songCard h3{margin:0 0 2px;font-size:15px;letter-spacing:-.01em;line-height:1.2}
+.songCard p{margin:0 0 6px;color:var(--muted);font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:5px;flex-wrap:wrap;grid-column:2}
+.chip{font-size:11px;font-weight:800;background:var(--surface2);border:1px solid var(--line);padding:2px 7px;border-radius:999px}
+.chip.amber{background:#FFF0C2;color:#6B4A00;border-color:#F2D06B}
+@media (prefers-color-scheme: dark){.chip.amber{background:#3A2E0E;color:#FFD97A}}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0}
+.stageTop{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stageTop h3{margin:0;font-size:16px}
+.stageTop p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.progressWrap{flex:1;min-width:140px;max-width:300px}
+.progressTop{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.progressFill{height:100%;width:0%;background:var(--amber);transition:width .3s}
+.controls{display:flex;gap:6px;flex-wrap:wrap;padding:9px 14px 0;align-items:center}
+.controls .btn{padding:7px 11px;font-size:13px}
+.feedback{margin:8px 14px 0;border-radius:12px;padding:8px 11px;font-weight:700;font-size:13.5px;line-height:1.35;background:var(--surface2);border:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.feedback.good{background:var(--greenBg);border-color:var(--green)}
+.feedback.bad{background:#FDECE8;border-color:var(--coral)}
+@media (prefers-color-scheme: dark){.feedback.bad{background:#3A1E18}}
+.scoreWrap{padding:8px 14px 0}
+.score{position:relative;height:clamp(132px,20vh,160px);background:linear-gradient(180deg, var(--surface2), var(--bg));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.staffLines{position:absolute;left:0;right:0;top:34px;height:66px;background:repeating-linear-gradient(180deg, var(--staffLine) 0, var(--staffLine) 2px, transparent 2px, transparent 16px);z-index:0}
+.scoreTrack{position:absolute;left:0;top:0;height:100%;z-index:1;will-change:transform}
+.barline{position:absolute;top:34px;height:66px;width:2px;background:var(--staffLine);opacity:.55}
+.barline.final{width:3px;background:var(--muted);opacity:.9}
+.snote{position:absolute;top:0;width:44px;height:100%;color:var(--teal);transition:color .2s}
+.snote svg{position:absolute;left:0;overflow:visible}
+.snote .sname{position:absolute;left:50%;transform:translateX(-50%);font-family:"DM Mono",monospace;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.snote .slyric{position:absolute;top:118px;left:50%;transform:translateX(-50%);font-style:italic;font-size:13px;color:var(--muted);white-space:nowrap}
+.snote.current{color:var(--amber)}
+.snote.current svg{animation:notePulse 1s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(233,164,38,.45))}
+.snote.done{color:var(--green);opacity:.6}
+.snote.hit{color:var(--green);opacity:1}
+.snote.missed{color:var(--coral);opacity:.55}
+@keyframes notePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.scoreShade{position:absolute;left:0;top:0;bottom:0;width:96px;background:linear-gradient(90deg, var(--surface2) 30%, color-mix(in srgb, var(--surface2) 0%, transparent));z-index:3;pointer-events:none}
+.clef{position:absolute;left:12px;top:2px;font-size:72px;line-height:1;font-family:serif;color:var(--ink);z-index:4;pointer-events:none}
+.playhead{position:absolute;top:0;bottom:0;width:3px;background:var(--amber);z-index:5;box-shadow:0 0 12px rgba(233,164,38,.55)}
+.playhead span{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--amber);color:#221800;font-size:10px;font-weight:900;letter-spacing:.08em;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.scoreFade{position:absolute;right:0;top:0;bottom:0;width:70px;background:linear-gradient(270deg, var(--bg) 15%, color-mix(in srgb, var(--bg) 0%, transparent));z-index:3;pointer-events:none}
+.scoreMsg{position:absolute;left:110px;right:16px;bottom:8px;text-align:center;color:var(--muted);font-weight:700;font-size:13px;z-index:2;display:none}
+.scoreMsg.show{display:block}
+.currentRow{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:9px 14px 0}
+.bigNote{width:60px;height:60px;border-radius:50%;background:var(--amber);color:#221800;display:grid;place-items:center;margin:0 auto;text-align:center;flex:none}
+.bigNote strong{font-family:"DM Serif Display",serif;font-size:26px;line-height:1;display:block}
+.bigNote small{font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.prompt{text-align:center;min-width:0}
+.prompt h4{margin:0;font-size:16px;line-height:1.2}
+.prompt p{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.35}
+.lyric{font-style:italic}
+.stats{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
+.stat{text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:5px 10px;min-width:62px}
+.stat b{display:block;font-size:15px;line-height:1.1}
+.stat span{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.seq{display:flex;gap:4px;flex-wrap:wrap;padding:8px 14px 0;justify-content:center}
+.seqNote{font-family:"DM Mono",monospace;font-size:11px;font-weight:700;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1.5px solid var(--line);color:var(--muted)}
+.seqNote.done{background:var(--green);border-color:var(--green);color:#fff}
+.seqNote.current{background:var(--amber);border-color:var(--amber);color:#221800;transform:scale(1.12);box-shadow:0 4px 10px rgba(233,164,38,.4)}
+.seqNote.long{border-radius:999px;width:auto;padding:0 8px}
+.pianoWrap{padding:9px 14px 10px;margin-top:auto}
+.piano{position:relative;display:flex;height:clamp(92px,16vh,120px);border-radius:0 0 12px 12px;overflow:hidden;border:1px solid var(--line);background:#111;user-select:none;touch-action:manipulation}
+.wkey{flex:1;background:var(--keyWhite);border-right:1px solid #DDD3BC;position:relative;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.wkey:last-child{border-right:0}
+.wkey span{font-size:12px;font-weight:900;color:#6B6250;font-family:"DM Mono",monospace;pointer-events:none}
+.wkey.active,.wkey.target{background:#FFE9A8}
+.wkey.correct{background:#BFEED6 !important}
+.wkey.wrong{background:#FFD2C7 !important}
+.bkey{position:absolute;top:0;width:58%;max-width:44px;height:58%;background:var(--keyBlack);border-radius:0 0 8px 8px;transform:translateX(-50%);z-index:3;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.bkey span{color:#FFF6E9;font-size:10px;font-family:"DM Mono",monospace;pointer-events:none;opacity:.85}
+.bkey.active{background:var(--amber)}
+.bkey.correct{background:var(--green) !important}
+.keyHint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 0}
+.complete{display:none;margin:0 14px 12px;background:var(--teal);color:#FFF7E8;border-radius:16px;padding:14px;text-align:center}
+@media (prefers-color-scheme: dark){.complete{color:#FFF7E8}}
+.complete.show{display:block}
+.complete h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;margin:0 0 4px}
+.complete p{margin:0 0 10px;opacity:.9;font-size:14px}
+.stars{font-size:24px;letter-spacing:.15em;color:var(--amber2)}
+.helpDetails{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.helpDetails summary{cursor:pointer;font-weight:900;font-size:13.5px;padding:10px 0;list-style-position:inside}
+.helpDetails[open ]{padding-bottom:12px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.howCard{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.howCard b{font-size:18px}
+.howCard h3{margin:4px 0 4px;font-size:14px}
+.howCard p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.tips{padding:10px 2px 0}
+.tips h3{margin:0 0 6px;font-size:14px}
+.tips ul{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px}
+.tips li{margin:3px 0}
+footer{text-align:center;color:var(--muted);font-size:12px}
+.toggleRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toggle{font-size:12px;font-weight:800;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.toggle.on{background:var(--ink);color:var(--bg)}
+/* Fit the whole game on one screen — no scrolling to play */
+@media(max-width:760px){
+  .wrap{padding:8px 10px 10px;gap:8px}
+  .sideCard>p{display:none}
+  .sensRow p{display:none}
+  .midiRow p{display:none}
+  .songCard p{display:none}
+  .songCard{grid-template-columns:22px 1fr;padding:8px 9px}
+  .songEmoji{font-size:18px}
+  .songCard h3{font-size:13px}
+  .meta .chip:nth-child(n+2){display:none}
+  .sectionHead p{display:none}
+  .prompt p#promptHint{display:none}
+  .keyHint{display:none}
+  .currentRow{grid-template-columns:52px 1fr auto;padding:8px 10px 0}
+  .bigNote{width:50px;height:50px}
+  .bigNote strong{font-size:22px}
+  .stats{flex-direction:column;gap:4px}
+  .stat{min-width:54px;padding:3px 7px}
+  .controls .btn{padding:6px 9px;font-size:12.5px}
+  .heroCard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr}
+  .heroCard{padding:10px 14px}
+  .heroCard h1{font-size:22px;margin-bottom:8px}
+  .heroCard p{display:none}
+  .sideCard{padding:9px 11px}
+  .sensRow,.midiRow{display:none}
+  .score{height:136px}
+  .feedback{font-size:12.5px}
+}
+@media(max-height:760px){
+  .heroCard p{display:none}
+  .sideCard>p{display:none}
+  .sensRow{display:none}
+  .midiRow{display:none}
+  .score{height:132px}
+  .piano{height:98px}
+  .seq{display:none}
+  .keyHint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><div class="brandMark">🎹</div> Piano Practice</div>
+    <div class="micPill"><span class="dot" id="micDot"></span><span id="micLabel">Microphone off — tap “Start listening”</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="heroCard">
+      <h1>Play it. <em>It listens</em> &amp; cheers you on.</h1>
+      <p>Pick a song, press play, and hit each note on your real piano (or tap the keys) as it crosses the gold line. Miss one and the music carries on.</p>
+      <div class="heroBtns">
+        <button class="btn btnAmber" id="heroListenBtn">🎤 Start listening</button>
+        <a class="btn btnGhost" href="#stage">Choose a song ↓</a>
+      </div>
+    </div>
+    <div class="sideCard">
+      <h3>🎧 Listening check</h3>
+      <p>Play a note on your piano and watch it appear here. Nothing is recorded — listening happens in your browser.</p>
+      <div class="meterWrap">
+        <div class="meterLabel"><span>Mic level</span><span id="micStateText">Off</span></div>
+        <div class="meter"><div class="meterFill" id="meterFill"></div></div>
+        <div class="sensRow">
+          <label for="sensSlider">Mic sensitivity <span id="sensLabel">Normal</span></label>
+          <input type="range" id="sensSlider" min="1" max="3" step="1" value="2" aria-label="Microphone sensitivity">
+          <p>Notes not being heard? Slide it up — it listens harder for a quiet piano or one across the room.</p>
+        </div>
+        <div class="detectedRow">
+          <div class="detectedBox"><small>You played</small><strong id="detectedNote">—</strong></div>
+          <div class="detectedBox"><small>Play this</small><strong id="targetNoteBox">—</strong></div>
+        </div>
+        <div class="midiRow">
+          <button class="btn btnSoft" id="midiBtnCard" style="width:100%;justify-content:center">🎹 Connect a MIDI keyboard</button>
+          <p id="midiStatus">Have a digital piano or keyboard with USB/MIDI? Connect it — every key registers exactly, no listening guesswork.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sectionHead">
+    <div><h2>Pick your song</h2><p>Short, familiar, one hand.</p></div>
+    <span class="chip amber">★ Beginner friendly</span>
+  </div>
+  <div class="songs" id="songGrid"></div>
+
+  <section class="stage" id="stage" aria-label="Practice stage">
+    <div class="stageTop">
+      <div><h3 id="stageTitle">Hot Cross Buns</h3><p id="stageSub">One hand · C major · Music keeps flowing — hit each note on the line</p></div>
+      <div class="progressWrap">
+        <div class="progressTop"><span>Progress</span><span id="progressText">0 / 19</span></div>
+        <div class="progress"><div class="progressFill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btnAmber" id="playBtn">▶ Play — music won't stop</button>
+      <button class="btn btnTeal" id="listenBtn">🎤 Start listening</button>
+      <button class="btn btnSoft" id="midiBtn">🎹 Connect MIDI</button>
+      <button class="btn btnSoft" id="demoBtn">▶ Hear the song</button>
+      <button class="btn btnSoft" id="restartBtn">↺ Restart</button>
+      <button class="btn btnSoft" id="freeBtn">🎹 Free play</button>
+      <div class="toggleRow" style="margin-left:auto">
+        <button class="toggle on" id="namesToggle">Note names: On</button>
+        <button class="toggle" id="waitToggle">Wait for me: Off</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback"><span>👋</span><span id="feedbackText">Press <strong>▶ Play</strong> — the music starts flowing and won't stop. Play each note as it crosses the gold line. Tap <strong>Start listening</strong> to use your real piano, or tap the keys below.</span></div>
+
+    <div class="scoreWrap"><div class="score" id="score"><div class="staffLines"></div><div class="scoreTrack" id="scoreTrack"></div><div class="scoreShade"></div><div class="clef" aria-hidden="true">𝄞</div><div class="scoreFade"></div><div class="playhead" id="playhead"><span>Play</span></div><div class="scoreMsg" id="scoreMsg"></div></div></div>
+
+    <div class="currentRow">
+      <div class="bigNote"><div><strong id="bigNoteName">E</strong><small id="bigNoteSub">Play this note</small></div></div>
+      <div class="prompt"><h4 id="promptTitle">Play E on your piano</h4><p id="promptLyric" class="lyric">“Hot”</p><p id="promptHint">The music keeps flowing at tempo — play each note as it crosses the gold line, or it slips past and the song moves on.</p></div>
+      <div class="stats"><div class="stat"><b id="streakStat">0</b><span>Streak 🔥</span></div><div class="stat"><b id="scoreStat">0%</b><span>Accuracy</span></div></div>
+    </div>
+
+    <div class="seq" id="seq"></div>
+
+    <div class="pianoWrap">
+      <div class="piano" id="piano"></div>
+      <p class="keyHint">Tap the keys, use your computer keyboard (<strong>A W S E D F T G Y H U J K</strong>…), or play your real piano with listening on. Gold = the note to play.</p>
+    </div>
+
+    <div class="complete" id="completeBox">
+      <div class="stars" id="starRow">★★★</div>
+      <h3 id="completeTitle">You played the whole song!</h3>
+      <p id="completeText">Great playing.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btnAmber" id="againBtn">Play it again</button><button class="btn btnGhost" id="nextSongBtn">Try the next song →</button></div>
+    </div>
+  </section>
+
+  <details class="helpDetails">
+    <summary>How listening works &amp; tips — tap to open</summary>
+  <div class="how">
+    <div class="howCard"><b>🎤</b><h3>1. It listens</h3><p>Your browser uses the microphone to detect the pitch of each note you play. Sound is analysed on your device and never recorded. Or connect a MIDI keyboard instead — then every key press registers exactly, with no listening involved.</p></div>
+    <div class="howCard"><b>🎵</b><h3>2. Music keeps playing</h3><p>Press play and notes on a real staff stream across the screen at tempo — the song never pauses or waits. Play each note right as it crosses the gold line; if it slips past, it's marked missed and the music moves straight on. Want it to wait for you instead? Turn “Wait for me” on.</p></div>
+    <div class="howCard"><b>⭐</b><h3>3. You earn stars</h3><p>Finish the song to earn up to 3 stars based on how many notes you hit on the line. Missed notes don't stop the song — keep playing the next ones and build your streak back up.</p></div>
+  </div>
+
+  <div class="tips">
+    <h3>Getting the best listening</h3>
+    <ul>
+      <li>Put your phone or laptop near the piano, in a fairly quiet room, and play one clear note at a time.</li>
+      <li>Have a digital piano or keyboard with a USB cable? Use <strong>Connect MIDI</strong> (in the Listening check or the stage controls) — it hears the exact key you pressed, so no note is ever missed. Works best in Chrome or Edge.</li>
+      <li>If a note isn’t recognised, raise <strong>Mic sensitivity</strong> in the Listening check, play a little louder, and let the note ring for half a second.</li>
+      <li>No piano handy? Free Play and tapping the on-screen keys work for every song too.</li>
+      <li>Microphone needs a secure (https) page and your permission — if you denied it, re-allow it in your browser’s site settings.</li>
+    </ul>
+  </div>
+  </details>
+
+  <footer>Piano Practice — Hot Cross Buns · Mary Had a Little Lamb · Jingle Bells · Made for first-time players</footer>
+</div>
+
+<script>
+// ---------- Data ----------
+var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function n(name){ // e.g. "E4" -> midi
+  var m = name.match(/^([A-G]#?)(\d)$/); var base = NOTE_NAMES.indexOf(m[1]); return 12*(parseInt(m[2])+1)+base;
+}
+function midiName(midi){ return NOTE_NAMES[midi%12] + Math.floor(midi/12-1); }
+function shortName(midi){ return NOTE_NAMES[midi%12]; }
+function freq(midi){ return 440*Math.pow(2,(midi-69)/12); }
+
+var SONGS = [
+  {
+    id:'buns', title:'Hot Cross Buns', emoji:'🥐', desc:'The classic first song ever — only three notes: E, D and C. If you can play this, you can play piano.',
+    level:'Easiest · 3 notes', notesCount:'17 notes', tempo: 340,
+    seq:[
+      ['E4','Hot',1],['D4','cross',1],['C4','buns',2],
+      ['E4','Hot',1],['D4','cross',1],['C4','buns',2],
+      ['C4','One',.5],['C4','a',.5],['C4','pen-',.5],['C4','ny',.5],
+      ['D4','Two',.5],['D4','a',.5],['D4','pen-',.5],['D4','ny',.5],
+      ['E4','Hot',1],['D4','cross',1],['C4','buns',2]
+    ]
+  },
+  {
+    id:'mary', title:'Mary Had a Little Lamb', emoji:'🐑', desc:'A gentle step up — five notes and a famous tune everyone knows. Great for finding G for the first time.',
+    level:'Easy · 5 notes', notesCount:'26 notes', tempo: 320,
+    seq:[
+      ['E4','Ma-',1],['D4','ry',1],['C4','had',1],['D4','a',1],['E4','lit-',1],['E4','tle',1],['E4','lamb',2],
+      ['D4','Lit-',1],['D4','tle',1],['D4','lamb',2],
+      ['E4','Lit-',1],['G4','tle',1],['G4','lamb',2],
+      ['E4','Ma-',1],['D4','ry',1],['C4','had',1],['D4','a',1],['E4','lit-',1],['E4','tle',1],['E4','lamb',1],['E4','—',1],
+      ['D4','Lit-',1],['D4','tle',1],['E4','lamb',1],['D4','—',1],['C4','lamb',3]
+    ]
+  },
+  {
+    id:'jingle', title:'Jingle Bells', emoji:'🔔', desc:'The festive favourite — the full chorus. A few more notes, the same one-hand position, and very satisfying.',
+    level:'Easy+ · 7 notes', notesCount:'47 notes', tempo: 300,
+    seq:[
+      ['E4','Jin-',1],['E4','gle',1],['E4','bells',2],['E4','Jin-',1],['E4','gle',1],['E4','bells',2],
+      ['E4','Jin-',1],['G4','gle',1],['C4','all',1.5],['D4','the',.5],['E4','way',3],
+      ['F4','Oh',1],['F4','what',1],['F4','fun',1.5],['F4','it',.5],['F4','is',1],['E4','to',1],['E4','ride',1],
+      ['E4','In',1],['D4','a',1],['D4','one-',1],['E4','horse',1],['D4','o-',2],['G4','pen',2],
+      ['E4','Jin-',1],['E4','gle',1],['E4','bells',2],['E4','Jin-',1],['E4','gle',1],['E4','bells',2],
+      ['E4','Jin-',1],['G4','gle',1],['C4','all',1.5],['D4','the',.5],['E4','way',3],
+      ['F4','Oh',1],['F4','what',1],['F4','fun',1.5],['F4','it',.5],['F4','is',1],['E4','to',1],['E4','ride',1],
+      ['G4','In',1],['G4','a',1],['F4','one-',1],['D4','horse',1],['C4','sleigh',3]
+    ]
+  }
+];
+
+// Build seq objects
+SONGS.forEach(function(s){ s.notes = s.seq.map(function(x){ return {midi:n(x[0]), lyric:x[1], beats:x[2]}; }); });
+
+// ---------- State ----------
+var state = { songIdx:0, idx:0, attempts:0, correct:0, streak:0, bestStreak:0, free:false, showNames:true, waitMode:false, listening:false, demoPlaying:false, finished:false, playing:false };
+var audioCtx=null, masterGain=null;
+function ensureAudio(){ if(!audioCtx){ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); masterGain = audioCtx.createGain(); masterGain.gain.value=.8; masterGain.connect(audioCtx.destination);} if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+
+// Piano-ish tone
+function playTone(midi, dur){
+  ensureAudio(); var t = audioCtx.currentTime; var f = freq(midi);
+  var gain = audioCtx.createGain(); gain.connect(masterGain);
+  gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(.55,t+.015); gain.gain.exponentialRampToValueAtTime(.18,t+.35); gain.gain.exponentialRampToValueAtTime(.001,t+(dur||1.1));
+  [[1,.9,'triangle'],[2,.28,'sine'],[3,.12,'sine'],[4,.05,'sine']].forEach(function(p){ var o=audioCtx.createOscillator(); o.type=p[2]; o.frequency.value=f*p[0]; var og=audioCtx.createGain(); og.gain.value=p[1]; o.connect(og); og.connect(gain); o.start(t); o.stop(t+(dur||1.1)+.1); });
+  flashKey(midi,'active',180);
+}
+// Soft guide tone — the song itself playing quietly as its notes cross the line
+function playGuideTone(midi, dur, vol){
+  ensureAudio(); var t = audioCtx.currentTime; var f = freq(midi);
+  var gain = audioCtx.createGain(); gain.connect(masterGain);
+  var v = (typeof vol==='number')? vol : .16;
+  gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(v,t+.02); gain.gain.exponentialRampToValueAtTime(.001,t+(dur||.6));
+  var o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(gain); o.start(t); o.stop(t+(dur||.6)+.1);
+}
+
+// ---------- DOM ----------
+var $ = function(id){ return document.getElementById(id); };
+var pianoEl=$('piano'), seqEl=$('seq');
+
+// Piano: C4 (60) to C6 (84)
+var WHITE = []; for(var m=60;m<=84;m++){ if(!NOTE_NAMES[m%12].includes('#')) WHITE.push(m); }
+var keyEls={};
+function keyCenterPct(midi){
+  // returns % center across piano for any midi (white or black)
+  var wi = WHITE.indexOf(midi);
+  if(wi>=0) return (wi+0.5)/WHITE.length*100;
+  // black: sits between previous white and next white
+  var prevWhite = midi-1; var pwi = WHITE.indexOf(prevWhite); return (pwi+1)/WHITE.length*100;
+}
+function buildPiano(){
+  pianoEl.innerHTML=''; keyEls={};
+  WHITE.forEach(function(midi){
+    var d=document.createElement('div'); d.className='wkey'; d.dataset.midi=midi;
+    d.innerHTML='<span>'+(state.showNames? shortName(midi)+(Math.floor(midi/12-1)) : '')+'</span>';
+    d.addEventListener('pointerdown', function(e){ e.preventDefault(); handlePlayedNote(midi,true); });
+    pianoEl.appendChild(d); keyEls[midi]=d;
+  });
+  // black keys
+  for(var midi2=60; midi2<=84; midi2++){
+    if(!NOTE_NAMES[midi2%12].includes('#')) continue;
+    var b=document.createElement('div'); b.className='bkey'; b.dataset.midi=midi2;
+    b.style.left = keyCenterPct(midi2)+'%';
+    b.innerHTML='<span>'+(state.showNames? shortName(midi2):'')+'</span>';
+    b.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); handlePlayedNote(parseInt(this.dataset.midi),true); });
+    pianoEl.appendChild(b); keyEls[midi2]=b;
+  }
+  markTarget();
+}
+function flashKey(midi, cls, ms){ var el=keyEls[midi]; if(!el) return; el.classList.add(cls); setTimeout(function(){ el.classList.remove(cls); }, ms||250); }
+function markTarget(){
+  Object.keys(keyEls).forEach(function(k){ keyEls[k].classList.remove('target'); });
+  if(state.free || state.finished) return;
+  var song=SONGS[state.songIdx]; var cur=song.notes[state.idx]; if(!cur) return;
+  var el=keyEls[cur.midi]; if(el) el.classList.add('target');
+  // also .active styling uses gold via target class fallback
+  if(el) el.classList.add('active');
+}
+
+// Song cards
+function buildSongs(){
+  var grid=$('songGrid'); grid.innerHTML='';
+  SONGS.forEach(function(s,i){
+    var b=document.createElement('button'); b.className='songCard'+(i===state.songIdx?' active':'');
+    b.innerHTML='<div class="songEmoji">'+s.emoji+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p><div class="meta"><span class="chip amber">'+s.level+'</span><span class="chip">'+s.notesCount+'</span><span class="chip">One hand</span></div>';
+    b.addEventListener('click', function(){ selectSong(i); });
+    grid.appendChild(b);
+  });
+}
+function selectSong(i){ state.songIdx=i; resetSong(); buildSongs(); }
+var guideTimers=[];
+function clearGuide(){ guideTimers.forEach(clearTimeout); guideTimers=[]; guidePlayed={}; }
+function setPlayBtn(){
+  var b=$('playBtn'); if(!b) return;
+  if(state.playing){ b.textContent='♪ Playing — hit the notes on the line'; b.disabled=true; }
+  else if(state.finished){ b.textContent='▶ Play again — music won\'t stop'; b.disabled=false; }
+  else { b.textContent='▶ Play — music won\'t stop'; b.disabled=false; }
+}
+function resetSong(){
+  state.idx=0; state.attempts=0; state.correct=0; state.streak=0; state.bestStreak=0; state.finished=false; state.free=false; state.playing=false;
+  flowPos=null; missedIdx={}; demoIdx=-1; clearGuide(); setPlayBtn();
+  $('freeBtn').textContent='🎹 Free play'; $('completeBox').classList.remove('show');
+  updateStage(true);
+}
+function startFlow(){
+  if(state.waitMode){ setFeedback('⏸','Wait mode is on, so the music is already gliding to the next note and holding there. Turn <strong>Wait for me</strong> off, then press Play for the non-stop flow.',''); return; }
+  if(state.free){ state.free=false; $('freeBtn').textContent='🎹 Free play'; }
+  if(state.finished || state.idx>=SONGS[state.songIdx].notes.length){ resetSong(); }
+  ensureAudio();
+  state.playing=true; setPlayBtn();
+  // Schedule the song's own quiet guide tones to land exactly as each note crosses the line,
+  // so the music audibly plays along while you try to hit the notes yourself.
+  clearGuide();
+  if(!state.waitMode && flowPos!==null && noteXs.length){
+    var song=SONGS[state.songIdx]; var speed=PXB/(song.tempo*1.5); // px per ms, matches flowTick
+    song.notes.forEach(function(note,i){
+      if(i<state.idx) return;
+      var dist=(noteXs[i]-playheadX())-flowPos; if(dist<0) dist=0;
+      var id=setTimeout(function(){ if(state.playing && !guidePlayed[i]){ guidePlayed[i]=true; playGuideTone(note.midi, Math.max(.45, note.beats*song.tempo*1.5/1000*.8), state.listening? .05 : .16); } }, dist/speed);
+      guideTimers.push(id);
+    });
+  }
+  setFeedback('▶','<strong>The music is playing and won\'t stop!</strong> Hit <strong>'+midiName(SONGS[state.songIdx].notes[state.idx].midi)+'</strong> as it crosses the gold line. Miss one? Keep going — the next note is coming.','');
+  updateStage(false);
+}
+function updateStage(animateFall){
+  var song=SONGS[state.songIdx];
+  $('stageTitle').textContent = state.free ? 'Free Play' : song.title;
+  $('stageSub').textContent = state.free ? 'Play anything — every note you play is shown and heard' : 'One hand · C major · Music keeps flowing — hit each note on the line';
+  $('progressText').textContent = state.idx+' / '+song.notes.length;
+  $('progressFill').style.width = (song.notes.length? (state.idx/song.notes.length*100):0)+'%';
+  $('streakStat').textContent = state.streak;
+  $('scoreStat').textContent = state.attempts? Math.round(state.correct/state.attempts*100)+'%' : '0%';
+  // sequence pills
+  seqEl.innerHTML='';
+  song.notes.forEach(function(note,i){
+    var s=document.createElement('span'); s.className='seqNote'+(note.beats>=2?' long':'')+(i<state.idx?' done':'')+(i===state.idx && !state.free?' current':'');
+    s.textContent = state.showNames? shortName(note.midi) : '♪'; seqEl.appendChild(s);
+  });
+  if(state.free){
+    $('bigNoteName').textContent='♪'; $('bigNoteSub').textContent='Free play';
+    $('promptTitle').textContent='Play anything you like'; $('promptLyric').textContent='Tap keys or play your piano — listening still works.';
+    $('targetNoteBox').textContent='—';
+  } else if(state.finished){
+    $('bigNoteName').textContent='★'; $('bigNoteSub').textContent='Song complete';
+    $('promptTitle').textContent='You finished '+song.title+'!'; $('promptLyric').textContent='Tap “Play it again” or try the next song.';
+    $('targetNoteBox').textContent='★';
+  } else {
+    var cur=song.notes[state.idx];
+    $('bigNoteName').textContent=shortName(cur.midi); $('bigNoteSub').textContent='Play this note';
+    $('promptTitle').textContent='Play '+midiName(cur.midi)+' on your piano';
+    $('promptLyric').textContent='“'+cur.lyric+'” — note '+(state.idx+1)+' of '+song.notes.length;
+    $('targetNoteBox').textContent=midiName(cur.midi);
+  }
+  buildPianoTargetOnly();
+  renderScore();
+  if(!state.free && !state.finished && flowPos===null && noteXs.length){ flowPos=noteXs[0]-playheadX()-320; applyFlow(); }
+}
+function buildPianoTargetOnly(){
+  Object.keys(keyEls).forEach(function(k){ keyEls[k].classList.remove('active'); });
+  if(state.free||state.finished) return;
+  var cur=SONGS[state.songIdx].notes[state.idx]; if(!cur) return;
+  var el=keyEls[cur.midi]; if(el) el.classList.add('active');
+}
+
+// ---------- Flowing sheet music ----------
+var scoreEl=$('score'), scoreTrack=$('scoreTrack'), playheadEl=$('playhead'), scoreMsgEl=$('scoreMsg');
+var PXB=96; // pixels per beat
+var noteEls=[], noteXs=[], missedIdx={}, flowPos=null, flowLastTs=0, demoIdx=-1, guidePlayed={};
+var STEP_LETTERS='CDEFGAB';
+function stepOf(midi){ var nm=NOTE_NAMES[midi%12]; return (Math.floor(midi/12-1))*7 + STEP_LETTERS.indexOf(nm.charAt(0)); }
+function headY(midi){ return 98-(stepOf(midi)-stepOf(64))*8; } // E4 (64) sits on the bottom staff line, y=98 in the compact score
+function playheadX(){ return Math.round(Math.min(168, Math.max(96, scoreEl.clientWidth*0.22))); }
+function noteSVG(note, hy){
+  var beats=note.beats, hollow=beats>=2, dotted=(beats===1.5||beats===3);
+  var s='<svg width="44" height="100" viewBox="0 0 44 100" style="top:'+(hy-78)+'px" aria-hidden="true">';
+  if(note.midi===60) s+='<line x1="3" y1="78" x2="35" y2="78" stroke="currentColor" stroke-width="2"/>'; // ledger line for middle C
+  s+='<line x1="26.5" y1="74" x2="26.5" y2="24" stroke="currentColor" stroke-width="2.4"/>'; // stem up
+  if(beats===0.5) s+='<path d="M26.5 24 C 39 30, 39 43, 27 51 C 36 42, 34 32, 26.5 28 Z" fill="currentColor"/>'; // eighth-note flag
+  s+='<ellipse cx="17" cy="78" rx="10.5" ry="7.2" transform="rotate(-18 17 78)" fill="'+(hollow?'var(--surface)':'currentColor')+'" stroke="currentColor" stroke-width="2.6"/>';
+  if(dotted){ var onLine=((stepOf(note.midi)-stepOf(64))%2===0); s+='<circle cx="38" cy="'+(onLine?70:78)+'" r="3" fill="currentColor"/>'; }
+  s+='</svg>';
+  return s;
+}
+function renderScore(){
+  scoreTrack.innerHTML=''; noteEls=[]; noteXs=[];
+  scoreMsgEl.className='scoreMsg'+((state.free||state.finished)?' show':'');
+  scoreMsgEl.textContent= state.free ? 'Free play — tap any key or play your piano, the staff is yours.' : (state.finished ? '★ Song complete — nicely played!' : '');
+  if(state.free||state.finished){ applyFlow(); return; }
+  var song=SONGS[state.songIdx]; var startX=80, cum=0, total=0;
+  song.notes.forEach(function(nn){ total+=nn.beats; });
+  for(var b=4;b<total;b+=4){ var bl=document.createElement('div'); bl.className='barline'; bl.style.left=(startX+b*PXB-8)+'px'; scoreTrack.appendChild(bl); }
+  var fin=document.createElement('div'); fin.className='barline final'; fin.style.left=(startX+total*PXB-8)+'px'; scoreTrack.appendChild(fin);
+  song.notes.forEach(function(note,i){
+    var onset=startX+cum*PXB; cum+=note.beats;
+    var hy=headY(note.midi);
+    var w=document.createElement('div');
+    w.className='snote'+(missedIdx[i]?' missed':(i<state.idx?' done':''));
+    if(i===state.idx) w.classList.add('current');
+    w.style.left=onset+'px';
+    var inner=noteSVG(note, hy);
+    if(state.showNames) inner+='<div class="sname" style="top:'+(hy-70)+'px">'+shortName(note.midi)+'</div>';
+    inner+='<div class="slyric">'+note.lyric+'</div>';
+    w.innerHTML=inner;
+    scoreTrack.appendChild(w); noteEls.push(w); noteXs.push(onset+17);
+  });
+  scoreTrack.style.width=(startX+total*PXB+260)+'px';
+  applyFlow();
+}
+function refreshNoteClasses(){
+  var eff= state.demoPlaying? demoIdx : state.idx;
+  noteEls.forEach(function(el,i){
+    el.classList.toggle('done', i<eff && !missedIdx[i]);
+    el.classList.toggle('current', i===eff && !state.finished);
+  });
+}
+function applyFlow(){ if(flowPos!==null) scoreTrack.style.transform='translateX('+(-flowPos)+'px)'; }
+function flowTick(ts){
+  requestAnimationFrame(flowTick);
+  playheadEl.style.left=playheadX()+'px';
+  if(flowPos===null||state.free||state.finished) { flowLastTs=ts; return; }
+  var song=SONGS[state.songIdx];
+  var eff= state.demoPlaying? demoIdx : state.idx;
+  if(eff<0||eff>=song.notes.length||!noteXs.length){ flowLastTs=ts; return; }
+  var dt= flowLastTs? Math.min(60, ts-flowLastTs):16; flowLastTs=ts;
+  var target=noteXs[eff]-playheadX();
+  if(state.demoPlaying){
+    flowPos += (target-flowPos)*Math.min(1, dt/110);
+    if(Math.abs(target-flowPos)<0.3) flowPos=target;
+  } else if(state.waitMode){
+    // Optional wait mode: glide to the line and hold until the note is played.
+    flowPos += (target-flowPos)*Math.min(1, dt/110);
+    if(Math.abs(target-flowPos)<0.3) flowPos=target;
+  } else if(state.playing){
+    // Flow mode (default): the music never stops. It scrolls at tempo whether
+    // you hit the note or not — a note that passes the window is marked missed.
+    flowPos += (PXB/(song.tempo*1.5))*dt;
+    if(flowPos > target + PXB*1.0){ handleMiss(); return; }
+  }
+  // Not playing (and not in wait/demo): parked before the first note, ready to start.
+  applyFlow();
+}
+function handleMiss(){
+  var song=SONGS[state.songIdx]; var cur=song.notes[state.idx]; if(!cur) return;
+  missedIdx[state.idx]=true;
+  state.attempts++; state.streak=0;
+  flashKey(cur.midi,'wrong',320);
+  state.idx++;
+  if(state.idx>=song.notes.length){ finishSong(); return; }
+  setFeedback('⏭','That one slipped past — it was <strong>'+midiName(cur.midi)+'</strong>. The music didn\'t stop — next up: <strong>'+midiName(song.notes[state.idx].midi)+'</strong>, hit it on the line!','bad');
+  updateStage(false);
+}
+
+// ---------- Note handling ----------
+// A note counts if it matches the target exactly, or one octave off —
+// microphone pitch trackers commonly lock onto a piano note's strong
+// second harmonic, and the player did play the right key.
+function isMatch(played, target){ return played===target || played===target+12 || played===target-12; }
+function handlePlayedNote(midi, fromTap){
+  // When the mic is live, don't echo the note through the speakers — the mic
+  // would hear the echo and count the same note twice. Flash the key instead.
+  if(fromTap || !state.listening) playTone(midi); else flashKey(midi,'active',180);
+  $('detectedNote').textContent = midiName(midi);
+  if(state.free || state.finished){ setFeedback(fromTap?'🎹':'🎤', 'You played <strong>'+midiName(midi)+'</strong> — lovely. '+(state.free?'Free play: try a song when you’re ready.':'Tap “Play it again” to go again.'), ''); return; }
+  var song=SONGS[state.songIdx]; var cur=song.notes[state.idx]; if(!cur) return;
+  if(!state.waitMode && !state.demoPlaying){
+    if(!state.playing){ setFeedback('▶','Press <strong>▶ Play</strong> first — then the music flows and you hit each note as it crosses the line.',''); return; }
+    // Flow mode timing window: the note only counts near the gold line.
+    if(isMatch(midi,cur.midi) && noteXs.length && flowPos!==null){
+      var dist=noteXs[state.idx]-(flowPos+playheadX());
+      if(dist > PXB*1.3){ setFeedback('⏳','That\'s <strong>'+midiName(midi)+'</strong> — right note, too early! Wait for it to reach the gold line.',''); return; }
+      if(dist < -PXB*1.0){ return; }
+    }
+  }
+  state.attempts++;
+  if(isMatch(midi,cur.midi)){
+    guidePlayed[state.idx]=true;
+    state.correct++; state.streak++; state.bestStreak=Math.max(state.bestStreak, state.streak);
+    flashKey(midi,'correct',350);
+    var nel=noteEls[state.idx]; if(nel){ nel.classList.add('hit'); nel.classList.remove('current'); }
+    var praise=['Brilliant!','That’s it!','Lovely playing!','Yes — exactly right!','Beautiful!'][Math.floor(Math.random()*5)];
+    state.idx++;
+    if(state.idx>=song.notes.length){ finishSong(); return; }
+    setFeedback('✅', '<strong>'+praise+'</strong> Hit right on the line! Next coming up: <strong>'+midiName(song.notes[state.idx].midi)+'</strong> — the music keeps going.', 'good');
+    // In flow mode update instantly — the scroll must never pause for the refresh.
+    if(state.playing && !state.waitMode){ updateStage(false); } else { setTimeout(function(){ updateStage(true); }, 260); }
+  } else {
+    state.streak=0;
+    flashKey(midi,'wrong',350);
+    // gentle correction: name nearest direction
+    var hint = midi < cur.midi ? 'Try a note a little higher →' : '← Try a note a little lower';
+    setFeedback('💪', 'You played <strong>'+midiName(midi)+'</strong> — we need <strong>'+midiName(cur.midi)+'</strong>. '+hint+' No penalty, try again.', 'bad');
+    updateStatsOnly();
+  }
+}
+function updateStatsOnly(){ $('streakStat').textContent=state.streak; $('scoreStat').textContent= state.attempts? Math.round(state.correct/state.attempts*100)+'%':'0%'; }
+function setFeedback(icon, html, kind){ $('feedback').className='feedback'+(kind?' '+kind:''); $('feedback').innerHTML='<span>'+icon+'</span><span>'+html+'</span>'; }
+function finishSong(){
+  state.finished=true; state.playing=false; clearGuide(); setPlayBtn();
+  var acc = state.attempts? state.correct/state.attempts:0;
+  var stars = acc>=0.9?3:(acc>=0.7?2:1);
+  $('starRow').textContent='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
+  $('completeTitle').textContent='You played '+SONGS[state.songIdx].title+'!';
+  $('completeText').textContent='Accuracy '+Math.round(acc*100)+'% · Best streak '+state.bestStreak+' notes in a row. '+(stars===3?'Flawless-feeling playing — try the next song!': stars===2?'Great job — play it once more for 3 stars.':'You did it! One more run will feel much easier.');
+  $('completeBox').classList.add('show');
+  setFeedback('🎉','<strong>Song complete!</strong> You earned '+'★'.repeat(stars)+'. Play again or try the next song below.','good');
+  updateStage(false); $('completeBox').classList.add('show');
+  // little celebration arpeggio
+  [60,64,67,72,76,79,84].forEach(function(mm,i){ setTimeout(function(){ playTone(mm,.9); }, i*110); });
+  $('completeBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ---------- Demo playback ----------
+var demoTimers=[];
+function playDemo(){
+  if(state.demoPlaying) return; state.playing=false; clearGuide(); setPlayBtn(); ensureAudio();
+  var song=SONGS[state.songIdx]; state.demoPlaying=true; demoIdx=-1; $('demoBtn').disabled=true; $('demoBtn').textContent='♪ Playing…';
+  setFeedback('▶','Listen — this is how <strong>'+song.title+'</strong> sounds. Watch the notes flow to the line.','');
+  var t=0; var beatMs=song.tempo;
+  song.notes.forEach(function(note, ni){ (function(n, delay){ var id=setTimeout(function(){ demoIdx=ni; refreshNoteClasses(); playTone(n.midi, Math.max(.7, n.beats*beatMs/700)); flashKey(n.midi,'correct', Math.max(260,n.beats*beatMs*.8)); }, delay); demoTimers.push(id); })(note, t); t+= note.beats*beatMs; });
+  var end=setTimeout(function(){ state.demoPlaying=false; demoIdx=-1; $('demoBtn').disabled=false; $('demoBtn').textContent='▶ Hear the song'; renderScore(); setFeedback('👋','Your turn — press <strong>▶ Play</strong> and hit <strong>'+(SONGS[state.songIdx].notes[state.idx]?midiName(SONGS[state.songIdx].notes[state.idx].midi):'')+'</strong> as it crosses the line. The music won\'t stop!',''); }, t+400); demoTimers.push(end);
+}
+
+// ---------- Mic / pitch detection ----------
+var micStream=null, analyser=null, micData=null, micRAF=null, micGainNode=null;
+// Mic sensitivity: 1 Low, 2 Normal, 3 High — drives an input gain stage and
+// the loudness gate, so a quiet piano or a mic across the room still registers.
+var micSensitivity=2;
+var SENS_GAIN=[0,1,1.7,2.6];
+var SENS_GATE=[0,0.02,0.012,0.007];
+var SENS_NAMES=['','Low','Normal','High'];
+var yinArr=new Float32Array(1024);
+// YIN pitch tracker — much more reliable on a real piano than plain
+// autocorrelation: it resists octave jumps from strong harmonics and
+// returns a clarity score, so shaky frames are ignored instead of being
+// counted as notes (or swallowing the right one).
+function yinPitch(buf, sampleRate){
+  var SIZE=buf.length, rms=0;
+  for(var i=0;i<SIZE;i++){ rms+=buf[i]*buf[i]; }
+  rms=Math.sqrt(rms/SIZE);
+  $('meterFill').style.width=Math.min(100, rms*320)+'%';
+  if(rms<SENS_GATE[micSensitivity]) return null;
+  var minLag=Math.max(2, Math.floor(sampleRate/1200));
+  var maxLag=Math.min(Math.floor(sampleRate/60), SIZE-2);
+  var W=SIZE-maxLag;
+  if(yinArr.length<maxLag+1) yinArr=new Float32Array(maxLag+1);
+  var yin=yinArr;
+  yin[0]=1;
+  var running=0;
+  for(var lag=1; lag<=maxLag; lag++){
+    var sum=0;
+    for(var j=0;j<W;j++){ var d=buf[j]-buf[j+lag]; sum+=d*d; }
+    running+=sum;
+    yin[lag]= running>0 ? sum*lag/running : 1;
+  }
+  // First dip below the clarity threshold, taken to its local minimum;
+  // if none dips, fall back to the clearest minimum in range.
+  var best=-1, l2=minLag;
+  while(l2<=maxLag){
+    if(yin[l2]<0.15){
+      while(l2+1<=maxLag && yin[l2+1]<yin[l2]) l2++;
+      best=l2; break;
+    }
+    l2++;
+  }
+  if(best<0){
+    var minV=1e9;
+    for(var l3=minLag;l3<=maxLag;l3++){ if(yin[l3]<minV){ minV=yin[l3]; best=l3; } }
+    if(minV>0.25) return null; // too unclear to trust — better silent than wrong
+  }
+  // Parabolic interpolation for sub-sample pitch accuracy
+  var shift=0, x1=(best>0? yin[best-1]:yin[best]), x2=yin[best], x3=(best+1<=maxLag? yin[best+1]:yin[best]);
+  var den=x1+x3-2*x2; if(den!==0) shift=(x1-x3)/(2*den);
+  return { freq: sampleRate/(best+shift), clarity: 1-x2, rms: rms };
+}
+function freqToMidi(f){ return Math.round(69+12*Math.log2(f/440)); }
+async function toggleListening(){
+  if(state.listening){ stopListening(); return; }
+  try{
+    ensureAudio();
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+    var src = audioCtx.createMediaStreamSource(micStream);
+    micGainNode = audioCtx.createGain(); micGainNode.gain.value=SENS_GAIN[micSensitivity];
+    analyser = audioCtx.createAnalyser(); analyser.fftSize=4096;
+    src.connect(micGainNode); micGainNode.connect(analyser);
+    micData = new Float32Array(analyser.fftSize);
+    heldMidi=null; candMidi=null; candCount=0; candLastTs=0; heldRms=0; lastOnsetTs=0; lastClearTs=0;
+    state.listening=true;
+    $('micDot').className='dot on'; $('micLabel').textContent='Listening — play your piano'; $('micStateText').textContent='Live';
+    $('listenBtn').textContent='⏹ Stop listening'; $('heroListenBtn').textContent='⏹ Stop listening';
+    setFeedback('🎤','<strong>Listening!</strong> Press ▶ Play and play each gold note on your piano as it crosses the line — the music won\'t wait, so keep with it! If a note doesn\'t register, raise <strong>Mic sensitivity</strong> in the Listening check above.','good');
+    loopMic();
+  }catch(e){
+    $('micDot').className='dot err'; $('micLabel').textContent='Microphone blocked or unavailable'; $('micStateText').textContent='Blocked';
+    setFeedback('🎤','Microphone didn’t start — your browser may have blocked it, or no mic was found. You can still play by <strong>tapping the keys</strong>, and re-allow the mic in your browser’s site settings to try listening again.','bad');
+  }
+}
+function stopListening(){
+  state.listening=false; if(micRAF) cancelAnimationFrame(micRAF);
+  if(micStream){ micStream.getTracks().forEach(function(t){ t.stop(); }); micStream=null; }
+  $('micDot').className='dot'; $('micLabel').textContent='Microphone off — tap “Start listening”'; $('micStateText').textContent='Off'; $('meterFill').style.width='0%';
+  $('listenBtn').textContent='🎤 Start listening'; $('heroListenBtn').textContent='🎤 Start listening';
+  setFeedback('👋','Listening stopped. Tap the keys to keep playing, or start listening again any time.','');
+}
+// Onset tracking: a note counts when a clear pitch first appears
+// (2 agreeing frames, or one very clear frame), so a ringing note never
+// re-fires and detector flicker never counts. Unclear frames — the noisy
+// attack transient of a fresh key strike — no longer wipe the candidate
+// being confirmed; they only let it expire if nothing clear follows.
+// The same key struck again is caught by its attack spike, louder than
+// the fading ring, so fast repeated notes (the C-C-C-C in Hot Cross
+// Buns) all register.
+var heldMidi=null, candMidi=null, candCount=0, candLastTs=0, lastClearTs=0, heldRms=0, lastOnsetTs=0;
+function loopMic(){
+  if(!state.listening) return;
+  analyser.getFloatTimeDomainData(micData);
+  var res=yinPitch(micData, audioCtx.sampleRate);
+  var now=performance.now();
+  var fired=false;
+  if(res && res.clarity>=0.6){
+    var midi=freqToMidi(res.freq);
+    if(midi>=48 && midi<=90){
+      lastClearTs=now;
+      if(midi!==candMidi){ candMidi=midi; candCount=1; candLastTs=now; } else { candCount++; candLastTs=now; }
+      if(candMidi===midi && (candCount>=2 || res.clarity>=0.92)){
+        if(heldMidi!==midi){
+          heldMidi=midi; heldRms=res.rms; lastOnsetTs=now; fired=true;
+          // If MIDI just delivered this exact note, the mic hearing the
+          // keyboard's own speakers must not count it a second time.
+          if(!(lastMidiEvent.midi===midi && now-lastMidiEvent.ts<200)) handlePlayedNote(midi,false);
+        } else if(now-lastOnsetTs>120 && res.rms>heldRms*1.55){
+          heldRms=res.rms; lastOnsetTs=now; fired=true;
+          if(!(lastMidiEvent.midi===midi && now-lastMidiEvent.ts<200)) handlePlayedNote(midi,false);
+        }
+      }
+      if(heldMidi===midi && !fired) heldRms=Math.max(res.rms, heldRms*0.94);
+    }
+  } else {
+    // Unclear frame: keep the candidate alive briefly — a real note's
+    // attack is full of these — and only let go once it goes stale.
+    if(now-candLastTs>130){ candMidi=null; candCount=0; }
+    if(now-lastClearTs>110) heldMidi=null; // note released or faded — ready for the next one
+  }
+  micRAF=requestAnimationFrame(loopMic);
+}
+
+// ---------- MIDI keyboard ----------
+// Web MIDI delivers the exact note number the moment a key is pressed —
+// no pitch guessing, no missed notes. Works with USB digital pianos and
+// MIDI keyboards (best in Chrome/Edge; Safari 16.4+ also supports it).
+// lastMidiEvent lets the mic loop ignore the keyboard's own speakers so
+// a MIDI note is never counted twice when both inputs are live.
+var midiAccess=null, lastMidiEvent={midi:-1, ts:0};
+function setMidiUI(statusText, btnText){
+  var st=$('midiStatus'); if(st) st.textContent=statusText;
+  var b1=$('midiBtn'), b2=$('midiBtnCard');
+  if(b1) b1.textContent=btnText; if(b2) b2.textContent=btnText;
+}
+function attachMidiInput(input){
+  input.onmidimessage=function(e){
+    var cmd=e.data[0]&0xF0, note=e.data[1], vel=e.data.length>2?e.data[2]:0;
+    if(cmd===0x90 && vel>0){ lastMidiEvent={midi:note, ts:performance.now()}; handlePlayedNote(note,true); }
+  };
+}
+function scanMidi(announce){
+  if(!midiAccess) return;
+  var names=[];
+  midiAccess.inputs.forEach(function(input){ attachMidiInput(input); if(input.state==='connected') names.push(input.name||'MIDI keyboard'); });
+  if(names.length){
+    setMidiUI('Connected: '+names.join(', ')+' — play a key and it registers instantly, exactly the note you pressed.', '🎹 MIDI connected ✓');
+    if(announce) setFeedback('🎹','<strong>MIDI connected — '+names[0]+'.</strong> Every key you press now registers exactly. Press ▶ Play and hit the notes on the line!','good');
+  } else {
+    setMidiUI('MIDI access is on, but no keyboard is plugged in yet. Connect your piano or keyboard by USB and it will appear here automatically.', '🎹 MIDI on — plug in a keyboard');
+  }
+}
+async function connectMidi(){
+  if(!navigator.requestMIDIAccess){
+    setMidiUI('This browser doesn’t support MIDI connections. Try Chrome or Edge on a computer — or keep using the microphone.', '🎹 Connect a MIDI keyboard');
+    setFeedback('🎹','MIDI isn’t supported in this browser — the microphone still works, or try <strong>Chrome / Edge</strong> for MIDI.','bad');
+    return;
+  }
+  if(midiAccess){ scanMidi(true); return; }
+  try{
+    midiAccess=await navigator.requestMIDIAccess();
+    midiAccess.onstatechange=function(){ scanMidi(false); };
+    scanMidi(true);
+  }catch(e){
+    setMidiUI('MIDI access was blocked. Allow it in your browser’s site settings, or keep playing with the microphone.', '🎹 Connect a MIDI keyboard');
+    setFeedback('🎹','MIDI access didn’t start — you can still play with the <strong>microphone</strong> or by tapping the keys.','bad');
+  }
+}
+
+// ---------- Wiring ----------
+$('playBtn').addEventListener('click', startFlow);
+$('listenBtn').addEventListener('click', toggleListening);
+$('midiBtn').addEventListener('click', connectMidi);
+$('midiBtnCard').addEventListener('click', connectMidi);
+$('heroListenBtn').addEventListener('click', function(){ toggleListening(); });
+$('demoBtn').addEventListener('click', playDemo);
+$('restartBtn').addEventListener('click', function(){ demoTimers.forEach(clearTimeout); demoTimers=[]; state.demoPlaying=false; $('demoBtn').disabled=false; $('demoBtn').textContent='▶ Hear the song'; resetSong(); setFeedback('↺','Fresh start — press <strong>▶ Play</strong> and hit <strong>'+midiName(SONGS[state.songIdx].notes[0].midi)+'</strong> as it crosses the line.',''); });
+$('freeBtn').addEventListener('click', function(){ state.playing=false; clearGuide(); setPlayBtn(); state.free=!state.free; state.finished=false; $('completeBox').classList.remove('show'); this.textContent= state.free?'🎵 Back to songs':'🎹 Free play'; setFeedback('🎹', state.free?'Free play — tap any key or play your piano. Listening still names every note.':'Back to <strong>'+SONGS[state.songIdx].title+'</strong> — press ▶ Play and hit the notes on the line.',''); updateStage(true); });
+$('againBtn').addEventListener('click', function(){ resetSong(); setFeedback('↺','Once more — press <strong>▶ Play</strong> and hit <strong>'+midiName(SONGS[state.songIdx].notes[0].midi)+'</strong> on the line to begin.',''); });
+$('nextSongBtn').addEventListener('click', function(){ selectSong((state.songIdx+1)%SONGS.length); });
+$('namesToggle').addEventListener('click', function(){ state.showNames=!state.showNames; this.textContent='Note names: '+(state.showNames?'On':'Off'); this.classList.toggle('on', state.showNames); buildPiano(); updateStage(false); });
+$('waitToggle').addEventListener('click', function(){ state.waitMode=!state.waitMode; this.textContent='Wait for me: '+(state.waitMode?'On':'Off'); this.classList.toggle('on', state.waitMode); $('promptHint').textContent= state.waitMode?'The music pauses with the next note on the line until you get it right.':'The music keeps flowing at tempo — play each note as it crosses the gold line, or it slips past and the song moves on.'; if(state.waitMode){ state.playing=false; clearGuide(); setPlayBtn(); setFeedback('⏸','Wait mode on — the music will glide to the next note and hold there until you play it. Turn it off for the non-stop flow.',''); } else { state.playing=false; setPlayBtn(); if(flowPos!==null && noteXs.length && !state.finished && !state.free){ var tgt=noteXs[state.idx]-playheadX()-320; if(flowPos>tgt) flowPos=tgt; } setFeedback('▶','Flow mode — press <strong>▶ Play</strong> and the music won\'t stop. Hit each note on the line!',''); } });
+
+$('sensSlider').addEventListener('input', function(){ micSensitivity=parseInt(this.value,10); $('sensLabel').textContent=SENS_NAMES[micSensitivity]; if(micGainNode) micGainNode.gain.value=SENS_GAIN[micSensitivity]; });
+
+// Computer keyboard: A=C4 ... 
+var KEYMAP={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75,';':76};
+document.addEventListener('keydown', function(e){ if(e.repeat) return; var midi=KEYMAP[e.key.toLowerCase()]; if(midi) handlePlayedNote(midi,true); });
+
+// Init
+buildSongs(); buildPiano(); resetSong();
+requestAnimationFrame(flowTick);
+</script>
+</body>
+</html>
