@@ -169,60 +169,113 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   .td-side .opt{padding:.3rem .6rem}
   .td-side .shop button{padding:.35rem .55rem}
 }
-/* ---- Chapter 6 : Doomspire Climb ---- */
+/* ---- Chapter 6 : Doomspire Climb — Spire-style overhaul ---- */
 #view-ch6.on{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
-.spire-shell{border-color:#6d4c2f}
-.spire-arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#2b2340 0%,#3a2b3f 55%,#241d2e 100%);color:#f3ead8;padding:8px}
-@media (prefers-color-scheme: light){.spire-arena{background:linear-gradient(180deg,#4a3a5e 0%,#5d4250 55%,#33283f 100%)}}
-.spire-enemies{display:flex;gap:8px;justify-content:center;align-items:stretch;flex-wrap:wrap;min-height:118px}
-.enemy-card{background:rgba(0,0,0,.35);border:2px solid #8a7a5c;border-radius:12px;padding:8px 10px;min-width:128px;max-width:190px;flex:1 1 128px;text-align:center;cursor:default;position:relative}
-.enemy-card.targetable{cursor:pointer;border-color:var(--gold)}
-.enemy-card.targetable:hover{outline:3px solid var(--gold)}
-.enemy-card.dead{opacity:.35}
-.enemy-card .eart{font-size:2rem;line-height:1.1}
-.enemy-card .ename{font-weight:800;font-size:.92rem}
-.enemy-card .ehp{font-weight:800;font-size:.85rem}
-.enemy-card .intent{display:inline-block;background:#00000066;border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:800;margin-top:3px}
-.enemy-card .estat{font-size:.74rem;opacity:.9}
-.hpbar{height:8px;background:#00000088;border-radius:4px;overflow:hidden;margin:4px 0}
-.hpbar i{display:block;height:100%;background:#c0392b}
-.hpbar.block i{background:#5b8fd6}
-.enemy-card.hitflash{animation:spHit .35s}
-@keyframes spHit{0%{transform:translateX(0)}25%{transform:translateX(-5px);filter:brightness(1.8)}50%{transform:translateX(5px)}100%{transform:translateX(0)}}
-.spire-mid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
-.spire-player{background:rgba(0,0,0,.35);border:2px solid #8a7a5c;border-radius:12px;padding:6px 12px;font-weight:800;font-size:.9rem}
-.spire-player.blockflash{animation:spBlock .35s}
-@keyframes spBlock{0%{box-shadow:0 0 0 0 #5b8fd6}100%{box-shadow:0 0 0 12px transparent}}
-.spire-log{flex:1 1 200px;font-size:.78rem;line-height:1.35;max-height:3.2em;overflow:hidden;opacity:.95}
-.spire-hand{display:flex;gap:7px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:4px 2px 2px;min-height:132px}
-.play-card{width:118px;min-height:128px;border-radius:12px;border:2px solid #8a7a5c;background:linear-gradient(180deg,#fdf6e0,#f3e3bb);color:#2b2118;padding:7px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.play-card:hover:not(:disabled){transform:translateY(-6px)}
-.play-card:disabled{opacity:.55;cursor:not-allowed}
-.play-card .cost{position:absolute;top:-7px;left:-7px;width:26px;height:26px;border-radius:50%;background:#2e6da8;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-size:.95rem}
-.play-card .cname{font-weight:800;font-size:.86rem;line-height:1.15;padding-left:14px}
-.play-card .ctype{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
-.play-card .cdesc{font-size:.74rem;line-height:1.3;flex:1}
-.play-card .crar{font-size:.68rem;font-weight:800}
-.play-card.r-rare{border-color:#b8860b;background:linear-gradient(180deg,#fff3c4,#f7d774)}
-.play-card.r-uncommon{border-color:#2e6da8}
-.play-card.t-power{border-color:#7d3c98}
-.play-card.pending{outline:3px solid var(--gold);transform:translateY(-8px)}
-.play-card.upg .cname::after{content:" +";color:#2f6b3a}
-.spire-piles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:.78rem;font-weight:800}
-.spire-piles .pile{background:rgba(0,0,0,.4);border:1.5px solid #8a7a5c;border-radius:999px;padding:.15rem .6rem}
+.spire-shell{border-color:#3b2a4a;background:#14101f}
+.spire-arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;color:#f3ead8;padding:6px 8px 8px;background:#1a1426}
+.spire-arena[data-act="1"]{background:radial-gradient(120% 90% at 50% 0%,#3d5a3a 0%,#24382e 42%,#171423 100%)}
+.spire-arena[data-act="2"]{background:radial-gradient(120% 90% at 50% 0%,#4b2e6b 0%,#2e1e4a 45%,#171423 100%)}
+.spire-arena[data-act="3"]{background:radial-gradient(120% 90% at 50% 0%,#6b2323 0%,#3d1626 48%,#120e1a 100%)}
+.spire-arena::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.22) 118px 122px),linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55));}
+.spire-enemies{position:relative;z-index:1;min-height:0}
+.combat-stage{position:relative;display:flex;align-items:flex-end;gap:6px;padding:26px 4px 2px;min-height:196px}
+.combat-stage::after{content:"";position:absolute;left:4%;right:4%;bottom:2px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+.stage-side{flex:0 0 118px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.stage-vs{flex:0 0 22px;align-self:center;text-align:center;font-family:Georgia,serif;font-weight:900;font-size:.8rem;color:#e8c96a;text-shadow:0 2px 8px #000;z-index:1}
+.stage-foes{flex:1;display:flex;gap:8px;justify-content:center;align-items:flex-end;flex-wrap:nowrap;min-width:0;z-index:1}
+.fighter{position:relative;display:flex;flex-direction:column;align-items:center;width:118px;max-width:32vw;text-align:center}
+.fighter.is-boss{width:148px}.fighter.is-elite{width:132px}
+.fighter-model{position:relative;width:92px;height:108px;display:flex;align-items:flex-end;justify-content:center;animation:spIdle 2.8s ease-in-out infinite}
+.fighter.is-boss .fighter-model{width:118px;height:132px}.fighter.is-elite .fighter-model{width:104px;height:120px}
+.fighter-model svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.fighter-shadow{width:74px;height:12px;border-radius:50%;background:rgba(0,0,0,.5);margin-top:-6px;filter:blur(2px)}
+.fighter-hero .fighter-model{width:100px;height:118px}
+@keyframes spIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.fighter.lunge-r .fighter-model{animation:spLungeR .38s ease}
+.fighter.lunge-l .fighter-model{animation:spLungeL .38s ease}
+@keyframes spLungeR{30%{transform:translateX(22px) rotate(2deg)}}
+@keyframes spLungeL{30%{transform:translateX(-22px) rotate(-2deg)}}
+.fighter.hitflash .fighter-model{animation:spHitShake .38s ease}
+@keyframes spHitShake{0%{filter:brightness(2.2) saturate(.4)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}100%{filter:none}}
+.fighter.dead{opacity:0;transform:translateY(14px) scale(.92);transition:all .6s ease;pointer-events:none}
+.fighter.targetable{cursor:pointer}.fighter.targetable .fighter-model{outline:2px dashed #ffd94d;outline-offset:4px;border-radius:12px}
+.fighter.targetable:hover .fighter-model{outline-style:solid;transform:scale(1.04)}
+.intent-bubble{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8dc;color:#1c1626;border:2px solid #1c1626;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.35);z-index:3}
+.intent-bubble.danger{background:#ffd9d2;border-color:#7a1f16;color:#5c140d}
+.fighter-plate{width:100%;margin-top:2px;background:rgba(8,6,14,.78);border:1.5px solid rgba(232,201,106,.55);border-radius:10px;padding:4px 6px 5px}
+.fighter-plate .fname{font-weight:900;font-size:.76rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpbar{height:9px;background:#0a0810;border:1px solid rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:3px 0 2px;position:relative}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#e23b2e,#ff7a4d);transition:width .35s ease}
+.hpbar.hero i{background:linear-gradient(90deg,#2fbf71,#8be26a)}
+.fighter-plate .fhp{font-size:.7rem;font-weight:800;line-height:1}
+.fstatus{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:3px;min-height:16px}
+.fstatus .st{font-size:.62rem;font-weight:900;background:#2b2140;border:1px solid #6b5a8f;border-radius:99px;padding:0 5px;line-height:1.5}
+.fstatus .st.venom{background:#274a1e;border-color:#6ab04c;color:#c8f7a8}.fstatus .st.blockst{background:#1d3a5f;border-color:#5b8fd6;color:#cfe6ff}
+.float-dmg{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.05rem;color:#ffd94d;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.6);animation:spFloat 0.9s ease forwards;pointer-events:none;z-index:5}
+@keyframes spFloat{to{transform:translate(-50%,-28px);opacity:0}}
+.shield-flare{position:absolute;inset:6px 8px auto;height:92px;border:3px solid #7ec3ff;border-radius:50%;opacity:0;pointer-events:none}
+.fighter.shielded .shield-flare{animation:spShield .5s ease}
+@keyframes spShield{0%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.12)}}
+.stage-empty{width:100%;text-align:center;padding:14px 6px;position:relative;z-index:1}
+.stage-empty .tower-art{width:110px;margin:0 auto}
+.spire-mid{position:relative;z-index:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}
+.spire-player{background:rgba(8,6,14,.78);border:1.5px solid rgba(232,201,106,.55);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.82rem}
+.spire-player.blockflash{animation:spBlock .4s}
+@keyframes spBlock{0%{box-shadow:0 0 0 0 #5b8fd6}100%{box-shadow:0 0 0 14px transparent}}
+.spire-log{flex:1 1 180px;font-size:.74rem;line-height:1.35;max-height:2.7em;overflow:hidden;opacity:.95;background:rgba(0,0,0,.28);border-radius:8px;padding:3px 8px}
+.energy-row{display:flex;gap:4px;align-items:center}
+.energy-orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3ff,#2e6da8 65%,#173f66);border:2px solid #dbeeff;color:#fff;font-size:.68rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.energy-orb.spent{filter:grayscale(1);opacity:.35}
+.spire-hand{position:relative;z-index:1;display:flex;gap:7px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:8px 2px 2px;min-height:126px}
+.play-card{width:116px;min-height:126px;border-radius:12px;border:3px solid #8a7a5c;background:linear-gradient(180deg,#fffaf0,#f3e3bb);color:#2b2118;padding:16px 8px 7px;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;box-shadow:0 4px 10px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease}
+.play-card:hover:not(:disabled){transform:translateY(-10px) scale(1.03);box-shadow:0 12px 20px rgba(0,0,0,.5);z-index:2}
+.play-card:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
+.play-card .cost{position:absolute;top:-9px;left:-9px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3ff,#2e6da8 65%,#173f66);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:2}
+.play-card .cname{font-weight:900;font-size:.84rem;line-height:1.12;text-align:center}
+.play-card .ctype{display:block;text-align:center;font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#2b2118;color:#f3e3bb;border-radius:99px;padding:1px 6px;margin:1px auto}
+.play-card.t-attack .ctype{background:#8f2318}.play-card.t-skill .ctype{background:#1d4e79}.play-card.t-power .ctype{background:#5b2a86}
+.play-card .cdesc{font-size:.73rem;line-height:1.3;flex:1;text-align:center}
+.play-card .crar{font-size:.64rem;font-weight:900;text-align:center;text-transform:uppercase;letter-spacing:.06em}
+.play-card.r-common{border-color:#9a8d76}.play-card.r-starter{border-color:#7a7264}
+.play-card.r-uncommon{border-color:#2e7fc2;box-shadow:0 4px 10px rgba(46,127,194,.45)}
+.play-card.r-rare{border-color:#e0aa3e;background:linear-gradient(180deg,#fff6cf,#f7d774);box-shadow:0 4px 14px rgba(224,170,62,.55)}
+.play-card.upg{border-color:#c98f1b}.play-card.upg .cname{color:#7a4d00}.play-card.upg .cname::after{content:" +";color:#2f6b3a}
+.play-card.pending{outline:3px solid #ffd94d;transform:translateY(-12px)}
+.play-card.fly{animation:spCardFly .32s ease}
+@keyframes spCardFly{40%{transform:translateY(-34px) scale(1.08) rotate(-2deg);opacity:.85}}
+.spire-piles{position:relative;z-index:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;font-size:.74rem;font-weight:800}
+.spire-piles .pile{background:rgba(8,6,14,.8);border:1.5px solid rgba(232,201,106,.4);border-radius:999px;padding:.12rem .55rem}
 .potion-btn{background:#5d2f6e!important;border-color:#a06bb5!important;color:#fff!important}
-.map-floor{display:flex;gap:8px;align-items:center;margin:7px 0}
-.map-floor .flab{flex:0 0 58px;font-size:.75rem;font-weight:800;color:var(--ink2)}
-.map-nodes{display:flex;gap:7px;flex-wrap:wrap}
-.map-node{min-width:86px;text-align:center;font-size:.82rem;padding:.4rem .5rem}
-.map-node.cur{outline:3px solid var(--green)}
-.map-node.avail{border-color:var(--gold);background:var(--gold-bg)}
-.map-node.done{opacity:.5}
+/* --- Spire map --- */
+#spMapPanel{width:min(680px,calc(100% - 12px))!important;max-height:calc(100% - 12px);display:none;flex-direction:column}
+#spMapPanel.open{display:flex}
+.spire-map-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem;font-weight:800}
+.spire-map-viewport{flex:1;min-height:0;overflow:auto;border-radius:12px;border:2px solid #6d4c2f;background:linear-gradient(180deg,#efe3c2,#e2cfa0);position:relative;-webkit-overflow-scrolling:touch}
+.spire-map-viewport.act2{background:linear-gradient(180deg,#ddd0ee,#b9a3d6)}
+.spire-map-viewport.act3{background:linear-gradient(180deg,#eec9c2,#c99a92)}
+.spire-map-canvas{position:relative;width:560px;height:760px;margin:0 auto}
+.spire-map-canvas svg.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spire-map-canvas svg.paths path{fill:none;stroke:#7a6248;stroke-width:3;stroke-dasharray:7 6;opacity:.55}
+.spire-map-canvas svg.paths path.traveled{stroke:#2f6b3a;stroke-width:4.5;stroke-dasharray:none;opacity:.95}
+.spire-map-canvas svg.paths path.reachable{stroke:#b8860b;opacity:.95}
+.map-node-btn{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #5c4630;background:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:2;box-shadow:0 3px 8px rgba(60,40,10,.35)}
+.map-node-btn .nico{width:26px;height:26px;line-height:0}.map-node-btn .nico svg{width:100%;height:100%}
+.map-node-btn .nlab{font-size:.5rem;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:#4a351c}
+.map-node-btn.is-boss{width:66px;height:66px;border-color:#7a1f16;background:#ffe3dc}
+.map-node-btn.is-elite{border-color:#4a2a6b;background:#efe6ff}
+.map-node-btn.done{opacity:.55;border-color:#2f6b3a}
+.map-node-btn.cur{border-color:#2f6b3a;box-shadow:0 0 0 4px rgba(47,107,58,.35),0 3px 8px rgba(60,40,10,.35)}
+.map-node-btn.avail{border-color:#e0aa3e;background:#fff3c4;animation:spNodePulse 1.4s ease-in-out infinite;cursor:pointer}
+@keyframes spNodePulse{0%,100%{box-shadow:0 0 0 0 rgba(224,170,62,.55)}50%{box-shadow:0 0 0 9px rgba(224,170,62,0)}}
+.map-node-btn.dim{opacity:.38;filter:grayscale(.6)}
+.map-node-btn:disabled{cursor:default}
+.map-you{position:absolute;top:-11px;right:-11px;background:#2f6b3a;color:#fff;font-size:.55rem;font-weight:900;border-radius:99px;padding:1px 6px;border:2px solid #fff;z-index:3}
+.map-legend{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:.72rem;font-weight:700;margin-top:6px}
 .spire-relic{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem;font-size:.8rem;font-weight:700;margin:2px}
-.decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:8px 0}
-.decklist .dc{border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--card);font-size:.84rem;text-align:left;width:100%}
-@media(max-width:560px){.play-card{width:104px;min-height:118px}.spire-enemies{min-height:104px}.enemy-card{min-width:104px}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}.play-card:hover:not(:disabled){transform:none}.enemy-card.hitflash,.spire-player.blockflash{animation:none}}
+.decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:8px 0}
+#spPickPanel,#spDeckPanel,#spHelpPanel,#spTutorialPanel{border:3px solid #6d4c2f!important;box-shadow:0 14px 40px rgba(0,0,0,.5)!important}
+@media(max-width:560px){.play-card{width:102px;min-height:116px}.fighter{width:96px}.fighter-model{width:76px;height:92px}.stage-side{flex-basis:92px}.fighter-hero .fighter-model{width:84px;height:100px}.combat-stage{min-height:176px;padding-top:22px}.spire-map-canvas{width:500px;height:700px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.play-card:hover:not(:disabled){transform:none}.fighter-model,.map-node-btn.avail{animation:none!important}}
 </style>
 </head>
 <body>
@@ -485,10 +538,11 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
           <div class="spire-hand" id="spHand"></div>
         </div>
 
-        <div class="game-overlay" id="spMapPanel" role="dialog" aria-label="Spire map" style="width:min(560px,calc(100% - 16px))">
-          <div class="overlay-head"><h3>🗺️ The Doomspire — Act <span id="spMapAct">1</span></h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button></div>
-          <p class="small" style="margin:0">⚔️ Battle · 💀 Elite · 🏕️ Rest · 🛒 Shop · 💰 Treasure · ❓ Mystery · 👑 Boss. Tap a glowing node to climb.</p>
+        <div class="game-overlay" id="spMapPanel" role="dialog" aria-label="Spire map">
+          <div class="overlay-head"><h3>🗺️ The Doomspire</h3><span class="spacer"></span><button id="spMapDeckBtn">🃏 Deck / Relics</button><button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button></div>
+          <div class="spire-map-head"><span id="spMapTitle">Act 1 — Floor 1/12</span><span>·</span><span>Dashed lines show where each room leads. Glowing rooms are your next step.</span></div>
           <div id="spMapBody"></div>
+          <div class="map-legend"><span>⚔️ Battle</span><span>💀 Elite</span><span>🔥 Rest</span><span>🛒 Shop</span><span>💰 Treasure</span><span>❓ Mystery</span><span>👑 Boss</span></div>
           <div class="row" style="margin-top:8px"><button id="spAbandon">Abandon run</button><span class="small" id="spMetaLine"></span></div>
         </div>
 
@@ -511,7 +565,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
             <p><strong>Combat:</strong> you get 3 energy and draw 5 cards each turn. Cards cost energy. Block (🛡️) soaks damage and resets at the start of your turn. The number above each enemy is its <em>intent</em> — what it will do when you end your turn. Statuses: <strong>Might</strong> adds damage to attacks, <strong>Frail</strong> cuts Block gained by 25%, <strong>Exposed</strong> makes its owner take 50% more damage, <strong>Venom</strong> deals damage at the start of a turn and then fades.</p>
             <p><strong>Knowledge Surge:</strong> every battle starts with a question from your selected pool (2 for elites and bosses). Correct = +1 energy on turn 1 and +1 Focus. Spend 3 Focus any time in combat to draw 2 cards. Wrong answers cost nothing.</p>
             <p><strong>Between fights:</strong> battles pay gold and offer 1 of 3 new cards (or skip). Elites drop relics. Rest sites heal 30% or upgrade a card (a + card is stronger). Shops sell cards, relics, and potions, and will remove a card for 75g. Treasure is free loot. Mystery events are choices with real tradeoffs.</p>
-            <p><strong>Keys:</strong> 1–9 play a hand card, E or Enter ends the turn, Esc closes panels. Attacks that need a target: click the card (or press its number), then click the enemy.</p>
+            <p><strong>Keys:</strong> 1–9 play a hand card, E or Enter ends the turn, Esc closes panels. Attacks that need a target: click the card (or press its number), then click the enemy's character model on the stage. On the map, follow the dashed lines — glowing nodes are the rooms you can enter next.</p>
             <p><strong>Winning:</strong> beat the Act 3 boss to win the run and unlock Spire Level +1 — a harder climb with tougher enemies and better rewards, stacking as high as you can go.</p>
           </div>
         </div>
@@ -1814,6 +1868,29 @@ window.addEventListener("keydown",function(e){
 var spUid=1,spRun=null,spC=null,spSoundOn=true,spAudio=null;
 var spMeta={runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false};
 var spLogLines=[];
+/* --- SVG character models (inline, no external images) --- */
+function spHeroSVG(){return '<svg viewBox="0 0 100 120" role="img" aria-label="Knight scholar hero"><ellipse cx="50" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.35)"/><path d="M28 62 L18 96 L34 100 L40 72 Z" fill="#31456b"/><path d="M72 62 L82 96 L66 100 L60 72 Z" fill="#31456b"/><path d="M32 34 Q50 26 68 34 L72 74 Q50 82 28 74 Z" fill="#3f6fb5" stroke="#1d2f4d" stroke-width="3"/><path d="M50 30 L50 78" stroke="#e8c96a" stroke-width="3"/><rect x="44" y="46" width="12" height="14" rx="2" fill="#f3e3bb" stroke="#7a5b1e" stroke-width="2"/><circle cx="50" cy="20" r="14" fill="#f2c79b" stroke="#7a4a21" stroke-width="2"/><path d="M36 18 Q38 4 50 4 Q62 4 64 18 L58 18 Q56 10 50 10 Q44 10 42 18 Z" fill="#8a8f98" stroke="#4b5563" stroke-width="2"/><path d="M64 14 L84 8 L86 14 L66 20 Z" fill="#c0392b"/><path d="M70 38 L94 58 L88 66 L62 50 Z" fill="#d9d9d9" stroke="#6b7280" stroke-width="2"/><path d="M60 48 L22 62 L28 84 L62 72 Z" fill="#b8860b" stroke="#6d4c00" stroke-width="3"/><path d="M42 60 L42 76 M34 68 L50 68" stroke="#fff3c4" stroke-width="3"/></svg>'}
+var SP_ENEMY_ART={
+ cultist:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.35)"/><path d="M30 108 L36 52 Q50 42 64 52 L70 108 Z" fill="#5b2a86" stroke="#2e1547" stroke-width="3"/><circle cx="50" cy="34" r="16" fill="#2b2140"/><circle cx="44" cy="34" r="3" fill="#ffd94d"/><circle cx="56" cy="34" r="3" fill="#ffd94d"/><path d="M38 62 Q50 56 62 62" stroke="#ffd94d" stroke-width="3" fill="none"/><rect x="46" y="72" width="8" height="22" fill="#ffd94d"/></svg>'},
+ jawworm:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="32" ry="5" fill="rgba(0,0,0,.35)"/><path d="M14 92 Q10 62 34 54 Q30 34 52 30 Q80 28 84 52 Q96 66 84 88 Q70 106 44 104 Q20 102 14 92Z" fill="#c98a4b" stroke="#6d3f16" stroke-width="3"/><circle cx="62" cy="48" r="5" fill="#1c1626"/><path d="M58 66 L66 58 L72 68 L80 58 L84 72 L62 76Z" fill="#fff" stroke="#6d3f16" stroke-width="2"/><path d="M22 84 Q40 76 58 84" stroke="#6d3f16" stroke-width="3" fill="none"/></svg>'},
+ louse:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="108" rx="30" ry="5" fill="rgba(0,0,0,.35)"/><ellipse cx="50" cy="76" rx="32" ry="28" fill="#7a4a8f" stroke="#3d214f" stroke-width="3"/><ellipse cx="50" cy="62" rx="22" ry="16" fill="#9b6bb5"/><circle cx="40" cy="58" r="4" fill="#fff"/><circle cx="60" cy="58" r="4" fill="#fff"/><circle cx="40" cy="58" r="2" fill="#111"/><circle cx="60" cy="58" r="2" fill="#111"/><path d="M20 84 L8 98 M80 84 L92 98 M28 98 L20 110 M72 98 L80 110" stroke="#3d214f" stroke-width="4" stroke-linecap="round"/></svg>'},
+ slime:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="34" ry="5" fill="rgba(0,0,0,.35)"/><path d="M16 104 Q14 62 34 50 Q38 30 54 30 Q76 32 82 58 Q88 82 84 104 Z" fill="#57c84d" fill-opacity=".88" stroke="#1e6b1a" stroke-width="3"/><circle cx="40" cy="66" r="5" fill="#123d10"/><circle cx="62" cy="66" r="5" fill="#123d10"/><path d="M42 84 Q51 90 60 84" stroke="#123d10" stroke-width="3" fill="none"/><circle cx="34" cy="48" r="7" fill="#bff5b8" fill-opacity=".7"/><circle cx="68" cy="44" r="4" fill="#bff5b8" fill-opacity=".7"/></svg>'},
+ gremlin:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="28" ry="5" fill="rgba(0,0,0,.35)"/><path d="M34 52 L14 38 L24 66Z M66 52 L86 38 L76 66Z" fill="#3f7d3a" stroke="#1e4d1a" stroke-width="3"/><circle cx="50" cy="56" r="24" fill="#57a84d" stroke="#1e4d1a" stroke-width="3"/><circle cx="41" cy="52" r="4" fill="#fff"/><circle cx="59" cy="52" r="4" fill="#fff"/><circle cx="41" cy="52" r="2" fill="#111"/><circle cx="59" cy="52" r="2" fill="#111"/><path d="M38 70 Q50 78 62 70" stroke="#1e4d1a" stroke-width="3" fill="none"/><path d="M36 78 L30 106 M64 78 L70 106" stroke="#1e4d1a" stroke-width="5" stroke-linecap="round"/></svg>'},
+ chosen:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.35)"/><path d="M32 108 L36 48 L64 48 L68 108Z" fill="#23232e" stroke="#000" stroke-width="3"/><circle cx="50" cy="32" r="15" fill="#e8e0d0" stroke="#555" stroke-width="2"/><path d="M38 28 L62 28 L58 44 L42 44Z" fill="#111"/><circle cx="44" cy="34" r="2.5" fill="#ff4d4d"/><circle cx="56" cy="34" r="2.5" fill="#ff4d4d"/><path d="M68 52 L88 74" stroke="#d9d9d9" stroke-width="5" stroke-linecap="round"/></svg>'},
+ byrd:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="26" ry="5" fill="rgba(0,0,0,.35)"/><path d="M50 28 L86 52 L62 62 L84 84 L54 78 L50 98 L46 78 L16 84 L38 62 L14 52Z" fill="#4aa3c7" stroke="#174a63" stroke-width="3"/><circle cx="50" cy="44" r="13" fill="#d9f2ff" stroke="#174a63" stroke-width="2"/><path d="M50 48 L64 54 L50 58Z" fill="#e0aa3e"/><circle cx="46" cy="42" r="2.5" fill="#111"/><circle cx="54" cy="42" r="2.5" fill="#111"/></svg>'},
+ snakeplant:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.35)"/><path d="M28 108 L34 78 L66 78 L72 108Z" fill="#8a4b2a" stroke="#4a2410" stroke-width="3"/><path d="M50 78 Q44 44 30 34 M50 78 Q52 38 50 22 M50 78 Q58 44 72 36" stroke="#2f7d32" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="28" cy="30" r="10" fill="#57a84d" stroke="#1e4d1a" stroke-width="2"/><circle cx="50" cy="18" r="11" fill="#57a84d" stroke="#1e4d1a" stroke-width="2"/><circle cx="74" cy="32" r="10" fill="#57a84d" stroke="#1e4d1a" stroke-width="2"/><circle cx="28" cy="30" r="2" fill="#111"/><circle cx="50" cy="18" r="2" fill="#111"/><circle cx="74" cy="32" r="2" fill="#111"/></svg>'},
+ snecko:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="32" ry="5" fill="rgba(0,0,0,.35)"/><path d="M18 104 Q40 92 30 74 Q22 56 44 52 Q70 48 66 30 Q64 16 80 18" fill="none" stroke="#6b8f3a" stroke-width="13" stroke-linecap="round"/><circle cx="80" cy="20" r="13" fill="#86b04c" stroke="#3d5a1e" stroke-width="3"/><circle cx="76" cy="18" r="3" fill="#111"/><path d="M88 24 L98 28 M88 20 L97 16" stroke="#c0392b" stroke-width="2"/></svg>'},
+ mugger:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.35)"/><path d="M34 108 L38 54 L62 54 L66 108Z" fill="#3a3f4a" stroke="#111827" stroke-width="3"/><circle cx="50" cy="36" r="15" fill="#f2c79b" stroke="#111827" stroke-width="2"/><rect x="35" y="30" width="30" height="9" fill="#111827"/><circle cx="44" cy="35" r="2" fill="#fff"/><circle cx="56" cy="35" r="2" fill="#fff"/><rect x="62" y="66" width="20" height="16" rx="3" fill="#b8860b" stroke="#6d4c00" stroke-width="2"/><text x="72" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#fff3c4">$</text></svg>'},
+ darkling:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="28" ry="5" fill="rgba(0,0,0,.3)"/><circle cx="50" cy="62" r="34" fill="#1c1830" stroke="#6b5a8f" stroke-width="3"/><circle cx="38" cy="56" r="5" fill="#c9b8ff"/><circle cx="62" cy="56" r="5" fill="#c9b8ff"/><circle cx="50" cy="74" r="4" fill="#8f7ad6"/><path d="M28 40 Q50 22 72 40" stroke="#6b5a8f" stroke-width="4" fill="none"/></svg>'},
+ orbwalker:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.35)"/><path d="M36 108 L42 62 L58 62 L64 108Z" fill="#4a2a6b" stroke="#241238" stroke-width="3"/><circle cx="50" cy="38" r="20" fill="#7ec3ff" fill-opacity=".55" stroke="#bfe3ff" stroke-width="3"/><circle cx="50" cy="38" r="9" fill="#e8f6ff"/><path d="M30 84 L14 96 M70 84 L86 96" stroke="#241238" stroke-width="5" stroke-linecap="round"/></svg>'},
+ transient:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="26" ry="5" fill="rgba(0,0,0,.25)"/><path d="M30 108 L34 44 Q50 30 66 44 L70 108 L60 96 L52 108 L44 94 L36 108Z" fill="#e8ecf2" fill-opacity=".75" stroke="#9aa3b2" stroke-width="3"/><circle cx="41" cy="52" r="4" fill="#2b3242"/><circle cx="59" cy="52" r="4" fill="#2b3242"/><ellipse cx="50" cy="68" rx="6" ry="9" fill="#2b3242"/></svg>'},
+ maw:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="34" ry="5" fill="rgba(0,0,0,.35)"/><ellipse cx="50" cy="66" rx="36" ry="42" fill="#8f3a5b" stroke="#4a1226" stroke-width="3"/><ellipse cx="50" cy="70" rx="24" ry="28" fill="#2b0a16"/><path d="M30 52 L36 64 L42 52 L48 64 L54 52 L60 64 L66 52 L70 64" fill="#fff"/><path d="M32 88 L38 78 L44 88 L50 78 L56 88 L62 78 L68 88" fill="#fff"/><circle cx="36" cy="34" r="4" fill="#ffd94d"/><circle cx="64" cy="34" r="4" fill="#ffd94d"/></svg>'},
+ guardian:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="34" ry="5" fill="rgba(0,0,0,.4)"/><rect x="24" y="34" width="52" height="66" rx="10" fill="#8a8f98" stroke="#3f444d" stroke-width="4"/><rect x="34" y="14" width="32" height="26" rx="6" fill="#9aa0a8" stroke="#3f444d" stroke-width="3"/><circle cx="43" cy="27" r="3" fill="#ffd94d"/><circle cx="57" cy="27" r="3" fill="#ffd94d"/><path d="M32 58 L68 58 M32 74 L68 74" stroke="#3f444d" stroke-width="3"/><path d="M24 52 L8 72 M76 52 L92 72" stroke="#3f444d" stroke-width="8" stroke-linecap="round"/></svg>'},
+ champ:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.4)"/><path d="M30 108 L34 50 L66 50 L70 108Z" fill="#b8860b" stroke="#6d4c00" stroke-width="3"/><circle cx="50" cy="32" r="15" fill="#f2c79b" stroke="#6d4c00" stroke-width="2"/><path d="M34 22 L38 8 L46 18 L50 6 L54 18 L62 8 L66 22Z" fill="#ffd94d" stroke="#b8860b" stroke-width="2"/><circle cx="50" cy="68" r="10" fill="#ffd94d" stroke="#6d4c00" stroke-width="2"/><text x="50" y="73" text-anchor="middle" font-size="12" font-weight="900" fill="#6d4c00">1</text><path d="M34 56 L14 66 M66 56 L86 66" stroke="#6d4c00" stroke-width="6" stroke-linecap="round"/></svg>'},
+ timeeater:function(){return '<svg viewBox="0 0 100 120"><ellipse cx="50" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.4)"/><path d="M32 16 L68 16 L56 58 L68 104 L32 104 L44 58Z" fill="#3a2b5e" stroke="#ffd94d" stroke-width="3"/><path d="M40 28 L60 28 L52 52 L48 52Z M40 92 L60 92 L52 68 L48 68Z" fill="#e8c96a"/><circle cx="50" cy="60" r="4" fill="#fff"/><circle cx="38" cy="10" r="3" fill="#c9b8ff"/><circle cx="62" cy="10" r="3" fill="#c9b8ff"/></svg>'}
+};
+function spEnemySVG(e){var f=SP_ENEMY_ART[e.defId];return f?f():'<svg viewBox="0 0 100 120"><circle cx="50" cy="60" r="34" fill="#555"/><text x="50" y="68" text-anchor="middle" font-size="28">'+esc(e.art||"?")+'</text></svg>'}
+function spNodeIconSVG(type){var inner={battle:'<path d="M8 22 L22 8 M22 22 L8 8" stroke="#8f2318" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="22" r="2" fill="#8f2318"/><circle cx="22" cy="22" r="2" fill="#8f2318"/>',elite:'<circle cx="15" cy="14" r="8" fill="#4a2a6b"/><circle cx="12" cy="13" r="2" fill="#fff"/><circle cx="18" cy="13" r="2" fill="#fff"/><path d="M9 6 L6 1 M21 6 L24 1" stroke="#4a2a6b" stroke-width="3" stroke-linecap="round"/>',rest:'<path d="M6 24 L15 10 L24 24Z" fill="#b85c1e"/><path d="M11 24 Q15 16 19 24" fill="#ffd94d"/><path d="M5 26 L25 26" stroke="#5c3a1e" stroke-width="3" stroke-linecap="round"/>',shop:'<circle cx="15" cy="15" r="10" fill="#e0aa3e" stroke="#7a4d00" stroke-width="2"/><text x="15" y="20" text-anchor="middle" font-size="13" font-weight="900" fill="#fff8dc">$</text>',treasure:'<rect x="4" y="11" width="22" height="13" rx="2" fill="#8a4b2a" stroke="#4a2410" stroke-width="2"/><path d="M4 14 Q15 4 26 14" fill="#b8860b" stroke="#4a2410" stroke-width="2"/><rect x="12" y="14" width="6" height="7" fill="#ffd94d"/>',mystery:'<text x="15" y="23" text-anchor="middle" font-size="22" font-weight="900" fill="#2e6da8">?</text>',boss:'<path d="M5 22 L4 8 L11 14 L15 5 L19 14 L26 8 L25 22Z" fill="#c0392b" stroke="#7a1f16" stroke-width="1.5"/><rect x="5" y="22" width="20" height="3" fill="#7a1f16"/>'}[type]||'';return '<svg viewBox="0 0 30 30">'+inner+'</svg>'}
 function spLog(m){spLogLines.unshift(m);if(spLogLines.length>5)spLogLines.pop();var el=document.getElementById("spLog");if(el)el.innerHTML=spLogLines.map(esc).join("<br>")}
 function spMsg(m){document.getElementById("spMsg").textContent=m}
 function spBeep(kind){
@@ -1841,7 +1918,7 @@ function spDmg(c,t,base,upg,upBase,hits){
     if(spHasRelic("pen_nib")&&(c.attacksPlayed+1)%10===0)d*=2;
     if(t.status.exposed>0)d=Math.floor(d*1.5);
     var blocked=Math.min(t.block,d);t.block-=blocked;d-=blocked;
-    t.hp-=d;c.lastHitId=t.id;
+    t.hp-=d;c.lastHitId=t.id;c.lastHitDmg=d+blocked;
     spLog("Hit "+t.name+" for "+(d+blocked)+(blocked?" ("+blocked+" blocked)":"")+".");
     if(t.hp<=0)spKillEnemy(c,t);
   }
@@ -2141,25 +2218,21 @@ function spCardButton(inst,cb,price){
 /* ---------- Map UI ---------- */
 function spOpenMap(){
   if(!spRun)return;
-  document.getElementById("spMapAct").textContent=spRun.act;
+  var title=document.getElementById("spMapTitle");if(title)title.textContent="Act "+spRun.act+" — Floor "+Math.min(12,spRun.floor+1)+"/12 · "+(spRun.act===1?"The Overgrowth":spRun.act===2?"The City": "The Beyond");
   var body=document.getElementById("spMapBody");body.innerHTML="";
   var avail=spAvailableNodes();
-  for(var f=11;f>=0;f--){
-    var row=document.createElement("div");row.className="map-floor";
-    var lab=document.createElement("span");lab.className="flab";lab.textContent="Floor "+(f+1);row.appendChild(lab);
-    var nodes=document.createElement("div");nodes.className="map-nodes";
-    spRun.map[f].forEach(function(node){
-      var b=document.createElement("button");b.className="map-node";
-      var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;
-      if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");
-      b.innerHTML=NODE_ART[node.type]+"<br>"+NODE_NAME[node.type]+(isCur?"<br><strong>(you)</strong>":"");
-      b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;
-      b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});
-      nodes.appendChild(b);
-    });
-    row.appendChild(nodes);body.appendChild(row);
-  }
+  var W=560,H=760,padX=70,topY=52,rowGap=(H-110)/11;
+  function nodeXY(node){var floorNodes=spRun.map[node.floor];var n=floorNodes.length;var idx=floorNodes.indexOf(node);var spread=n===1?0:(n===2?150:190);var cx=W/2;var x=n===1?cx:cx-spread/2+(spread/(n-1))*idx;var y=topY+(11-node.floor)*rowGap;return{x:x,y:y}}
+  var traveled={};if(spRun.currentNodeId){var cn=spNodeById(spRun.currentNodeId);/* mark done->done links */}
+  var viewport=document.createElement("div");viewport.className="spire-map-viewport"+(spRun.act===2?" act2":spRun.act===3?" act3":"");
+  var canvas=document.createElement("div");canvas.className="spire-map-canvas";
+  var svgNS="http://www.w3.org/2000/svg";var svg=document.createElementNS(svgNS,"svg");svg.setAttribute("class","paths");svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  for(var f=0;f<11;f++){spRun.map[f].forEach(function(node){node.next.forEach(function(ni){var target=spRun.map[f+1][ni];if(!target)return;var a=nodeXY(node),b=nodeXY(target);var p=document.createElementNS(svgNS,"path");var my=(a.y+b.y)/2;p.setAttribute("d","M "+a.x+" "+a.y+" C "+a.x+" "+my+", "+b.x+" "+my+", "+b.x+" "+b.y);var isTrav=node.done&&target.done;var isReach=node.done&&avail.indexOf(target)>=0||(!spRun.currentNodeId&&node.floor===0&&avail.indexOf(target)>=0);if(isTrav)p.setAttribute("class","traveled");else if(avail.indexOf(target)>=0&&(node.done||!spRun.currentNodeId))p.setAttribute("class","reachable");svg.appendChild(p)})})}
+  canvas.appendChild(svg);
+  for(var f2=0;f2<12;f2++){spRun.map[f2].forEach(function(node){var pos=nodeXY(node);var b=document.createElement("button");b.className="map-node-btn"+(node.type==="boss"?" is-boss":"")+(node.type==="elite"?" is-elite":"");var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");if(!isAvail&&!isCur&&!node.done)b.classList.add("dim");b.style.left=pos.x+"px";b.style.top=pos.y+"px";b.title=NODE_NAME[node.type]+" — Floor "+(node.floor+1);b.setAttribute("aria-label",NODE_NAME[node.type]+" floor "+(node.floor+1));b.innerHTML="<span class='nico'>"+spNodeIconSVG(node.type)+"</span><span class='nlab'>"+NODE_NAME[node.type]+"</span>"+(isCur?"<span class='map-you'>YOU</span>":"");b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});canvas.appendChild(b)})}
+  viewport.appendChild(canvas);body.appendChild(viewport);
   spSyncSpire();spOpenOverlay("spMapPanel");
+  setTimeout(function(){var cur=viewport.querySelector(".map-node-btn.cur")||viewport.querySelector(".map-node-btn.avail");if(cur)viewport.scrollTop=Math.max(0,cur.offsetTop-viewport.clientHeight*0.55)},30);
 }
 function spCompleteNode(node){
   node.done=true;spRun.currentNodeId=node.id;spRun.floor=node.floor+1;spRun.stats.floors++;spRun.score+=5;
@@ -2266,25 +2339,31 @@ function spStartTurn(){
   spRenderArena();spSyncSpire();
 }
 function spRenderArena(){
+  var arena=document.getElementById("spArena");if(arena&&spRun)arena.setAttribute("data-act",String(spRun.act));
   var box=document.getElementById("spEnemies");box.innerHTML="";
   var pb=document.getElementById("spPlayerBox");
-  if(!spRun){box.innerHTML="<p style='text-align:center;width:100%'>Press <strong>New Run</strong> below to begin the climb.</p>";pb.textContent="🧙 No run";document.getElementById("spPiles").innerHTML="";document.getElementById("spHand").innerHTML="";return}
+  if(!spRun){box.innerHTML="<div class='stage-empty'><p style='text-align:center;width:100%'>Press <strong>New Run</strong> below to begin the climb.</p></div>";pb.textContent="⚔️ No run";document.getElementById("spPiles").innerHTML="";document.getElementById("spHand").innerHTML="";return}
   if(!spC){
-    box.innerHTML="<div style='text-align:center;width:100%;padding:10px'><div style='font-size:2.6rem'>🗼</div><p style='font-weight:700;margin:4px 0'>Act "+spRun.act+" — "+(spRun.currentNodeId?"climbing…":"at the foot of the Spire")+"</p><p style='font-size:.85rem;opacity:.9;margin:2px 0'>HP "+spRun.hp+"/"+spRun.maxHp+" · "+spRun.deck.length+" cards · Relics: "+(spRun.relics.length?spRun.relics.map(function(r){return RELIC_DEFS[r].art}).join(" "):"none yet")+"</p><button class='primary' id='spOpenMapBtn2'>🗺️ Open the map</button></div>";
+    box.innerHTML="<div class='stage-empty'><div class='tower-art'>"+spHeroSVG()+"</div><p style='font-weight:800;margin:4px 0'>Act "+spRun.act+" — "+(spRun.currentNodeId?"climbing…":"at the foot of the Spire")+"</p><p style='font-size:.85rem;opacity:.9;margin:2px 0'>HP "+spRun.hp+"/"+spRun.maxHp+" · "+spRun.deck.length+" cards · Relics: "+(spRun.relics.length?spRun.relics.map(function(r){return RELIC_DEFS[r].art}).join(" "):"none yet")+"</p><button class='primary' id='spOpenMapBtn2'>🗺️ Open the map</button></div>";
     var b2=document.getElementById("spOpenMapBtn2");if(b2)b2.addEventListener("click",function(){spOpenMap()});
-    pb.textContent="🧙 You · "+spRun.hp+"/"+spRun.maxHp+" HP";
+    pb.innerHTML="⚔️ Knight Scholar · ❤️ "+spRun.hp+"/"+spRun.maxHp+" HP";
     document.getElementById("spPiles").innerHTML="";document.getElementById("spHand").innerHTML="";
     return;
   }
   var c=spC;
+  var stage=document.createElement("div");stage.className="combat-stage";
+  /* Hero fighter */
+  var hero=document.createElement("div");hero.className="fighter fighter-hero"+(c.heroHit?" hitflash":"")+(c.heroLunge?" lunge-r":"")+(c.block>0?" shielded":"");
+  var heroSt=[];if(c.playerStatus.might)heroSt.push("<span class='st'>💪 Might "+c.playerStatus.might+"</span>");if(c.playerStatus.frail)heroSt.push("<span class='st'>🌀 Frail "+c.playerStatus.frail+"</span>");if(c.playerStatus.exposed)heroSt.push("<span class='st'>👁 Exposed "+c.playerStatus.exposed+"</span>");if(c.playerStatus.venom)heroSt.push("<span class='st venom'>☠ Venom "+c.playerStatus.venom+"</span>");if(c.block)heroSt.push("<span class='st blockst'>🛡 Block "+c.block+"</span>");
+  hero.innerHTML="<div class='fighter-model'>"+spHeroSVG()+"<span class='shield-flare'></span>"+(c.heroDmg?"<span class='float-dmg'>-"+c.heroDmg+"</span>":"")+"</div><div class='fighter-shadow'></div><div class='fighter-plate'><div class='fname'>Knight Scholar</div><div class='hpbar hero'><i style='width:"+Math.max(0,100*spRun.hp/spRun.maxHp)+"%'></i></div><div class='fhp'>❤️ "+Math.max(0,spRun.hp)+"/"+spRun.maxHp+(c.block?" · 🛡️ "+c.block:"")+"</div><div class='fstatus'>"+heroSt.join("")+"</div></div>";
+  stage.appendChild(hero);
+  var vs=document.createElement("div");vs.className="stage-vs";vs.textContent="VS";stage.appendChild(vs);
+  var foes=document.createElement("div");foes.className="stage-foes";
   c.enemies.forEach(function(e,idx){
-    var d=document.createElement("div");d.className="enemy-card"+(e.hp<=0?" dead":"")+(((c.pending>=0||c.pendingPotion!=null)&&e.hp>0)?" targetable":"")+(c.lastHitId===e.id?" hitflash":"");
-    var st=[];if(e.status.might)st.push("Might "+e.status.might);if(e.status.exposed)st.push("Exposed "+e.status.exposed);if(e.status.frail)st.push("Frail "+e.status.frail);if(e.status.venom)st.push("Venom "+e.status.venom);
-    d.innerHTML="<div class='eart'>"+e.art+"</div><div class='ename'>"+esc(e.name)+(e.isBoss?" 👑":"")+"</div>"+
-      "<div class='hpbar'><i style='width:"+Math.max(0,100*e.hp/e.maxHp)+"%'></i></div>"+
-      "<div class='ehp'>"+Math.max(0,e.hp)+"/"+e.maxHp+(e.block?" · 🛡️ "+e.block:"")+"</div>"+
-      (e.hp>0?"<span class='intent'>"+esc(e.intent?e.intent.desc:"")+"</span>":"<div class='estat'>Defeated</div>")+
-      (st.length?"<div class='estat'>"+esc(st.join(" · "))+"</div>":"");
+    var d=document.createElement("div");d.className="fighter"+(e.isBoss?" is-boss":c.type==="elite"?" is-elite":"")+(e.hp<=0?" dead":"")+(((c.pending>=0||c.pendingPotion!=null)&&e.hp>0)?" targetable":"")+(c.lastHitId===e.id?" hitflash":"")+(e.block>0?" shielded":"");
+    var st=[];if(e.block)st.push("<span class='st blockst'>🛡 "+e.block+"</span>");if(e.status.might)st.push("<span class='st'>💪 "+e.status.might+"</span>");if(e.status.exposed)st.push("<span class='st'>👁 "+e.status.exposed+"</span>");if(e.status.frail)st.push("<span class='st'>🌀 "+e.status.frail+"</span>");if(e.status.venom)st.push("<span class='st venom'>☠ "+e.status.venom+"</span>");
+    var intentDanger=e.intent&&e.intent.kind==="attack";
+    d.innerHTML=(e.hp>0?"<span class='intent-bubble"+(intentDanger?" danger":"")+"'>"+esc(e.intent?e.intent.desc:"")+"</span>":"")+"<div class='fighter-model'>"+spEnemySVG(e)+"<span class='shield-flare'></span>"+(c.lastHitId===e.id&&c.lastHitDmg?"<span class='float-dmg'>-"+c.lastHitDmg+"</span>":"")+"</div><div class='fighter-shadow'></div><div class='fighter-plate'><div class='fname'>"+esc(e.name)+(e.isBoss?" 👑":"")+"</div><div class='hpbar'><i style='width:"+Math.max(0,100*e.hp/e.maxHp)+"%'></i></div><div class='fhp'>"+Math.max(0,e.hp)+"/"+e.maxHp+(e.hp<=0?" · Defeated":"")+"</div><div class='fstatus'>"+st.join("")+"</div></div>";
     if(e.hp>0&&(c.pending>=0||c.pendingPotion!=null))d.addEventListener("click",function(){
       if(c.pendingPotion!=null){
         var pi=c.pendingPotion,pid=spRun.potions[pi];c.pendingPotion=null;
@@ -2295,24 +2374,28 @@ function spRenderArena(){
       }
       spPlayCard(c.pending,idx);
     });
-    box.appendChild(d);
+    foes.appendChild(d);
   });
-  c.lastHitId=null;
+  stage.appendChild(foes);box.appendChild(stage);
+  var hitId=c.lastHitId;c.lastHitId=null;
   var pst=[];if(c.playerStatus.might)pst.push("Might "+c.playerStatus.might);if(c.playerStatus.frail)pst.push("Frail "+c.playerStatus.frail);if(c.playerStatus.exposed)pst.push("Exposed "+c.playerStatus.exposed);if(c.playerStatus.venom)pst.push("Venom "+c.playerStatus.venom);
   var pw=Object.keys(c.powers).map(function(k){return k==="demonForm"?"Demon Form":k==="barricade"?"Barricade":k==="juggernaut"?"Juggernaut":"Corruption"});
-  pb.innerHTML="🧙 You · ❤️ "+spRun.hp+"/"+spRun.maxHp+" · ⚡ "+c.energy+" · 🛡️ "+c.block+(pst.length?" · "+esc(pst.join(" · ")):"")+(pw.length?"<br>⚡ Powers: "+esc(pw.join(", ")):"");
+  var orbs="";for(var oi=0;oi<Math.max(3,c.energy);oi++)orbs+="<span class='energy-orb"+(oi<c.energy?"":" spent")+"'>"+(oi<c.energy?"⚡":"·")+"</span>";
+  pb.innerHTML="<span class='energy-row'>"+orbs+"<span>Energy "+c.energy+" · 🛡️ "+c.block+" Block</span></span>"+(pst.length?"<span> · "+esc(pst.join(" · "))+"</span>":"")+(pw.length?"<br>⚡ Powers: "+esc(pw.join(", ")):"");
   if(c.blockFlash){pb.classList.remove("blockflash");void pb.offsetWidth;pb.classList.add("blockflash");c.blockFlash=false}
-  document.getElementById("spPiles").innerHTML="<span class='pile'>Draw "+c.draw.length+"</span><span class='pile'>Discard "+c.discard.length+"</span><span class='pile'>Exhaust "+c.exhaust.length+"</span><span class='pile'>Turn "+c.turn+"</span>"+(c.pending>=0?"<span class='pile' style='background:#7a5b12'>Pick a target enemy above!</span>":"");
+  document.getElementById("spPiles").innerHTML="<span class='pile'>🂠 Draw "+c.draw.length+"</span><span class='pile'>Discard "+c.discard.length+"</span><span class='pile'>Exhaust "+c.exhaust.length+"</span><span class='pile'>Turn "+c.turn+"</span>"+(c.pending>=0?"<span class='pile' style='background:#7a5b12;color:#fff'>👆 Pick a target enemy!</span>":"");
   var hand=document.getElementById("spHand");hand.innerHTML="";
   c.hand.forEach(function(inst,idx){
     var def=CARD_DEFS[inst.id];var cost=spCardCost(c,inst);
     var b=spCardButton(inst,function(){spTryPlayCard(idx)});
+    b.classList.add("t-"+def.type);
     b.querySelector(".cost").textContent=cost;
     if(idx===c.pending)b.classList.add("pending");
     if(cost>c.energy)b.disabled=true;
     var key=document.createElement("span");key.style.cssText="position:absolute;bottom:4px;right:7px;font-size:.68rem;font-weight:800;opacity:.6";key.textContent=(idx+1);b.appendChild(key);
     hand.appendChild(b);
   });
+  c.heroHit=false;c.heroLunge=false;c.heroDmg=0;c.lastHitDmg=0;
 }
 function spTryPlayCard(idx){
   var c=spC;if(!c||c.over||c.quizActive)return;
@@ -2331,6 +2414,7 @@ function spPlayCard(idx,targetIdx){
   var target=targetIdx>=0?c.enemies[targetIdx]:null;
   if(def.target==="enemy"&&(!target||target.hp<=0))target=spAliveEnemies(c)[0]||null;
   c.energy-=cost;c.pending=-1;c._playing=inst;
+  if(def.type==="attack")c.heroLunge=true;
   c.hand.splice(idx,1);
   spBeep(def.type==="attack"?"hit":"play");
   spLog("Played "+def.name+(inst.upgraded?"+":"")+".");
@@ -2585,6 +2669,7 @@ function spRenderDeck(){
 }
 document.getElementById("spMapBtn").addEventListener("click",function(){if(spRun&&!spC)spOpenMap();else if(spC)spMsg("Finish this fight first — the map waits.");this.blur()});
 document.getElementById("spDeckBtn").addEventListener("click",function(){spRenderDeck();toggleGameOverlay("spDeckPanel",this);this.blur()});
+var spMapDeckBtnEl=document.getElementById("spMapDeckBtn");if(spMapDeckBtnEl)spMapDeckBtnEl.addEventListener("click",function(){spRenderDeck();spOpenOverlay("spDeckPanel");this.blur()});
 document.getElementById("spHelpBtn").addEventListener("click",function(){toggleGameOverlay("spHelpPanel",this);this.blur()});
 document.getElementById("spEndTurn").addEventListener("click",function(){spEndTurn();this.blur()});
 document.getElementById("spFocusBtn").addEventListener("click",function(){
