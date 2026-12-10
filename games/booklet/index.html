@@ -169,7 +169,60 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   .td-side .opt{padding:.3rem .6rem}
   .td-side .shop button{padding:.35rem .55rem}
 }
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* ---- Chapter 6 : Doomspire Climb ---- */
+#view-ch6.on{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.spire-shell{border-color:#6d4c2f}
+.spire-arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#2b2340 0%,#3a2b3f 55%,#241d2e 100%);color:#f3ead8;padding:8px}
+@media (prefers-color-scheme: light){.spire-arena{background:linear-gradient(180deg,#4a3a5e 0%,#5d4250 55%,#33283f 100%)}}
+.spire-enemies{display:flex;gap:8px;justify-content:center;align-items:stretch;flex-wrap:wrap;min-height:118px}
+.enemy-card{background:rgba(0,0,0,.35);border:2px solid #8a7a5c;border-radius:12px;padding:8px 10px;min-width:128px;max-width:190px;flex:1 1 128px;text-align:center;cursor:default;position:relative}
+.enemy-card.targetable{cursor:pointer;border-color:var(--gold)}
+.enemy-card.targetable:hover{outline:3px solid var(--gold)}
+.enemy-card.dead{opacity:.35}
+.enemy-card .eart{font-size:2rem;line-height:1.1}
+.enemy-card .ename{font-weight:800;font-size:.92rem}
+.enemy-card .ehp{font-weight:800;font-size:.85rem}
+.enemy-card .intent{display:inline-block;background:#00000066;border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:800;margin-top:3px}
+.enemy-card .estat{font-size:.74rem;opacity:.9}
+.hpbar{height:8px;background:#00000088;border-radius:4px;overflow:hidden;margin:4px 0}
+.hpbar i{display:block;height:100%;background:#c0392b}
+.hpbar.block i{background:#5b8fd6}
+.enemy-card.hitflash{animation:spHit .35s}
+@keyframes spHit{0%{transform:translateX(0)}25%{transform:translateX(-5px);filter:brightness(1.8)}50%{transform:translateX(5px)}100%{transform:translateX(0)}}
+.spire-mid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.spire-player{background:rgba(0,0,0,.35);border:2px solid #8a7a5c;border-radius:12px;padding:6px 12px;font-weight:800;font-size:.9rem}
+.spire-player.blockflash{animation:spBlock .35s}
+@keyframes spBlock{0%{box-shadow:0 0 0 0 #5b8fd6}100%{box-shadow:0 0 0 12px transparent}}
+.spire-log{flex:1 1 200px;font-size:.78rem;line-height:1.35;max-height:3.2em;overflow:hidden;opacity:.95}
+.spire-hand{display:flex;gap:7px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:4px 2px 2px;min-height:132px}
+.play-card{width:118px;min-height:128px;border-radius:12px;border:2px solid #8a7a5c;background:linear-gradient(180deg,#fdf6e0,#f3e3bb);color:#2b2118;padding:7px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.play-card:hover:not(:disabled){transform:translateY(-6px)}
+.play-card:disabled{opacity:.55;cursor:not-allowed}
+.play-card .cost{position:absolute;top:-7px;left:-7px;width:26px;height:26px;border-radius:50%;background:#2e6da8;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-size:.95rem}
+.play-card .cname{font-weight:800;font-size:.86rem;line-height:1.15;padding-left:14px}
+.play-card .ctype{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.play-card .cdesc{font-size:.74rem;line-height:1.3;flex:1}
+.play-card .crar{font-size:.68rem;font-weight:800}
+.play-card.r-rare{border-color:#b8860b;background:linear-gradient(180deg,#fff3c4,#f7d774)}
+.play-card.r-uncommon{border-color:#2e6da8}
+.play-card.t-power{border-color:#7d3c98}
+.play-card.pending{outline:3px solid var(--gold);transform:translateY(-8px)}
+.play-card.upg .cname::after{content:" +";color:#2f6b3a}
+.spire-piles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:.78rem;font-weight:800}
+.spire-piles .pile{background:rgba(0,0,0,.4);border:1.5px solid #8a7a5c;border-radius:999px;padding:.15rem .6rem}
+.potion-btn{background:#5d2f6e!important;border-color:#a06bb5!important;color:#fff!important}
+.map-floor{display:flex;gap:8px;align-items:center;margin:7px 0}
+.map-floor .flab{flex:0 0 58px;font-size:.75rem;font-weight:800;color:var(--ink2)}
+.map-nodes{display:flex;gap:7px;flex-wrap:wrap}
+.map-node{min-width:86px;text-align:center;font-size:.82rem;padding:.4rem .5rem}
+.map-node.cur{outline:3px solid var(--green)}
+.map-node.avail{border-color:var(--gold);background:var(--gold-bg)}
+.map-node.done{opacity:.5}
+.spire-relic{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem;font-size:.8rem;font-weight:700;margin:2px}
+.decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:8px 0}
+.decklist .dc{border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--card);font-size:.84rem;text-align:left;width:100%}
+@media(max-width:560px){.play-card{width:104px;min-height:118px}.spire-enemies{min-height:104px}.enemy-card{min-width:104px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.play-card:hover:not(:disabled){transform:none}.enemy-card.hitflash,.spire-player.blockflash{animation:none}}
 </style>
 </head>
 <body>
@@ -186,6 +239,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
       <button data-nav="ch3">Ch. 3 Match-Up</button>
       <button data-nav="ch4">Ch. 4 Tower Defense</button>
       <button data-nav="ch5">Ch. 5 Mine &amp; Build</button>
+      <button data-nav="ch6">Ch. 6 Doomspire</button>
     </nav>
   </header>
 
@@ -200,7 +254,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   <section class="view on" id="view-home">
     <div class="card hero">
       <h1>A little book of games</h1>
-      <p>Five chapters of trivia and adventure. Pick a question pool, play the quiz chapters, defend the road in Chapter 4, then dig, craft, and build with Steve in Chapter 5.</p>
+      <p>Six chapters of trivia and adventure. Pick a question pool, play the quiz chapters, defend the road in Chapter 4, dig and build in Chapter 5, then climb the Doomspire in Chapter 6 — a deck-building card battler powered by your quiz answers.</p>
       <div class="rule"></div>
     </div>
     <div style="height:16px"></div>
@@ -219,6 +273,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
       <button class="card chap" data-nav="ch3"><span class="num">Chapter 3</span><h3>Match-Up</h3><p>Match each word to its partner. Clear every set in your pool to finish the chapter.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="ch4"><span class="num">Chapter 4</span><h3>Tower Defense — Quiz Gate</h3><p>Soldier enemies march on the castle. Six tower types — Arrow, Cannon, Frost, Sniper, Tesla, and a Barracks that sends out defenders — with upgrades, bosses every 10 waves, and flying enemies. Answer 3 Quiz Gate questions to unlock each wave.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="ch5"><span class="num">Chapter 5</span><h3>Mine &amp; Build Trivia</h3><p>Start on the grass and dig straight down — dirt, then stone, then coal, iron, gold, and diamond the deeper you go. Answer one question to mine three blocks at once, craft at the table, and fill the marked surface plot with 12 blocks to finish the house.</p><span class="go">Play →</span></button>
+      <button class="card chap" data-nav="ch6"><span class="num">Chapter 6</span><h3>Doomspire Climb</h3><p>A deck-building roguelike in the style of Slay the Spire and Blooket's Tower of Doom. Climb 3 acts on a branching map — battles, elites, shops, rest sites, treasure, and mystery events — building your deck card by card, collecting relics and potions, and answering Knowledge Surge questions from your pool for bonus energy and Focus. Three bosses wait at the top of each act.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="pools"><span class="num">Appendix</span><h3>Pool Maker</h3><p>Write your own question pools — multiple choice, true/false, and matching — and play every chapter with them.</p><span class="go">Open →</span></button>
     </div>
   </section>
@@ -405,7 +460,86 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
     </div>
   </section>
 
-  <footer>The Booklet — five chapters, one question pool at a time. Pools and tower-defense saves stay on this device and sync across devices with a code.</footer>
+  <!-- ============ CH 6 : DOOMSPIRE CLIMB ============ -->
+  <section class="view" id="view-ch6">
+    <div class="game-shell spire-shell">
+      <div class="game-hud">
+        <span class="stat">❤️ <span id="spHp">75</span>/<span id="spMaxHp">75</span></span>
+        <span class="stat">🪙 <span id="spGold">99</span></span>
+        <span class="stat">🗼 Act <span id="spAct">1</span> · Floor <span id="spFloor">0</span></span>
+        <span class="stat">🃏 Deck <span id="spDeckN">10</span></span>
+        <span class="stat">🎯 Focus <span id="spFocus">0</span></span>
+        <span class="stat">⭐ Score <span id="spScore">0</span></span>
+        <span class="stat" id="spLevel">Spire Lv 0</span>
+        <span class="stat" id="spPotions"></span>
+      </div>
+      <p class="game-status" id="spMsg">Welcome to the Doomspire.</p>
+      <div class="spire-arena" id="spArena">
+        <div id="spMain" style="display:flex;flex-direction:column;flex:1;min-height:0">
+          <div class="spire-enemies" id="spEnemies"></div>
+          <div class="spire-mid">
+            <div class="spire-player" id="spPlayerBox">🧙 You</div>
+            <div class="spire-log" id="spLog" aria-live="polite"></div>
+          </div>
+          <div class="spire-piles" id="spPiles"></div>
+          <div class="spire-hand" id="spHand"></div>
+        </div>
+
+        <div class="game-overlay" id="spMapPanel" role="dialog" aria-label="Spire map" style="width:min(560px,calc(100% - 16px))">
+          <div class="overlay-head"><h3>🗺️ The Doomspire — Act <span id="spMapAct">1</span></h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button></div>
+          <p class="small" style="margin:0">⚔️ Battle · 💀 Elite · 🏕️ Rest · 🛒 Shop · 💰 Treasure · ❓ Mystery · 👑 Boss. Tap a glowing node to climb.</p>
+          <div id="spMapBody"></div>
+          <div class="row" style="margin-top:8px"><button id="spAbandon">Abandon run</button><span class="small" id="spMetaLine"></span></div>
+        </div>
+
+        <div class="game-overlay" id="spDeckPanel" role="dialog" aria-label="Your deck" style="width:min(560px,calc(100% - 16px))">
+          <div class="overlay-head"><h3>🃏 Your deck (<span id="spDeckCount">0</span>)</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="spDeckPanel" aria-label="Close deck">✕</button></div>
+          <div id="spRelicLine" style="margin-bottom:6px"></div>
+          <div class="decklist" id="spDeckList"></div>
+        </div>
+
+        <div class="game-overlay" id="spPickPanel" role="dialog" aria-label="Choose a card" style="width:min(560px,calc(100% - 16px))">
+          <div class="overlay-head"><h3 id="spPickTitle">Choose</h3><span class="spacer"></span></div>
+          <p class="small" id="spPickSub" style="margin:0"></p>
+          <div id="spPickBody"></div>
+        </div>
+
+        <div class="game-overlay" id="spHelpPanel" role="dialog" aria-label="How to play" style="width:min(560px,calc(100% - 16px))">
+          <div class="overlay-head"><h3>📖 How to play Doomspire Climb</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="spHelpPanel" aria-label="Close help">✕</button></div>
+          <div class="small" style="line-height:1.55">
+            <p><strong>Goal:</strong> climb 3 acts, 12 floors each, and beat the boss at the top of every act. Your HP, deck, gold, relics, and potions carry through the whole run. Fall to 0 HP and the run ends.</p>
+            <p><strong>Combat:</strong> you get 3 energy and draw 5 cards each turn. Cards cost energy. Block (🛡️) soaks damage and resets at the start of your turn. The number above each enemy is its <em>intent</em> — what it will do when you end your turn. Statuses: <strong>Might</strong> adds damage to attacks, <strong>Frail</strong> cuts Block gained by 25%, <strong>Exposed</strong> makes its owner take 50% more damage, <strong>Venom</strong> deals damage at the start of a turn and then fades.</p>
+            <p><strong>Knowledge Surge:</strong> every battle starts with a question from your selected pool (2 for elites and bosses). Correct = +1 energy on turn 1 and +1 Focus. Spend 3 Focus any time in combat to draw 2 cards. Wrong answers cost nothing.</p>
+            <p><strong>Between fights:</strong> battles pay gold and offer 1 of 3 new cards (or skip). Elites drop relics. Rest sites heal 30% or upgrade a card (a + card is stronger). Shops sell cards, relics, and potions, and will remove a card for 75g. Treasure is free loot. Mystery events are choices with real tradeoffs.</p>
+            <p><strong>Keys:</strong> 1–9 play a hand card, E or Enter ends the turn, Esc closes panels. Attacks that need a target: click the card (or press its number), then click the enemy.</p>
+            <p><strong>Winning:</strong> beat the Act 3 boss to win the run and unlock Spire Level +1 — a harder climb with tougher enemies and better rewards, stacking as high as you can go.</p>
+          </div>
+        </div>
+
+        <div class="game-overlay" id="spTutorialPanel" role="dialog" aria-label="Tutorial" style="width:min(520px,calc(100% - 16px))">
+          <div class="overlay-head"><h3>🗼 Welcome to the Doomspire!</h3></div>
+          <div class="small" style="line-height:1.55">
+            <p>Three quick things before you climb:</p>
+            <p>1️⃣ <strong>The map is your path.</strong> Tap a glowing node to move up. Plan ahead — rest sites 🏕️ heal you, elites 💀 drop powerful relics, and a boss 👑 guards the top of each act.</p>
+            <p>2️⃣ <strong>Cards are your weapons.</strong> Each turn: 3 energy, 5 cards. Play attacks and block, watch the enemy's intent, then press <strong>End Turn</strong>. Win battles to add stronger cards to your deck.</p>
+            <p>3️⃣ <strong>Your quiz pool powers you up.</strong> Answer the Knowledge Surge question at the start of each battle — correct answers give bonus energy and Focus. Change pools any time on the Home page.</p>
+          </div>
+          <button class="primary" id="spTutStart">Start climbing →</button>
+        </div>
+      </div>
+      <div class="game-toolbar">
+        <button class="primary" id="spEndTurn">⏭️ End Turn (E)</button>
+        <button id="spMapBtn">🗺️ Map</button>
+        <button id="spDeckBtn">🃏 Deck</button>
+        <button id="spFocusBtn">🎯 Focus: draw (3)</button>
+        <button id="spHelpBtn">📖 Help</button>
+        <button id="spSoundBtn">🔊 Sound</button>
+        <button id="spNewRunBtn">↺ New run</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>The Booklet — six chapters, one question pool at a time. Pools and tower-defense saves stay on this device and sync across devices with a code. Doomspire runs save on this device too.</footer>
 </div>
 
 <!-- Quiz modal (Quiz Gate + digging questions) -->
@@ -489,18 +623,19 @@ function showView(v){
   var views=document.querySelectorAll(".view");
   for(var i=0;i<views.length;i++)views[i].classList.remove("on");
   document.getElementById("view-"+v).classList.add("on");
-  var inGame=(v==="ch4"||v==="ch5");
+  var inGame=(v==="ch4"||v==="ch5"||v==="ch6");
   document.body.classList.toggle("game-mode",inGame);
   closeAllGameOverlays();
   document.getElementById("mainHeader").style.display=inGame?"none":"flex";
   document.querySelector("footer").style.display=inGame?"none":"";
   document.getElementById("gameBar").classList.toggle("show",inGame);
-  document.getElementById("gameBarTitle").textContent=v==="ch4"?"Chapter 4 · Tower Defense":(v==="ch5"?"Chapter 5 · Mine & Build Trivia":"");
+  document.getElementById("gameBarTitle").textContent=v==="ch4"?"Chapter 4 · Tower Defense":(v==="ch5"?"Chapter 5 · Mine & Build Trivia":(v==="ch6"?"Chapter 6 · Doomspire Climb":""));
   if(v==="ch1")startQuiz("ch1","mc");
   if(v==="ch2")startQuiz("ch2","tf");
   if(v==="ch3")startMatch();
   if(v==="ch4")tdEnter();
   if(v==="ch5"){mbRender();document.getElementById("mbCanvas").focus({preventScroll:true});}
+  if(v==="ch6")spEnter();
   window.scrollTo(0,0);
 }
 document.addEventListener("click",function(e){
@@ -1670,6 +1805,818 @@ window.addEventListener("keydown",function(e){
   else if(k==="b"||k==="B"){e.preventDefault();mbBuild()}
   else if(k==="p"||k==="P"){e.preventDefault();mbPickup()}
 });
+
+/* ================= CH 6 : DOOMSPIRE CLIMB ================= */
+/* Deck-building roguelike: 3 acts x 12 floors, branching map, turn-based
+   card combat, relics, potions, events, and Knowledge Surge questions
+   drawn from the active booklet pool. Run saves use their own
+   localStorage keys and never touch the TD saves or save-code sync. */
+var spUid=1,spRun=null,spC=null,spSoundOn=true,spAudio=null;
+var spMeta={runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false};
+var spLogLines=[];
+function spLog(m){spLogLines.unshift(m);if(spLogLines.length>5)spLogLines.pop();var el=document.getElementById("spLog");if(el)el.innerHTML=spLogLines.map(esc).join("<br>")}
+function spMsg(m){document.getElementById("spMsg").textContent=m}
+function spBeep(kind){
+  if(!spSoundOn)return;
+  try{
+    if(!spAudio)spAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(spAudio.state==="suspended")spAudio.resume();
+    var o=spAudio.createOscillator(),g=spAudio.createGain(),t=spAudio.currentTime;
+    o.type=kind==="hurt"?"sawtooth":"triangle";
+    o.frequency.value=kind==="hit"?220:kind==="block"?330:kind==="win"?660:kind==="hurt"?110:440;
+    g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+    o.connect(g);g.connect(spAudio.destination);o.start(t);o.stop(t+0.16);
+  }catch(e){}
+}
+function spRand(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function spPick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function spHasRelic(id){return spRun&&spRun.relics.indexOf(id)>=0}
+
+/* ---------- Cards (36). fx(c, targetEnemy, upgraded) ---------- */
+function spDmg(c,t,base,upg,upBase,hits){
+  hits=hits||1;
+  for(var i=0;i<hits;i++){
+    if(!t||t.hp<=0)return;
+    var d=(upg?upBase:base)+(c.playerStatus.might||0)+(spHasRelic("pen_nib")&&c.attacksPlayed%10===0?0:0);
+    if(spHasRelic("pen_nib")&&(c.attacksPlayed+1)%10===0)d*=2;
+    if(t.status.exposed>0)d=Math.floor(d*1.5);
+    var blocked=Math.min(t.block,d);t.block-=blocked;d-=blocked;
+    t.hp-=d;c.lastHitId=t.id;
+    spLog("Hit "+t.name+" for "+(d+blocked)+(blocked?" ("+blocked+" blocked)":"")+".");
+    if(t.hp<=0)spKillEnemy(c,t);
+  }
+  c.attacksPlayed++;
+}
+function spDmgAll(c,base,upg,upBase){spAliveEnemies(c).forEach(function(t){spDmg(c,t,base,upg,upBase)});if(spAliveEnemies(c).length)c.attacksPlayed=Math.max(0,c.attacksPlayed- (0));}
+function spGainBlock(c,base,upg,upBase){
+  var b=upg?upBase:base;
+  if(c.playerStatus.frail>0)b=Math.floor(b*0.75);
+  if(spHasRelic("smooth_stone"))b+=1;
+  c.block+=b;c.blockFlash=true;spBeep("block");
+  if(c.powers.juggernaut)spAliveEnemies(c).forEach(function(t){var d=c.powers.juggernaut;var bl=Math.min(t.block,d);t.block-=bl;t.hp-=(d-bl);if(t.hp<=0)spKillEnemy(c,t)});
+  spLog("Gained "+b+" Block.");
+}
+function spDraw(c,n){for(var i=0;i<n;i++){if(!c.draw.length){c.draw=shuffle(c.discard);c.discard=[]}if(!c.draw.length)return;if(c.hand.length>=10)return;c.hand.push(c.draw.pop())}}
+function spApplyE(t,k,amt){if(t.hp>0){t.status[k]=(t.status[k]||0)+amt;spLog(t.name+" gains "+amt+" "+k+".")}}
+function spApplyP(c,k,amt){c.playerStatus[k]=(c.playerStatus[k]||0)+amt;spLog("You gain "+amt+" "+k+".")}
+function spAliveEnemies(c){return c.enemies.filter(function(e){return e.hp>0})}
+function spKillEnemy(c,t){
+  if(t._dead)return;t._dead=true;t.hp=0;
+  spRun.stats.kills++;spRun.score+=10;spBeep("hit");
+  spLog(t.name+" is defeated!");
+  c.hand.forEach(function(cd){if(cd.id==="feed"&&cd._justPlayed)spRun.hp=Math.min(spRun.maxHp,spRun.hp+4)});
+}
+var CARD_DEFS={
+ strike:{name:"Strike",type:"attack",cost:1,rarity:"starter",target:"enemy",d:function(u){return "Deal "+(u?9:6)+" damage."},fx:function(c,t,u){spDmg(c,t,6,u,9)}},
+ defend:{name:"Defend",type:"skill",cost:1,rarity:"starter",target:"none",d:function(u){return "Gain "+(u?8:5)+" Block."},fx:function(c,t,u){spGainBlock(c,5,u,8)}},
+ bash:{name:"Bash",type:"attack",cost:2,rarity:"starter",target:"enemy",d:function(u){return "Deal "+(u?10:8)+" damage. Apply "+(u?3:2)+" Exposed."},fx:function(c,t,u){spDmg(c,t,8,u,10);if(t&&t.hp>0)spApplyE(t,"exposed",u?3:2)}},
+ cleave:{name:"Cleave",type:"attack",cost:1,rarity:"common",target:"all",d:function(u){return "Deal "+(u?11:8)+" damage to ALL enemies."},fx:function(c,t,u){spAliveEnemies(c).slice().forEach(function(e){spDmg(c,e,8,u,11)})}},
+ twin_strike:{name:"Twin Strike",type:"attack",cost:1,rarity:"common",target:"enemy",d:function(u){return "Deal "+(u?7:5)+" damage twice."},fx:function(c,t,u){spDmg(c,t,5,u,7,2)}},
+ heavy_blade:{name:"Heavy Blade",type:"attack",cost:2,rarity:"common",target:"enemy",d:function(u){return "Deal "+(u?20:14)+" damage. Might adds "+(u?5:3)+"x."},fx:function(c,t,u){var m=c.playerStatus.might||0;spDmg(c,t,14,u,20);if(m&&t&&t.hp>0){var extra=m*((u?5:3)-1);var bl=Math.min(t.block,extra);t.block-=bl;t.hp-=(extra-bl);if(t.hp<=0)spKillEnemy(c,t)}}},
+ pommel:{name:"Pommel Strike",type:"attack",cost:1,rarity:"common",target:"enemy",d:function(u){return "Deal "+(u?10:9)+" damage. Draw 1 card."},fx:function(c,t,u){spDmg(c,t,9,u,10);spDraw(c,1)}},
+ uppercut:{name:"Uppercut",type:"attack",cost:2,rarity:"common",target:"enemy",d:function(u){return "Deal 13 damage. Apply "+(u?2:1)+" Exposed and "+(u?2:1)+" Frail."},fx:function(c,t,u){spDmg(c,t,13,u,13);if(t&&t.hp>0){spApplyE(t,"exposed",u?2:1);spApplyE(t,"frail",u?2:1)}}},
+ body_slam:{name:"Body Slam",type:"attack",cost:1,rarity:"common",target:"enemy",d:function(u){return "Deal damage equal to your Block."},fx:function(c,t,u){var b=c.block;if(t){var bl=Math.min(t.block,b);t.block-=bl;t.hp-=(b-bl);c.attacksPlayed++;if(t.hp<=0)spKillEnemy(c,t)}}},
+ quick_slash:{name:"Quick Slash",type:"attack",cost:0,rarity:"common",target:"enemy",d:function(u){return "Deal "+(u?7:5)+" damage."},fx:function(c,t,u){spDmg(c,t,5,u,7)}},
+ iron_wave:{name:"Iron Wave",type:"attack",cost:1,rarity:"common",target:"enemy",d:function(u){return "Gain "+(u?7:5)+" Block. Deal "+(u?7:5)+" damage."},fx:function(c,t,u){spGainBlock(c,5,u,7);spDmg(c,t,5,u,7)}},
+ shrug:{name:"Shrug It Off",type:"skill",cost:1,rarity:"common",target:"none",d:function(u){return "Gain "+(u?11:8)+" Block. Draw 1 card."},fx:function(c,t,u){spGainBlock(c,8,u,11);spDraw(c,1)}},
+ flex:{name:"Flex",type:"skill",cost:0,rarity:"common",target:"none",d:function(u){return "Gain "+(u?3:2)+" Might."},fx:function(c,t,u){spApplyP(c,"might",u?3:2)}},
+ warcry:{name:"Warcry",type:"skill",cost:0,rarity:"common",target:"none",exhaust:true,d:function(u){return "Draw "+(u?3:2)+" cards. Exhaust."},fx:function(c,t,u){spDraw(c,u?3:2)}},
+ intimidate:{name:"Intimidate",type:"skill",cost:0,rarity:"common",target:"all",exhaust:true,d:function(u){return "Apply "+(u?2:1)+" Exposed to ALL enemies. Exhaust."},fx:function(c,t,u){spAliveEnemies(c).forEach(function(e){spApplyE(e,"exposed",u?2:1)})}},
+ seeing_red:{name:"Seeing Red",type:"skill",cost:1,rarity:"common",target:"none",exhaust:true,d:function(u){return "Gain 2 Energy. Exhaust."},fx:function(c,t,u){c.energy+=2;spLog("Gained 2 Energy.")}},
+ shockwave:{name:"Shockwave",type:"skill",cost:2,rarity:"uncommon",target:"all",exhaust:true,d:function(u){return "Apply "+(u?5:3)+" Exposed and "+(u?5:3)+" Frail to ALL enemies. Exhaust."},fx:function(c,t,u){spAliveEnemies(c).forEach(function(e){spApplyE(e,"exposed",u?5:3);spApplyE(e,"frail",u?5:3)})}},
+ flame_barrier:{name:"Flame Barrier",type:"skill",cost:2,rarity:"uncommon",target:"none",d:function(u){return "Gain "+(u?16:12)+" Block. Attackers take 6 damage this turn."},fx:function(c,t,u){spGainBlock(c,12,u,16);c.flameBarrier=6}},
+ bloodletting:{name:"Bloodletting",type:"skill",cost:0,rarity:"uncommon",target:"none",d:function(u){return "Lose 3 HP. Gain "+(u?3:2)+" Energy."},fx:function(c,t,u){spRun.hp=Math.max(1,spRun.hp-3);c.energy+=(u?3:2);spLog("Bloodletting: +"+(u?3:2)+" Energy.")}},
+ dropkick:{name:"Dropkick",type:"attack",cost:1,rarity:"uncommon",target:"enemy",d:function(u){return "Deal "+(u?8:5)+" damage. If the enemy is Exposed, gain 1 Energy and draw 1."},fx:function(c,t,u){var ex=t&&t.status.exposed>0;spDmg(c,t,5,u,8);if(ex){c.energy++;spDraw(c,1)}}},
+ rampage:{name:"Rampage",type:"attack",cost:1,rarity:"uncommon",target:"enemy",d:function(u){return "Deal "+(u?8:8)+" damage, +"+(u?8:5)+" for each time Rampage was played this combat."},fx:function(c,t,u){var n=c.rampage||0;spDmg(c,t,8+n*(u?8:5),false,8+n*(u?8:5));c.rampage=n+1}},
+ spot_weakness:{name:"Spot Weakness",type:"skill",cost:1,rarity:"uncommon",target:"enemy",d:function(u){return "If the enemy intends to attack, gain "+(u?4:3)+" Might."},fx:function(c,t,u){if(t&&t.intent&&t.intent.kind==="attack"){spApplyP(c,"might",u?4:3)}else spLog("The enemy isn't attacking — no opening.")}},
+ disarm:{name:"Disarm",type:"skill",cost:1,rarity:"uncommon",target:"enemy",exhaust:true,d:function(u){return "Enemy loses "+(u?3:2)+" Might. Exhaust."},fx:function(c,t,u){if(t){t.status.might=Math.max(-9,(t.status.might||0)-(u?3:2));spLog(t.name+" loses Might.")}}},
+ burning_pact:{name:"Burning Pact",type:"skill",cost:1,rarity:"uncommon",target:"none",d:function(u){return "Draw "+(u?3:2)+" cards, then exhaust a random other card in hand."},fx:function(c,t,u){spDraw(c,u?3:2);var others=c.hand.filter(function(x){return x!==c._playing});if(others.length){var v=spPick(others);c.hand.splice(c.hand.indexOf(v),1);c.exhaust.push(v);spLog("Exhausted "+CARD_DEFS[v.id].name+".")}}},
+ feed:{name:"Feed",type:"attack",cost:3,rarity:"rare",target:"enemy",d:function(u){return "Deal "+(u?16:12)+" damage. If this kills, heal 4 HP. Exhaust."},exhaust:true,fx:function(c,t,u){if(t)t._feedWatch=true;spDmg(c,t,12,u,16);if(t&&t.hp<=0)spRun.hp=Math.min(spRun.maxHp,spRun.hp+4)}},
+ infernal_blade:{name:"Infernal Blade",type:"skill",cost:1,rarity:"uncommon",target:"none",exhaust:true,d:function(u){return "Add a random Attack to your hand. It costs 0 this turn. Exhaust."},fx:function(c,t,u){var pool=Object.keys(CARD_DEFS).filter(function(k){return CARD_DEFS[k].type==="attack"&&CARD_DEFS[k].rarity!=="starter"});var inst=spMakeCard(spPick(pool));inst.free=true;c.hand.push(inst);spLog("Infernal Blade conjured "+CARD_DEFS[inst.id].name+".")}},
+ demon_form:{name:"Demon Form",type:"power",cost:3,rarity:"rare",target:"none",d:function(u){return "At the start of your turn, gain "+(u?3:2)+" Might."},fx:function(c,t,u){c.powers.demonForm=(c.powers.demonForm||0)+(u?3:2);spLog("Demon Form awakens.")}},
+ barricade:{name:"Barricade",type:"power",cost:3,rarity:"rare",target:"none",d:function(u){return "Block no longer resets at the start of your turn."},fx:function(c,t,u){c.powers.barricade=1;spLog("Barricade raised.")}},
+ juggernaut:{name:"Juggernaut",type:"power",cost:2,rarity:"rare",target:"none",d:function(u){return "Whenever you gain Block, deal "+(u?7:5)+" damage to ALL enemies."},fx:function(c,t,u){c.powers.juggernaut=(u?7:5);spLog("Juggernaut online.")}},
+ corruption:{name:"Corruption",type:"power",cost:1,rarity:"rare",target:"none",d:function(u){return "All Skills cost 0, but exhaust when played."},fx:function(c,t,u){c.powers.corruption=1;spLog("Corruption spreads through your deck.")}},
+ offering:{name:"Offering",type:"skill",cost:0,rarity:"rare",target:"none",exhaust:true,d:function(u){return "Lose 6 HP. Gain 2 Energy. Draw "+(u?3:2)+" cards. Exhaust."},fx:function(c,t,u){spRun.hp=Math.max(1,spRun.hp-6);c.energy+=2;spDraw(c,u?3:2)}},
+ impervious:{name:"Impervious",type:"skill",cost:2,rarity:"rare",target:"none",exhaust:true,d:function(u){return "Gain "+(u?40:30)+" Block. Exhaust."},fx:function(c,t,u){spGainBlock(c,30,u,40)}},
+ bludgeon:{name:"Bludgeon",type:"attack",cost:3,rarity:"rare",target:"enemy",d:function(u){return "Deal "+(u?42:32)+" damage."},fx:function(c,t,u){spDmg(c,t,32,u,42)}},
+ fiend_fire:{name:"Fiend Fire",type:"attack",cost:2,rarity:"rare",target:"enemy",exhaust:true,d:function(u){return "Exhaust your hand. Deal "+(u?10:7)+" damage for each card exhausted."},fx:function(c,t,u){var n=c.hand.length;c.exhaust=c.exhaust.concat(c.hand);c.hand=[];for(var i=0;i<n;i++){if(!t||t.hp<=0)break;spDmg(c,t,u?10:7,false,u?10:7)}if(n)c.attacksPlayed++}},
+ limit_break:{name:"Limit Break",type:"skill",cost:1,rarity:"rare",target:"none",exhaust:true,d:function(u){return "Double your Might."+(u?"":" Exhaust.")},fx:function(c,t,u){c.playerStatus.might=(c.playerStatus.might||0)*2;spLog("Might doubled to "+c.playerStatus.might+".")}},
+ venom_dagger:{name:"Venom Dagger",type:"attack",cost:1,rarity:"uncommon",target:"enemy",d:function(u){return "Deal "+(u?6:4)+" damage. Apply "+(u?6:4)+" Venom."},fx:function(c,t,u){spDmg(c,t,4,u,6);if(t&&t.hp>0)spApplyE(t,"venom",u?6:4)}},
+ ghost_armor:{name:"Ghostly Armor",type:"skill",cost:1,rarity:"uncommon",target:"none",d:function(u){return "Gain "+(u?13:10)+" Block."},fx:function(c,t,u){spGainBlock(c,10,u,13)}}
+};
+function spMakeCard(id){return{uid:spUid++,id:id,upgraded:false}}
+function spCardCost(c,inst){
+  if(inst.free)return 0;
+  var def=CARD_DEFS[inst.id];
+  if(spC&&spC.powers.corruption&&def.type==="skill")return 0;
+  return def.cost;
+}
+function spRewardPool(rarityBoost){
+  var pool=Object.keys(CARD_DEFS).filter(function(k){return CARD_DEFS[k].rarity!=="starter"});
+  var out=[];
+  while(out.length<3){
+    var r=Math.random()+(rarityBoost||0),id;
+    var want=r>0.92?"rare":r>0.55?"uncommon":"common";
+    var cand=pool.filter(function(k){return CARD_DEFS[k].rarity===want});
+    id=spPick(cand);
+    if(out.indexOf(id)<0)out.push(id);
+  }
+  return out;
+}
+
+/* ---------- Relics (14) & Potions (7) ---------- */
+var RELIC_DEFS={
+ burning_blood:{name:"Burning Blood",art:"🩸",desc:"Heal 6 HP after each combat."},
+ bag_marbles:{name:"Bag of Marbles",art:"🔮",desc:"Apply 1 Exposed to all enemies at combat start."},
+ anchor:{name:"Anchor",art:"⚓",desc:"Start each combat with 10 Block."},
+ lantern:{name:"Lantern",art:"🏮",desc:"+1 Energy on your first turn of each combat."},
+ vajra:{name:"Vajra",art:"🔱",desc:"Start each combat with 1 Might."},
+ smooth_stone:{name:"Oddly Smooth Stone",art:"🪨",desc:"+1 Block whenever you gain Block."},
+ pen_nib:{name:"Pen Nib",art:"🖋️",desc:"Every 10th Attack you play deals double damage."},
+ bronze_scales:{name:"Bronze Scales",art:"🐉",desc:"Attackers take 3 damage (Flame Barrier style, always on at 3)."},
+ happy_flower:{name:"Happy Flower",art:"🌻",desc:"Every 3rd turn, gain 1 Energy."},
+ bag_prep:{name:"Bag of Preparation",art:"🎒",desc:"Draw 2 extra cards on your first turn."},
+ meat_bone:{name:"Meat on the Bone",art:"🍖",desc:"After combat, if at or below 50% HP, heal 12 HP."},
+ red_skull:{name:"Red Skull",art:"💀",desc:"+3 Might while you are at or below 50% HP (checked each turn)."},
+ dream_catcher:{name:"Dream Catcher",art:"🕸️",desc:"Whenever you rest, also add a random card choice to your deck (you pick 1 of 3)."},
+ membership_card:{name:"Membership Card",art:"💳",desc:"Shops are 25% cheaper."}
+};
+var POTION_DEFS={
+ fire:{name:"Fire Potion",art:"🔥",desc:"Deal 20 damage to an enemy.",target:"enemy",fx:function(c,t){if(t){var bl=Math.min(t.block,20);t.block-=bl;t.hp-=(20-bl);c.lastHitId=t.id;if(t.hp<=0)spKillEnemy(c,t)}}},
+ explosive:{name:"Explosive Potion",art:"💣",desc:"Deal 10 damage to ALL enemies.",target:"all",fx:function(c){spAliveEnemies(c).slice().forEach(function(t){var bl=Math.min(t.block,10);t.block-=bl;t.hp-=(10-bl);if(t.hp<=0)spKillEnemy(c,t)})}},
+ block_p:{name:"Block Potion",art:"🧪",desc:"Gain 12 Block.",target:"none",fx:function(c){spGainBlock(c,12,false,12)}},
+ strength_p:{name:"Strength Potion",art:"💪",desc:"Gain 2 Might.",target:"none",fx:function(c){spApplyP(c,"might",2)}},
+ energy_p:{name:"Energy Potion",art:"⚡",desc:"Gain 2 Energy.",target:"none",fx:function(c){c.energy+=2}},
+ venom_p:{name:"Venom Flask",art:"☠️",desc:"Apply 6 Venom to an enemy.",target:"enemy",fx:function(c,t){if(t)spApplyE(t,"venom",6)}},
+ vitality:{name:"Vitality Draught",art:"❤️",desc:"Heal 15 HP (usable any time).",target:"none",fx:function(c){spRun.hp=Math.min(spRun.maxHp,spRun.hp+15);spLog("Healed 15 HP.")}}
+};
+function spPotionPrice(){return spHasRelic("membership_card")?38:50}
+function spGainRelic(){
+  var owned=spRun.relics;
+  var avail=Object.keys(RELIC_DEFS).filter(function(k){return owned.indexOf(k)<0});
+  if(!avail.length)return null;
+  var id=spPick(avail);spRun.relics.push(id);return id;
+}
+function spGainPotion(){
+  if(spRun.potions[0]&&spRun.potions[1])return null;
+  var id=spPick(Object.keys(POTION_DEFS));
+  spRun.potions[spRun.potions[0]?1:0]=id;return id;
+}
+
+/* ---------- Enemies (14 types + 3 bosses) ---------- */
+function spIntent(kind,value,extra){var o={kind:kind,value:value||0,desc:""};if(extra)for(var k in extra)o[k]=extra[k];
+  o.desc=kind==="attack"?("⚔️ "+value+(o.hits>1?"×"+o.hits:"")):kind==="block"?"🛡️ "+value:kind==="buff"?"⬆️ Buff":kind==="debuff"?"🌀 Debuff":"💤 Sleep";return o}
+var ENEMY_DEFS={
+ cultist:{name:"Cultist",art:"🧎",hp:[48,54],act:1,pick:function(e,turn){return turn===0?spIntent("buff",0,{might:3}):spIntent("attack",6)}},
+ jawworm:{name:"Jaw Worm",art:"🪱",hp:[40,46],act:1,pick:function(e,turn){return turn%3===2?spIntent("block",7,{might:3,buffBlock:true}):spIntent("attack",turn===0?11:7)}},
+ louse:{name:"Louse",art:"🪲",hp:[11,16],act:1,pick:function(e,turn){return Math.random()<0.7?spIntent("attack",spRand(5,7)):spIntent("buff",0,{might:3})}},
+ slime:{name:"Acid Slime",art:"🟢",hp:[28,34],act:1,pick:function(e,turn){return turn%3===1?spIntent("debuff",0,{apply:"frail",amt:1}):spIntent("attack",10)}},
+ gremlin:{name:"Gremlin",art:"👺",hp:[38,44],act:1,pick:function(e,turn){return Math.random()<0.5?spIntent("attack",4,{hits:2}):spIntent("attack",9)}},
+ chosen:{name:"Chosen",art:"🦹",hp:[95,103],act:2,pick:function(e,turn){if(turn===0)return spIntent("debuff",0,{apply:"exposed",amt:1});return Math.random()<0.6?spIntent("attack",12):spIntent("attack",4,{hits:3})}},
+ byrd:{name:"Byrd",art:"🦅",hp:[26,32],act:2,pick:function(e,turn){return Math.random()<0.5?spIntent("attack",3,{hits:3}):spIntent("attack",11)}},
+ snakeplant:{name:"Snake Plant",art:"🌿",hp:[75,82],act:2,pick:function(e,turn){return turn%3===2?spIntent("attack",8,{hits:2}):spIntent("attack",13)}},
+ snecko:{name:"Snecko",art:"🐍",hp:[110,120],act:2,pick:function(e,turn){return turn%2===0?spIntent("attack",15):spIntent("debuff",0,{apply:"frail",amt:1})}},
+ mugger:{name:"Mugger",art:"🥷",hp:[48,55],act:2,pick:function(e,turn){return turn===3?spIntent("attack",6,{steal:true}):spIntent("attack",10)}},
+ darkling:{name:"Darkling",art:"🌑",hp:[48,58],act:3,pick:function(e,turn){return Math.random()<0.5?spIntent("attack",9):spIntent("attack",5,{hits:2})}},
+ orbwalker:{name:"Orb Walker",art:"🔮",hp:[92,102],act:3,pick:function(e,turn){return turn%3===2?spIntent("block",15,{might:2,buffBlock:true}):spIntent("attack",15)}},
+ transient:{name:"Transient",art:"👻",hp:[120,135],act:3,pick:function(e,turn){return spIntent("attack",Math.min(30,8+turn*4))}},
+ maw:{name:"The Maw",art:"👄",hp:[105,115],act:3,pick:function(e,turn){return turn%4===3?spIntent("attack",5,{hits:3}):spIntent("attack",14)}}
+};
+var BOSS_DEFS={
+ guardian:{name:"The Guardian",art:"🗿",hp:[220,220],pick:function(e,turn){if(e.phase===0&&e.hp<=130){e.phase=1;return spIntent("buff",0,{might:2,phaseNote:"The Guardian cracks open — enraged!"})}return e.phase===0?(turn%2===0?spIntent("attack",20):spIntent("block",20,{buffBlock:true})):(turn%2===0?spIntent("attack",9,{hits:3}):spIntent("attack",24))}},
+ champ:{name:"The Champ",art:"🏆",hp:[300,300],pick:function(e,turn){if(e.phase===0&&e.hp<=150){e.phase=1;return spIntent("buff",0,{might:4,phaseNote:"The Champ bellows — final stand! +4 Might"})}if(turn%4===3)return spIntent("attack",18);return spIntent("attack",14)}},
+ timeeater:{name:"Time Eater",art:"⏳",hp:[340,340],pick:function(e,turn){if(e.phase===0&&e.hp<=170){e.phase=1;return spIntent("buff",0,{might:3,phaseNote:"Time Eater rewinds — it grows stronger!"})}if(turn%3===2)return spIntent("attack",7,{hits:3});if(turn%5===4)return spIntent("debuff",0,{apply:"frail",amt:1});return spIntent("attack",16)}}
+};
+var ACT_BOSS=["guardian","champ","timeeater"];
+var ACT_POOLS={1:["cultist","jawworm","louse","slime","gremlin"],2:["chosen","byrd","snakeplant","snecko","mugger"],3:["darkling","orbwalker","transient","maw"]};
+
+/* ---------- Mystery events (7) ---------- */
+var EVENT_DEFS=[
+ {name:"The Golden Shrine",text:"A shrine glitters with offerings left by climbers who never came back down.",choices:[
+   {label:"Pray",desc:"Heal 12 HP.",fx:function(){spRun.hp=Math.min(spRun.maxHp,spRun.hp+12);return "Warm light washes over you. Healed 12 HP."}},
+   {label:"Take the offerings",desc:"Gain 90 gold, lose 6 HP to a trap.",fx:function(){spRun.gold+=90;spRun.hp-=6;return "A dart trap! Worth it — +90 gold, −6 HP."}}]},
+ {name:"Forgotten Altar",text:"An altar hums with old power. Something on it wants to be carried.",choices:[
+   {label:"Offer blood",desc:"Lose 8 HP, gain a random relic.",fx:function(){spRun.hp-=8;var r=spGainRelic();return r?("The altar accepts. You gain "+RELIC_DEFS[r].art+" "+RELIC_DEFS[r].name+"!"):"The altar accepts, but you already own every relic. It returns 50 gold."+(spRun.gold+=50,"")}},
+   {label:"Walk away",desc:"Nothing happens.",fx:function(){return "You leave the altar humming behind you."}}]},
+ {name:"The Library",text:"Endless shelves. One book is warm. One chair looks very comfortable.",choices:[
+   {label:"Study the warm book",desc:"Upgrade a random card in your deck.",fx:function(){var up=spRun.deck.filter(function(cd){return !cd.upgraded});if(!up.length)return "Every card is already upgraded. You nap instead (+5 HP)."+(spRun.hp=Math.min(spRun.maxHp,spRun.hp+5),"");var v=spPick(up);v.upgraded=true;return "You master a technique: "+CARD_DEFS[v.id].name+" is upgraded!"}},
+   {label:"Rest in the chair",desc:"Heal 15 HP.",fx:function(){spRun.hp=Math.min(spRun.maxHp,spRun.hp+15);return "Best nap of your life. Healed 15 HP."}}]},
+ {name:"Mysterious Spring",text:"Crystal water bubbles up from deep stone. It smells faintly of copper.",choices:[
+   {label:"Drink",desc:"Heal 20 HP.",fx:function(){spRun.hp=Math.min(spRun.maxHp,spRun.hp+20);return "Refreshing! Healed 20 HP."}},
+   {label:"Dive for what's glinting",desc:"Lose 5 HP, gain 120 gold.",fx:function(){spRun.hp-=5;spRun.gold+=120;return "Coins from a hundred drowned wishes. +120 gold, −5 HP."}}]},
+ {name:"Scrap Pile",text:"Broken weapons, torn cards, and something shiny near the bottom.",choices:[
+   {label:"Search carefully",desc:"Gain 40 gold.",fx:function(){spRun.gold+=40;return "Loose coins and a bent spoon. +40 gold."}},
+   {label:"Dig to the bottom",desc:"Lose 7 HP, gain a random relic.",fx:function(){spRun.hp-=7;var r=spGainRelic();return r?("Sharp, but worth it: "+RELIC_DEFS[r].art+" "+RELIC_DEFS[r].name+"!"):"Nothing but cuts. (−7 HP)"}}]},
+ {name:"Cursed Tome",text:"The tome opens itself. The words rearrange when you blink.",choices:[
+   {label:"Read it",desc:"Gain a random Rare card, lose 10 HP.",fx:function(){spRun.hp-=10;var rares=Object.keys(CARD_DEFS).filter(function(k){return CARD_DEFS[k].rarity==="rare"});var id=spPick(rares);spRun.deck.push(spMakeCard(id));spRun.stats.cards++;return "Power floods in: "+CARD_DEFS[id].name+" added to your deck. (−10 HP)"}},
+   {label:"Burn it",desc:"Gain 60 gold from the grateful ashes.",fx:function(){spRun.gold+=60;return "The ashes spell 'thank you'. +60 gold."}}]},
+ {name:"Wandering Duelist",text:"A duelist blocks the stair. 'Your gold, or your pride. Choose.'",choices:[
+   {label:"Pay 50 gold",desc:"Lose 50 gold, pass safely.",fx:function(){if(spRun.gold<50)return "You can't pay. She laughs and waves you through anyway.";spRun.gold-=50;return "She tips her hat and steps aside."}},
+   {label:"Duel her",desc:"Lose 10 HP, gain 110 gold and bragging rights.",fx:function(){spRun.hp-=10;spRun.gold+=110;return "A close duel — but your footwork wins. +110 gold, −10 HP."}}]}
+];
+
+/* ---------- Map generation: 12 floors/act, branching, always climbable ---------- */
+var FLOOR_TYPES=[["battle"],["battle","mystery"],["battle","shop","mystery"],["elite","battle"],["mystery","battle"],["treasure"],["battle","elite"],["shop","battle"],["battle","mystery","elite"],["rest"],["battle","elite"],["boss"]];
+var NODE_ART={battle:"⚔️",elite:"💀",rest:"🏕️",shop:"🛒",treasure:"💰",mystery:"❓",boss:"👑"};
+var NODE_NAME={battle:"Battle",elite:"Elite",rest:"Rest Site",shop:"Shop",treasure:"Treasure",mystery:"Mystery",boss:"BOSS"};
+function spGenMap(act){
+  var floors=[];
+  for(var f=0;f<12;f++){
+    var n=f===11?1:(f===0?2:spRand(2,3)),nodes=[];
+    for(var i=0;i<n;i++)nodes.push({id:"a"+act+"f"+f+"n"+i,floor:f,type:spPick(FLOOR_TYPES[f]),next:[],done:false});
+    floors.push(nodes);
+  }
+  for(var f2=0;f2<11;f2++){
+    var cur=floors[f2],nxt=floors[f2+1];
+    cur.forEach(function(node){
+      var targets={};var k=spRand(1,Math.min(2,nxt.length));
+      while(Object.keys(targets).length<k)targets[spRand(0,nxt.length-1)]=1;
+      node.next=Object.keys(targets).map(Number);
+    });
+    nxt.forEach(function(node,idx){
+      var hasIn=cur.some(function(cn){return cn.next.indexOf(idx)>=0});
+      if(!hasIn)spPick(cur).next.push(idx);
+    });
+  }
+  return floors;
+}
+function spNodeById(id){if(!spRun||!spRun.map)return null;for(var f=0;f<spRun.map.length;f++)for(var i=0;i<spRun.map[f].length;i++)if(spRun.map[f][i].id===id)return spRun.map[f][i];return null}
+function spAvailableNodes(){
+  if(!spRun)return[];
+  if(!spRun.currentNodeId)return spRun.map[0];
+  var cur=spNodeById(spRun.currentNodeId);if(!cur)return[];
+  if(cur.floor>=11)return[];
+  return cur.next.map(function(idx){return spRun.map[cur.floor+1][idx]});
+}
+
+/* ---------- Run lifecycle & persistence (own keys, additive) ---------- */
+function spSaveRun(){try{if(spRun&&!spRun.over)localStorage.setItem("booklet-doomspire-run",JSON.stringify(spRun));else localStorage.removeItem("booklet-doomspire-run")}catch(e){}}
+function spSaveMeta(){try{localStorage.setItem("booklet-doomspire-meta",JSON.stringify(spMeta))}catch(e){}}
+function spLoadMeta(){try{var r=localStorage.getItem("booklet-doomspire-meta");if(r){var m=JSON.parse(r);if(m)spMeta=Object.assign(spMeta,m)}}catch(e){}}
+function spLoadRun(){try{var r=localStorage.getItem("booklet-doomspire-run");if(!r)return null;var run=JSON.parse(r);if(!run||!run.deck||!run.map)return null;run.deck.forEach(function(cd){if(cd.uid>=spUid)spUid=cd.uid+1});return run}catch(e){return null}}
+function spNewRun(){
+  var deck=[];
+  for(var i=0;i<4;i++)deck.push(spMakeCard("strike"));
+  for(var j=0;j<4;j++)deck.push(spMakeCard("defend"));
+  deck.push(spMakeCard("bash"));deck.push(spMakeCard("iron_wave"));
+  spRun={hp:75,maxHp:75,gold:99,deck:deck,relics:[],potions:[null,null],focus:0,act:1,floor:0,map:spGenMap(1),currentNodeId:null,spireLevel:spMeta.spireLevel,score:0,over:false,won:false,stats:{kills:0,elites:0,cards:0,goldEarned:0,floors:0},shopRemovalUsed:false};
+  spC=null;spMeta.runs++;spSaveMeta();spSaveRun();
+  spLogLines=[];spLog("A new climb begins at Spire Level "+spRun.spireLevel+".");
+  spSyncSpire();spOpenMap();
+  spMsg("Run started! Tap a glowing node on the map to climb. Your run saves automatically on this device.");
+}
+function spEndRun(won){
+  spRun.over=true;spRun.won=won;
+  if(won){spMeta.wins++;spRun.score+=500;if(spRun.spireLevel>=spMeta.spireLevel){spMeta.spireLevel=spRun.spireLevel+1}}
+  if(spRun.act>spMeta.bestAct)spMeta.bestAct=spRun.act;
+  spSaveMeta();spSaveRun();spC=null;spSyncSpire();
+  spShowPick(won?"🏆 VICTORY!":"💀 The Spire claims another climber",function(body){
+    var s=spRun.stats;
+    body.innerHTML="<p style='font-weight:700'>"+(won?"You defeated the Time Eater and conquered the Doomspire at Spire Level "+spRun.spireLevel+"! Spire Level "+spMeta.spireLevel+" is now unlocked — tougher enemies, better rewards.":"Your run ended in Act "+spRun.act+", floor "+(spRun.floor+1)+".")+"</p>"+
+    "<p class='small'>Final score: <strong>"+spRun.score+"</strong><br>Enemies defeated: "+s.kills+" · Elites beaten: "+s.elites+" · Cards collected: "+s.cards+" · Deck size: "+spRun.deck.length+" · Gold earned: "+s.goldEarned+"<br>Lifetime: "+spMeta.wins+" wins in "+spMeta.runs+" runs.</p>";
+    var b=document.createElement("button");b.className="primary";b.textContent=won?"Climb again at Spire Level "+spMeta.spireLevel:"Try again";
+    b.addEventListener("click",function(){spClosePick();spNewRun()});
+    body.appendChild(b);
+    var h=document.createElement("button");h.textContent="Back to map view";h.addEventListener("click",function(){spClosePick();spSyncSpire()});
+    body.appendChild(h);
+  });
+  spBeep(won?"win":"hurt");
+  spRenderArena();
+}
+function spEnter(){
+  spLoadMeta();
+  if(!spRun){var saved=spLoadRun();if(saved)spRun=saved}
+  spSyncSpire();spRenderArena();
+  if(spRun&&!spRun.over&&!spC)spMsg("Run resumed — Act "+spRun.act+", "+spRun.hp+"/"+spRun.maxHp+" HP. Open the Map to keep climbing.");
+  if(!spRun&&!spMeta.tutorialSeen){spOpenOverlay("spTutorialPanel")}
+  else if(spRun&&!spC&&!spRun.over){/* stay on arena with prompt */}
+  if(!spRun)spMsg("No run in progress. Press New Run to start your climb!");
+}
+function spSyncSpire(){
+  if(!spRun){document.getElementById("spHp").textContent="—";document.getElementById("spPotions").textContent="";return}
+  document.getElementById("spHp").textContent=spRun.hp;
+  document.getElementById("spMaxHp").textContent=spRun.maxHp;
+  document.getElementById("spGold").textContent=spRun.gold;
+  document.getElementById("spAct").textContent=spRun.act;
+  document.getElementById("spFloor").textContent=spRun.floor;
+  document.getElementById("spDeckN").textContent=spRun.deck.length;
+  document.getElementById("spFocus").textContent=spRun.focus;
+  document.getElementById("spScore").textContent=spRun.score;
+  document.getElementById("spLevel").textContent="Spire Lv "+spRun.spireLevel;
+  var pot=document.getElementById("spPotions");pot.innerHTML="";
+  spRun.potions.forEach(function(pid,i){
+    var b=document.createElement("button");b.className="potion-btn";b.style.minHeight="1.8rem";b.style.padding=".15rem .5rem";b.style.fontSize=".8rem";
+    b.textContent=pid?(POTION_DEFS[pid].art+" "+POTION_DEFS[pid].name):"🧴 Empty slot";
+    b.disabled=!pid;
+    b.title=pid?POTION_DEFS[pid].desc:"";
+    b.addEventListener("click",function(){spUsePotion(i)});
+    pot.appendChild(b);
+  });
+  document.getElementById("spFocusBtn").disabled=!(spC&&!spC.over&&spRun.focus>=3);
+  document.getElementById("spEndTurn").disabled=!(spC&&!spC.over&&!spC.quizActive);
+  var ml=document.getElementById("spMetaLine");
+  if(ml)ml.textContent="Lifetime: "+spMeta.wins+" wins / "+spMeta.runs+" runs · Unlocked Spire Level "+spMeta.spireLevel;
+}
+
+/* ---------- Overlays & pick panel ---------- */
+function spOpenOverlay(id){closeAllGameOverlays();var el=document.getElementById(id);if(el)el.classList.add("open")}
+function spCloseOverlay(id){var el=document.getElementById(id);if(el)el.classList.remove("open")}
+function spShowPick(title,buildFn){
+  document.getElementById("spPickTitle").textContent=title;
+  document.getElementById("spPickSub").textContent="";
+  var body=document.getElementById("spPickBody");body.innerHTML="";
+  spOpenOverlay("spPickPanel");
+  buildFn(body);
+}
+function spClosePick(){spCloseOverlay("spPickPanel")}
+function spCardButton(inst,cb,price){
+  var def=CARD_DEFS[inst.id];
+  var b=document.createElement("button");b.className="play-card r-"+def.rarity+" t-"+def.type+(inst.upgraded?" upg":"");
+  b.innerHTML="<span class='cost'>"+def.cost+"</span><span class='cname'>"+esc(def.name)+"</span><span class='ctype'>"+def.type+(def.exhaust?" · Exhaust":"")+"</span><span class='cdesc'>"+esc(def.d(inst.upgraded))+"</span><span class='crar'>"+def.rarity+(price!=null?" · "+price+"g":"")+"</span>";
+  b.addEventListener("click",function(){cb()});
+  return b;
+}
+
+/* ---------- Map UI ---------- */
+function spOpenMap(){
+  if(!spRun)return;
+  document.getElementById("spMapAct").textContent=spRun.act;
+  var body=document.getElementById("spMapBody");body.innerHTML="";
+  var avail=spAvailableNodes();
+  for(var f=11;f>=0;f--){
+    var row=document.createElement("div");row.className="map-floor";
+    var lab=document.createElement("span");lab.className="flab";lab.textContent="Floor "+(f+1);row.appendChild(lab);
+    var nodes=document.createElement("div");nodes.className="map-nodes";
+    spRun.map[f].forEach(function(node){
+      var b=document.createElement("button");b.className="map-node";
+      var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;
+      if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");
+      b.innerHTML=NODE_ART[node.type]+"<br>"+NODE_NAME[node.type]+(isCur?"<br><strong>(you)</strong>":"");
+      b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;
+      b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});
+      nodes.appendChild(b);
+    });
+    row.appendChild(nodes);body.appendChild(row);
+  }
+  spSyncSpire();spOpenOverlay("spMapPanel");
+}
+function spCompleteNode(node){
+  node.done=true;spRun.currentNodeId=node.id;spRun.floor=node.floor+1;spRun.stats.floors++;spRun.score+=5;
+  spSaveRun();spSyncSpire();spRenderArena();
+}
+function spEnterNode(node){
+  if(spRun.over)return;
+  spMsg(NODE_NAME[node.type]+" — Act "+spRun.act+", floor "+(node.floor+1)+".");
+  if(node.type==="battle"||node.type==="elite"||node.type==="boss")spStartCombat(node);
+  else if(node.type==="rest")spRestSite(node);
+  else if(node.type==="shop")spShop(node);
+  else if(node.type==="treasure")spTreasure(node);
+  else if(node.type==="mystery")spEvent(node);
+}
+
+/* ---------- Knowledge Surge (quiz from the active pool) ---------- */
+function spBuildQuiz(n){
+  var all=tdBuildGateQuestions();
+  var qs=[];
+  var pool=all.slice();
+  while(qs.length<n&&pool.length)qs.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  while(qs.length<n)qs.push({prompt:"What is 2 + 2?",options:["4","3","5","22"],answer:"4",kindLabel:"Warm-up"});
+  return qs;
+}
+function spKnowledgeSurge(count,done){
+  var qs=spBuildQuiz(count);var idx=0,correct=0;
+  spShowPick("✨ Knowledge Surge — "+activePool().name,function(body){
+    function renderQ(){
+      body.innerHTML="";
+      if(idx>=qs.length){
+        body.innerHTML="<p style='font-weight:700'>"+(correct?("⚡ "+correct+" correct! +"+correct+" Energy this turn and +"+correct+" Focus (you now have "+spRun.focus+")."):"No bonus this time — the fight goes on just the same.")+"</p>";
+        var b=document.createElement("button");b.className="primary";b.textContent="To battle!";b.addEventListener("click",function(){spClosePick();done(correct)});
+        body.appendChild(b);return;
+      }
+      var q=qs[idx];
+      var p=document.createElement("p");p.style.fontWeight="800";p.textContent="Question "+(idx+1)+" of "+qs.length+": "+q.prompt;body.appendChild(p);
+      q.options.forEach(function(opt){
+        var b=document.createElement("button");b.className="opt";b.textContent=opt;
+        b.addEventListener("click",function(){
+          body.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+          if(opt===q.answer){b.classList.add("right");correct++;spRun.focus++;spBeep("good")}
+          else{b.classList.add("wrong");body.querySelectorAll(".opt").forEach(function(x){if(x.textContent===q.answer)x.classList.add("right")});spBeep("hurt")}
+          idx++;setTimeout(renderQ,750);
+        });
+        body.appendChild(b);
+      });
+    }
+    renderQ();
+  });
+}
+
+/* ---------- Combat ---------- */
+function spMakeEnemy(defId,isBoss){
+  var def=isBoss?BOSS_DEFS[defId]:ENEMY_DEFS[defId];
+  var scale=isBoss?(1+0.06*spRun.spireLevel):(1+0.14*(spRun.act-1)+0.09*spRun.spireLevel);
+  var hp=Math.round(spRand(def.hp[0],def.hp[1])*scale);
+  var e={uid:spUid++,defId:defId,name:def.name,art:def.art,hp:hp,maxHp:hp,block:0,status:{might:0,frail:0,exposed:0,venom:0},turn:0,phase:0,intent:null,isBoss:!!isBoss,def:def,id:defId+"-"+spUid};
+  e.intent=def.pick(e,0);return e;
+}
+function spStartCombat(node){
+  var type=node.type;
+  var enemies=[];
+  if(type==="boss"){enemies.push(spMakeEnemy(ACT_BOSS[spRun.act-1],true))}
+  else if(type==="elite"){
+    var pool=ACT_POOLS[spRun.act];
+    enemies.push(spMakeEnemy(spPick(pool)));
+    var second=spMakeEnemy(spPick(pool));second.hp=Math.round(second.hp*0.8);second.maxHp=second.hp;enemies.push(second);
+    enemies.forEach(function(e){e.hp=Math.round(e.hp*1.25);e.maxHp=e.hp});
+  }else{
+    var pool2=ACT_POOLS[spRun.act];var roll=Math.random();
+    if(spRun.act>=1&&roll<0.3){enemies.push(spMakeEnemy("louse"));enemies.push(spMakeEnemy("louse"));enemies.push(spMakeEnemy(spPick(pool2)))}
+    else if(roll<0.65){enemies.push(spMakeEnemy(spPick(pool2)));enemies.push(spMakeEnemy(spPick(pool2)))}
+    else enemies.push(spMakeEnemy(spPick(pool2)));
+    enemies=enemies.slice(0,3);
+  }
+  spC={enemies:enemies,hand:[],draw:shuffle(spRun.deck.slice()),discard:[],exhaust:[],energy:3,block:0,turn:0,playerStatus:{might:0,frail:0,exposed:0,venom:0},powers:{},attacksPlayed:0,rampage:0,over:false,type:type,node:node,pending:-1,pendingPotion:null,quizActive:true,flameBarrier:0,lastHitId:null,blockFlash:false,bonusEnergy:0};
+  if(spHasRelic("bag_marbles"))enemies.forEach(function(e){e.status.exposed++});
+  if(spHasRelic("vajra"))spC.playerStatus.might++;
+  if(spHasRelic("anchor"))spC.block+=10;
+  spLogLines=[];spLog((type==="boss"?"👑 BOSS: ":type==="elite"?"💀 Elite fight: ":"⚔️ Battle: ")+enemies.map(function(e){return e.name}).join(", ")+" appear!");
+  spRenderArena();spSyncSpire();
+  var qn=type==="battle"?1:2;
+  spKnowledgeSurge(qn,function(correct){
+    spC.quizActive=false;spC.bonusEnergy=correct;
+    spStartTurn();
+  });
+}
+function spStartTurn(){
+  var c=spC;if(!c||c.over)return;
+  c.turn++;
+  /* venom ticks on player */
+  if(c.playerStatus.venom>0){spRun.hp-=c.playerStatus.venom;spLog("Venom deals "+c.playerStatus.venom+" damage to you.");c.playerStatus.venom=Math.max(0,c.playerStatus.venom-1);if(spRun.hp<=0){spPlayerDies();return}}
+  if(!c.powers.barricade)c.block=0;
+  c.flameBarrier=spHasRelic("bronze_scales")?3:0;
+  if(c.powers.demonForm){c.playerStatus.might+=c.powers.demonForm;spLog("Demon Form: +"+c.powers.demonForm+" Might.")}
+  if(spHasRelic("red_skull")&&spRun.hp<=spRun.maxHp/2&&!c.redSkullOn){c.playerStatus.might+=3;c.redSkullOn=true;spLog("Red Skull: +3 Might!")}
+  if(spHasRelic("red_skull")&&spRun.hp>spRun.maxHp/2&&c.redSkullOn){c.playerStatus.might-=3;c.redSkullOn=false}
+  c.energy=3+(c.turn===1?(c.bonusEnergy+(spHasRelic("lantern")?1:0)):0);
+  if(spHasRelic("happy_flower")&&c.turn>1&&c.turn%3===0){c.energy++;spLog("Happy Flower: +1 Energy.")}
+  var drawN=5+(c.turn===1&&spHasRelic("bag_prep")?2:0);
+  spDraw(c,drawN);
+  c.pending=-1;
+  spMsg("Turn "+c.turn+" — "+c.energy+" energy. Play cards (keys 1–9), then End Turn (E).");
+  spRenderArena();spSyncSpire();
+}
+function spRenderArena(){
+  var box=document.getElementById("spEnemies");box.innerHTML="";
+  var pb=document.getElementById("spPlayerBox");
+  if(!spRun){box.innerHTML="<p style='text-align:center;width:100%'>Press <strong>New Run</strong> below to begin the climb.</p>";pb.textContent="🧙 No run";document.getElementById("spPiles").innerHTML="";document.getElementById("spHand").innerHTML="";return}
+  if(!spC){
+    box.innerHTML="<div style='text-align:center;width:100%;padding:10px'><div style='font-size:2.6rem'>🗼</div><p style='font-weight:700;margin:4px 0'>Act "+spRun.act+" — "+(spRun.currentNodeId?"climbing…":"at the foot of the Spire")+"</p><p style='font-size:.85rem;opacity:.9;margin:2px 0'>HP "+spRun.hp+"/"+spRun.maxHp+" · "+spRun.deck.length+" cards · Relics: "+(spRun.relics.length?spRun.relics.map(function(r){return RELIC_DEFS[r].art}).join(" "):"none yet")+"</p><button class='primary' id='spOpenMapBtn2'>🗺️ Open the map</button></div>";
+    var b2=document.getElementById("spOpenMapBtn2");if(b2)b2.addEventListener("click",function(){spOpenMap()});
+    pb.textContent="🧙 You · "+spRun.hp+"/"+spRun.maxHp+" HP";
+    document.getElementById("spPiles").innerHTML="";document.getElementById("spHand").innerHTML="";
+    return;
+  }
+  var c=spC;
+  c.enemies.forEach(function(e,idx){
+    var d=document.createElement("div");d.className="enemy-card"+(e.hp<=0?" dead":"")+(((c.pending>=0||c.pendingPotion!=null)&&e.hp>0)?" targetable":"")+(c.lastHitId===e.id?" hitflash":"");
+    var st=[];if(e.status.might)st.push("Might "+e.status.might);if(e.status.exposed)st.push("Exposed "+e.status.exposed);if(e.status.frail)st.push("Frail "+e.status.frail);if(e.status.venom)st.push("Venom "+e.status.venom);
+    d.innerHTML="<div class='eart'>"+e.art+"</div><div class='ename'>"+esc(e.name)+(e.isBoss?" 👑":"")+"</div>"+
+      "<div class='hpbar'><i style='width:"+Math.max(0,100*e.hp/e.maxHp)+"%'></i></div>"+
+      "<div class='ehp'>"+Math.max(0,e.hp)+"/"+e.maxHp+(e.block?" · 🛡️ "+e.block:"")+"</div>"+
+      (e.hp>0?"<span class='intent'>"+esc(e.intent?e.intent.desc:"")+"</span>":"<div class='estat'>Defeated</div>")+
+      (st.length?"<div class='estat'>"+esc(st.join(" · "))+"</div>":"");
+    if(e.hp>0&&(c.pending>=0||c.pendingPotion!=null))d.addEventListener("click",function(){
+      if(c.pendingPotion!=null){
+        var pi=c.pendingPotion,pid=spRun.potions[pi];c.pendingPotion=null;
+        if(pid){POTION_DEFS[pid].fx(c,c.enemies[idx]);spRun.potions[pi]=null;spLog("Threw "+POTION_DEFS[pid].name+" at "+c.enemies[idx].name+".")}
+        spSyncSpire();spRenderArena();
+        if(spAliveEnemies(c).length===0&&!c.over)spWinCombat();
+        return;
+      }
+      spPlayCard(c.pending,idx);
+    });
+    box.appendChild(d);
+  });
+  c.lastHitId=null;
+  var pst=[];if(c.playerStatus.might)pst.push("Might "+c.playerStatus.might);if(c.playerStatus.frail)pst.push("Frail "+c.playerStatus.frail);if(c.playerStatus.exposed)pst.push("Exposed "+c.playerStatus.exposed);if(c.playerStatus.venom)pst.push("Venom "+c.playerStatus.venom);
+  var pw=Object.keys(c.powers).map(function(k){return k==="demonForm"?"Demon Form":k==="barricade"?"Barricade":k==="juggernaut"?"Juggernaut":"Corruption"});
+  pb.innerHTML="🧙 You · ❤️ "+spRun.hp+"/"+spRun.maxHp+" · ⚡ "+c.energy+" · 🛡️ "+c.block+(pst.length?" · "+esc(pst.join(" · ")):"")+(pw.length?"<br>⚡ Powers: "+esc(pw.join(", ")):"");
+  if(c.blockFlash){pb.classList.remove("blockflash");void pb.offsetWidth;pb.classList.add("blockflash");c.blockFlash=false}
+  document.getElementById("spPiles").innerHTML="<span class='pile'>Draw "+c.draw.length+"</span><span class='pile'>Discard "+c.discard.length+"</span><span class='pile'>Exhaust "+c.exhaust.length+"</span><span class='pile'>Turn "+c.turn+"</span>"+(c.pending>=0?"<span class='pile' style='background:#7a5b12'>Pick a target enemy above!</span>":"");
+  var hand=document.getElementById("spHand");hand.innerHTML="";
+  c.hand.forEach(function(inst,idx){
+    var def=CARD_DEFS[inst.id];var cost=spCardCost(c,inst);
+    var b=spCardButton(inst,function(){spTryPlayCard(idx)});
+    b.querySelector(".cost").textContent=cost;
+    if(idx===c.pending)b.classList.add("pending");
+    if(cost>c.energy)b.disabled=true;
+    var key=document.createElement("span");key.style.cssText="position:absolute;bottom:4px;right:7px;font-size:.68rem;font-weight:800;opacity:.6";key.textContent=(idx+1);b.appendChild(key);
+    hand.appendChild(b);
+  });
+}
+function spTryPlayCard(idx){
+  var c=spC;if(!c||c.over||c.quizActive)return;
+  var inst=c.hand[idx];if(!inst)return;
+  var def=CARD_DEFS[inst.id];
+  if(spCardCost(c,inst)>c.energy){spMsg("Not enough energy for "+def.name+".");return}
+  var alive=spAliveEnemies(c);
+  if(def.target==="enemy"&&alive.length>1){c.pending=c.pending===idx?-1:idx;spMsg(c.pending>=0?def.name+" selected — now tap an enemy to hit.":"Selection cancelled.");spRenderArena();return}
+  spPlayCard(idx,alive.length?c.enemies.indexOf(alive[0]):-1);
+}
+function spPlayCard(idx,targetIdx){
+  var c=spC;if(!c||c.over)return;
+  var inst=c.hand[idx];if(!inst)return;
+  var def=CARD_DEFS[inst.id];var cost=spCardCost(c,inst);
+  if(cost>c.energy)return;
+  var target=targetIdx>=0?c.enemies[targetIdx]:null;
+  if(def.target==="enemy"&&(!target||target.hp<=0))target=spAliveEnemies(c)[0]||null;
+  c.energy-=cost;c.pending=-1;c._playing=inst;
+  c.hand.splice(idx,1);
+  spBeep(def.type==="attack"?"hit":"play");
+  spLog("Played "+def.name+(inst.upgraded?"+":"")+".");
+  def.fx(c,target,inst.upgraded);
+  c._playing=null;
+  if(def.type==="power"){/* powers leave play */}
+  else if(def.exhaust||(c.powers.corruption&&def.type==="skill"))c.exhaust.push(inst);
+  else if(inst.id!=="fiend_fire")c.discard.push(inst);
+  else c.exhaust.push(inst);
+  spSyncSpire();spRenderArena();
+  if(spAliveEnemies(c).length===0&&!c.over)spWinCombat();
+  else if(spRun.hp<=0)spPlayerDies();
+}
+function spEndTurn(){
+  var c=spC;if(!c||c.over||c.quizActive)return;
+  /* discard hand */
+  c.hand.forEach(function(inst){c.discard.push(inst)});c.hand=[];c.pending=-1;
+  /* enemy venom ticks, then intents */
+  spAliveEnemies(c).slice().forEach(function(e){
+    if(e.status.venom>0){var d=e.status.venom;var bl=Math.min(e.block,0);e.hp-=d;e.status.venom--;spLog(e.name+" takes "+d+" Venom damage.");if(e.hp<=0)spKillEnemy(c,e)}
+  });
+  if(spAliveEnemies(c).length===0){spRenderArena();spWinCombat();return}
+  spAliveEnemies(c).forEach(function(e){
+    var it=e.intent;if(!it)return;
+    if(it.kind==="attack"){
+      var hits=it.hits||1;
+      for(var h=0;h<hits;h++){
+        var d=it.value+(e.status.might||0);
+        if(c.playerStatus.exposed>0)d=Math.floor(d*1.5);
+        var blocked=Math.min(c.block,d);c.block-=blocked;var taken=d-blocked;
+        spRun.hp-=taken;
+        if(c.flameBarrier>0){var fb=c.flameBarrier;var ebl=Math.min(e.block,fb);e.block-=ebl;e.hp-=(fb-ebl);if(e.hp<=0)spKillEnemy(c,e)}
+        spLog(e.name+" hits you for "+taken+(blocked?" ("+blocked+" blocked)":"")+".");
+        if(spRun.hp<=0)break;
+      }
+      if(it.steal){var stolen=Math.min(15,spRun.gold);spRun.gold-=stolen;spLog("The Mugger steals "+stolen+" gold!")}
+    }else if(it.kind==="block"){var b=it.value;if(e.status.frail>0)b=Math.floor(b*0.75);e.block+=b;if(it.might)e.status.might+=it.might;spLog(e.name+" gains "+b+" Block"+(it.might?" and Might":"")+".")}
+    else if(it.kind==="buff"){if(it.might)e.status.might+=it.might;spLog(e.name+" buffs itself"+(it.might?" (+"+it.might+" Might)":"")+".")}
+    else if(it.kind==="debuff"){if(it.apply){c.playerStatus[it.apply]=(c.playerStatus[it.apply]||0)+(it.amt||1);spLog(e.name+" applies "+it.apply+" to you!")}}
+    if(it.phaseNote)spLog("⚠️ "+it.phaseNote);
+    e.turn++;e.intent=e.def.pick(e,e.turn);
+  });
+  spBeep("hurt");
+  if(spRun.hp<=0){spPlayerDies();return}
+  /* decay player statuses */
+  if(c.playerStatus.frail>0)c.playerStatus.frail--;
+  if(c.playerStatus.exposed>0)c.playerStatus.exposed--;
+  spSyncSpire();spRenderArena();
+  if(spAliveEnemies(c).length===0){spWinCombat();return}
+  spStartTurn();
+}
+function spPlayerDies(){if(!spC)return;spC.over=true;spRun.hp=0;spSyncSpire();spRenderArena();spLog("You have fallen…");setTimeout(function(){spEndRun(false)},600)}
+function spWinCombat(){
+  var c=spC;if(!c||c.over)return;c.over=true;
+  var type=c.type,node=c.node;
+  var gold=type==="boss"?spRand(95,115):type==="elite"?spRand(45,60):spRand(18,32);
+  gold=Math.round(gold*(1+0.1*spRun.spireLevel));
+  spRun.gold+=gold;spRun.stats.goldEarned+=gold;
+  spRun.score+=type==="boss"?150*spRun.act:type==="elite"?75:25;
+  if(type==="elite")spRun.stats.elites++;
+  /* relic post-combat heals */
+  if(spHasRelic("burning_blood")){spRun.hp=Math.min(spRun.maxHp,spRun.hp+6);spLog("Burning Blood heals 6.")}
+  if(spHasRelic("meat_bone")&&spRun.hp<=spRun.maxHp/2){spRun.hp=Math.min(spRun.maxHp,spRun.hp+12);spLog("Meat on the Bone heals 12.")}
+  var potionGot=null;
+  if(Math.random()<0.4)potionGot=spGainPotion();
+  spBeep("win");spC=null;
+  spCompleteNode(node);
+  spLog("Victory! +"+gold+" gold."+(potionGot?" Found a "+POTION_DEFS[potionGot].name+"!":""));
+  if(type==="boss"){spBossReward(node);return}
+  var relicGot=type==="elite"?spGainRelic():null;
+  spCardReward(type==="elite"?0.08:0,function(){
+    if(relicGot)spMsg("Elite relic: "+RELIC_DEFS[relicGot].art+" "+RELIC_DEFS[relicGot].name+" — "+RELIC_DEFS[relicGot].desc);
+    spOpenMap();
+  });
+}
+function spCardReward(boost,after){
+  var choices=spRewardPool(boost);
+  spShowPick("🎁 Choose a card (or skip)",function(body){
+    document.getElementById("spPickSub").textContent="Victory spoils. Adding cards makes your deck stronger — but bigger decks draw key cards less often.";
+    var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0";
+    choices.forEach(function(id){
+      var inst=spMakeCard(id);
+      wrap.appendChild(spCardButton(inst,function(){
+        spRun.deck.push(inst);spRun.stats.cards++;spSaveRun();spSyncSpire();spClosePick();spMsg("Added "+CARD_DEFS[id].name+" to your deck.");if(after)after();
+      }));
+    });
+    body.appendChild(wrap);
+    var skip=document.createElement("button");skip.textContent="Skip — take 5 gold instead";
+    skip.addEventListener("click",function(){spRun.gold+=5;spSaveRun();spClosePick();if(after)after()});
+    body.appendChild(skip);
+  });
+}
+function spBossReward(node){
+  var relicGot=spGainRelic();
+  if(spRun.act>=3){spEndRun(true);return}
+  spShowPick("👑 Boss defeated!",function(body){
+    body.innerHTML="<p style='font-weight:700'>Act "+spRun.act+" cleared! "+(relicGot?"You claim the boss's relic: "+RELIC_DEFS[relicGot].art+" <strong>"+RELIC_DEFS[relicGot].name+"</strong> — "+esc(RELIC_DEFS[relicGot].desc):"")+"</p><p class='small'>The Spire grows taller… Act "+(spRun.act+1)+" awaits, with stronger foes.</p>";
+    var b=document.createElement("button");b.className="primary";b.textContent="Climb to Act "+(spRun.act+1);
+    b.addEventListener("click",function(){
+      spRun.act++;spRun.map=spGenMap(spRun.act);spRun.currentNodeId=null;spRun.floor=0;spSaveRun();spClosePick();spSyncSpire();spRenderArena();spOpenMap();
+    });
+    body.appendChild(b);
+  });
+}
+function spUsePotion(i){
+  var pid=spRun.potions[i];if(!pid)return;
+  var def=POTION_DEFS[pid];
+  if(!spC||spC.over){
+    if(pid==="vitality"){spRun.hp=Math.min(spRun.maxHp,spRun.hp+15);spRun.potions[i]=null;spMsg("Drank the Vitality Draught: +15 HP.");spSaveRun();spSyncSpire();spRenderArena()}
+    else spMsg(def.name+" can only be used in combat.");
+    return;
+  }
+  if(def.target==="enemy"&&spAliveEnemies(spC).length>1&&spC.pendingPotion==null){
+    spC.pendingPotion=i;spMsg("Tap an enemy to throw the "+def.name+". (Tap the potion again to cancel.)");
+    spRenderArena();
+    return;
+  }
+  if(spC.pendingPotion===i){spC.pendingPotion=null;spC.pending=-1;spRenderArena();return}
+  def.fx(spC,spAliveEnemies(spC)[0]||null);
+  spRun.potions[i]=null;spBeep("play");spLog("Used "+def.name+".");
+  spSyncSpire();spRenderArena();
+  if(spAliveEnemies(spC).length===0&&!spC.over)spWinCombat();
+}
+
+/* ---------- Rest / Shop / Treasure / Events ---------- */
+function spRestSite(node){
+  spShowPick("🏕️ Rest Site",function(body){
+    document.getElementById("spPickSub").textContent="A quiet ledge. Rest, or hone a card?";
+    var heal=Math.floor(spRun.maxHp*0.3);
+    var row=document.createElement("div");row.className="row";
+    var b1=document.createElement("button");b1.className="primary";b1.textContent="🔥 Rest — heal "+heal+" HP";
+    b1.addEventListener("click",function(){
+      spRun.hp=Math.min(spRun.maxHp,spRun.hp+heal);spClosePick();spCompleteNode(node);
+      if(spHasRelic("dream_catcher")){spCardReward(0,function(){spMsg("Rested (+ "+heal+" HP) and dreamed a new card.");spOpenMap()})}
+      else{spMsg("You rest by the fire. +"+heal+" HP.");spOpenMap()}
+    });
+    var b2=document.createElement("button");b2.textContent="⚒️ Smith — upgrade a card";
+    b2.addEventListener("click",function(){spUpgradePicker(node,body)});
+    row.appendChild(b1);row.appendChild(b2);body.appendChild(row);
+  });
+}
+function spUpgradePicker(node,body){
+  body.innerHTML="<p style='font-weight:700'>Choose a card to upgrade:</p>";
+  var list=document.createElement("div");list.className="decklist";
+  spRun.deck.forEach(function(inst){
+    var b=spCardButton(inst,function(){
+      inst.upgraded=true;spClosePick();spCompleteNode(node);spMsg(CARD_DEFS[inst.id].name+" upgraded!");spOpenMap();
+    });
+    if(inst.upgraded){b.disabled=true;b.style.opacity=".5"}
+    list.appendChild(b);
+  });
+  body.appendChild(list);
+}
+function spShop(node){
+  var cards=spRewardPool(0.05).map(function(id){var def=CARD_DEFS[id];var price=def.rarity==="rare"?spRand(140,170):def.rarity==="uncommon"?spRand(68,85):spRand(45,60);if(spHasRelic("membership_card"))price=Math.round(price*0.75);return{id:id,price:price,sold:false}});
+  var relicId=null;var avail=Object.keys(RELIC_DEFS).filter(function(k){return spRun.relics.indexOf(k)<0});if(avail.length)relicId=spPick(avail);
+  var relicPrice=spHasRelic("membership_card")?135:175;
+  var pots=[spPick(Object.keys(POTION_DEFS)),spPick(Object.keys(POTION_DEFS))];
+  var removalPrice=75,removalUsed=false;
+  function render(body){
+    body.innerHTML="";
+    document.getElementById("spPickSub").textContent="You have "+spRun.gold+" gold. The shopkeeper nods at your coin purse.";
+    var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0";
+    cards.forEach(function(item){
+      if(item.sold){var s=document.createElement("span");s.className="chip";s.textContent=CARD_DEFS[item.id].name+" — SOLD";wrap.appendChild(s);return}
+      var inst=spMakeCard(item.id);
+      var b=spCardButton(inst,function(){
+        if(spRun.gold<item.price){spMsg("Not enough gold for "+CARD_DEFS[item.id].name+".");return}
+        spRun.gold-=item.price;item.sold=true;spRun.deck.push(spMakeCard(item.id));spRun.stats.cards++;spSaveRun();spSyncSpire();render(body);
+      },item.price);
+      if(spRun.gold<item.price)b.disabled=true;
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    var row=document.createElement("div");row.className="row";
+    if(relicId){
+      var rb=document.createElement("button");rb.textContent=RELIC_DEFS[relicId].art+" "+RELIC_DEFS[relicId].name+" — "+relicPrice+"g ("+RELIC_DEFS[relicId].desc+")";
+      rb.disabled=spRun.gold<relicPrice;
+      rb.addEventListener("click",function(){spRun.gold-=relicPrice;spRun.relics.push(relicId);relicId=null;spSaveRun();spSyncSpire();render(body)});
+      row.appendChild(rb);
+    }
+    pots.forEach(function(pid,pi){
+      if(!pid)return;
+      var pb=document.createElement("button");pb.textContent=POTION_DEFS[pid].art+" "+POTION_DEFS[pid].name+" — "+spPotionPrice()+"g";
+      pb.disabled=spRun.gold<spPotionPrice()||(spRun.potions[0]&&spRun.potions[1]);
+      pb.addEventListener("click",function(){if(spGainPotionFixed(pid)){spRun.gold-=spPotionPrice();pots[pi]=null;spSaveRun();spSyncSpire();render(body)}});
+      row.appendChild(pb);
+    });
+    body.appendChild(row);
+    var row2=document.createElement("div");row2.className="row";row2.style.marginTop="8px";
+    var rm=document.createElement("button");rm.textContent="🗑️ Remove a card — "+removalPrice+"g";rm.disabled=removalUsed||spRun.gold<removalPrice;
+    rm.addEventListener("click",function(){
+      body.innerHTML="<p style='font-weight:700'>Choose a card to remove forever:</p>";
+      var list=document.createElement("div");list.className="decklist";
+      spRun.deck.forEach(function(inst,idx){
+        var b=spCardButton(inst,function(){spRun.deck.splice(idx,1);spRun.gold-=removalPrice;removalUsed=true;spSaveRun();spSyncSpire();render(body)});
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      var back=document.createElement("button");back.textContent="← Back to shop";back.addEventListener("click",function(){render(body)});body.appendChild(back);
+    });
+    row2.appendChild(rm);
+    var leave=document.createElement("button");leave.className="primary";leave.textContent="Leave shop";
+    leave.addEventListener("click",function(){spClosePick();spCompleteNode(node);spOpenMap()});
+    row2.appendChild(leave);
+    body.appendChild(row2);
+  }
+  spShowPick("🛒 Shop",function(body){render(body)});
+}
+function spGainPotionFixed(pid){if(spRun.potions[0]&&spRun.potions[1])return false;spRun.potions[spRun.potions[0]?1:0]=pid;return true}
+function spTreasure(node){
+  var gold=spRand(40,80);spRun.gold+=gold;spRun.stats.goldEarned+=gold;
+  var relicGot=spGainRelic();
+  spShowPick("💰 Treasure!",function(body){
+    body.innerHTML="<p style='font-weight:700'>You pry open a mossy chest: +"+gold+" gold"+(relicGot?" and the relic "+RELIC_DEFS[relicGot].art+" <strong>"+RELIC_DEFS[relicGot].name+"</strong> — "+esc(RELIC_DEFS[relicGot].desc):"")+"!</p>";
+    var b=document.createElement("button");b.className="primary";b.textContent="Pocket it and climb on";
+    b.addEventListener("click",function(){spClosePick();spCompleteNode(node);spOpenMap()});
+    body.appendChild(b);
+  });
+  spSaveRun();
+}
+function spEvent(node){
+  var ev=spPick(EVENT_DEFS);
+  spShowPick("❓ "+ev.name,function(body){
+    document.getElementById("spPickSub").textContent=ev.text;
+    ev.choices.forEach(function(ch){
+      var b=document.createElement("button");b.className="opt";b.innerHTML="<strong>"+esc(ch.label)+"</strong> — "+esc(ch.desc);
+      b.addEventListener("click",function(){
+        var result=ch.fx();
+        if(spRun.hp<=0){spRun.hp=0;spClosePick();spEndRun(false);return}
+        spSaveRun();spSyncSpire();
+        body.innerHTML="<p style='font-weight:700'>"+esc(result)+"</p>";
+        var done=document.createElement("button");done.className="primary";done.textContent="Climb on";
+        done.addEventListener("click",function(){spClosePick();spCompleteNode(node);spOpenMap()});
+        body.appendChild(done);
+      });
+      body.appendChild(b);
+    });
+  });
+}
+
+/* ---------- Deck viewer, toolbar, keyboard ---------- */
+function spRenderDeck(){
+  document.getElementById("spDeckCount").textContent=spRun?spRun.deck.length:0;
+  var rl=document.getElementById("spRelicLine");
+  rl.innerHTML=spRun&&spRun.relics.length?("<strong>Relics:</strong> "+spRun.relics.map(function(r){return "<span class='spire-relic' title='"+esc(RELIC_DEFS[r].desc)+"'>"+RELIC_DEFS[r].art+" "+esc(RELIC_DEFS[r].name)+"</span>"}).join("")):"<span class='small'>No relics yet — elites, treasure, and shops provide them.</span>";
+  var list=document.getElementById("spDeckList");list.innerHTML="";
+  if(!spRun)return;
+  spRun.deck.slice().sort(function(a,b){return CARD_DEFS[a.id].cost-CARD_DEFS[b.id].cost}).forEach(function(inst){
+    var b=spCardButton(inst,function(){});b.style.cursor="default";list.appendChild(b);
+  });
+}
+document.getElementById("spMapBtn").addEventListener("click",function(){if(spRun&&!spC)spOpenMap();else if(spC)spMsg("Finish this fight first — the map waits.");this.blur()});
+document.getElementById("spDeckBtn").addEventListener("click",function(){spRenderDeck();toggleGameOverlay("spDeckPanel",this);this.blur()});
+document.getElementById("spHelpBtn").addEventListener("click",function(){toggleGameOverlay("spHelpPanel",this);this.blur()});
+document.getElementById("spEndTurn").addEventListener("click",function(){spEndTurn();this.blur()});
+document.getElementById("spFocusBtn").addEventListener("click",function(){
+  if(spC&&!spC.over&&spRun.focus>=3){spRun.focus-=3;spDraw(spC,2);spLog("Focus spent: drew 2 cards.");spSyncSpire();spRenderArena()}
+  this.blur();
+});
+document.getElementById("spSoundBtn").addEventListener("click",function(){spSoundOn=!spSoundOn;this.textContent=spSoundOn?"🔊 Sound":"🔇 Muted";this.blur()});
+document.getElementById("spNewRunBtn").addEventListener("click",function(){
+  if(spRun&&!spRun.over){spShowPick("Start a new run?",function(body){body.innerHTML="<p>Your current climb (Act "+spRun.act+", floor "+spRun.floor+") will be abandoned.</p>";var y=document.createElement("button");y.className="primary";y.textContent="Yes — new run";y.addEventListener("click",function(){spClosePick();spC=null;spNewRun()});body.appendChild(y);var n=document.createElement("button");n.textContent="Keep climbing";n.addEventListener("click",function(){spClosePick()});body.appendChild(n)});}
+  else spNewRun();
+  this.blur();
+});
+document.getElementById("spAbandon").addEventListener("click",function(){spCloseOverlay("spMapPanel");spEndRun(false)});
+document.getElementById("spTutStart").addEventListener("click",function(){spMeta.tutorialSeen=true;spSaveMeta();spCloseOverlay("spTutorialPanel");if(!spRun)spNewRun();this.blur()});
+document.addEventListener("click",function(e){
+  if(currentView!=="ch6")return;
+  var b=e.target.closest("button");if(b)setTimeout(function(){b.blur()},0);
+});
+window.addEventListener("keydown",function(e){
+  if(currentView!=="ch6")return;
+  if(document.getElementById("quizModal").classList.contains("on"))return;
+  if(e.key===" "){e.preventDefault();return}
+  if(e.key==="Escape"){closeAllGameOverlays();if(spC)spC.pending=-1;spRenderArena();return}
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  var anyOverlay=document.querySelector("#view-ch6 .game-overlay.open");
+  if(anyOverlay)return;
+  if(!spC||spC.over||spC.quizActive)return;
+  if(e.key>="1"&&e.key<="9"){e.preventDefault();spTryPlayCard(parseInt(e.key,10)-1)}
+  else if(e.key==="e"||e.key==="E"||e.key==="Enter"){e.preventDefault();spEndTurn()}
+});
+spLoadMeta();
 
 /* ================= PERSISTENCE + SAVE CODES ================= */
 /* Layer 1: localStorage, so saves and custom pools survive a reload on
