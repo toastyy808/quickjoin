@@ -169,6 +169,71 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   .td-side .opt{padding:.3rem .6rem}
   .td-side .shop button{padding:.35rem .55rem}
 }
+/* ---- Chapter 4 full-page battle map: entering the chapter opens straight
+   onto the fight. The grass map fills the whole viewport edge to edge; the
+   12x8 board keeps its true proportions (taps stay accurate) and is as
+   large as the screen allows, with controls spread around its edges:
+   Home top-left, resources top, towers down the left, Quiz Gate / Save-Code
+   / pause / speed down the right, Start along the bottom. Panels open over
+   the map. ---- */
+body.td-mode{background:#a8c67a}
+body.td-mode .wrap{max-width:none;padding:0;height:100dvh}
+#view-ch4.on{height:100dvh}
+.td-shell{position:relative;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
+  background-color:#a8c67a;
+  background-image:conic-gradient(#bbd98a 25%,#a8c67a 0 50%,#bbd98a 0 75%,#a8c67a 0);
+  background-size:calc(min(100vw,150dvh)/6) calc(min(100vw,150dvh)/6)}
+.td-board{position:absolute;inset:0;border-radius:0}
+body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dvh*1.5));max-height:100%;height:auto;border:0;border-radius:0;box-shadow:0 0 0 2px rgba(47,74,32,.35),0 14px 44px rgba(34,48,31,.35)}
+.td-float{position:absolute;z-index:5}
+.td-home-wrap{top:10px;left:10px}
+.td-home-wrap button,.td-actions button,.td-start-wrap button{box-shadow:0 4px 14px rgba(34,48,31,.35)}
+.td-hud{top:10px;left:50%;transform:translateX(-50%);justify-content:center;max-width:min(680px,calc(100% - 300px));pointer-events:none}
+.td-hud .stat{background:rgba(255,253,246,.94);box-shadow:0 3px 10px rgba(34,48,31,.28)}
+.td-status{max-height:none;line-height:1.35;left:50%;transform:translateX(-50%);bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:max-content;max-width:min(620px,calc(100% - 260px));text-align:center;background:rgba(34,48,31,.82);color:#fffdf6;border-radius:999px;padding:.32rem .9rem;box-shadow:0 4px 14px rgba(34,48,31,.35);pointer-events:none}
+.td-tower-rail{left:10px;top:50%;transform:translateY(-50%);width:98px;background:rgba(255,253,246,.94);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(34,48,31,.32);padding:8px}
+.td-rail-label{font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);text-align:center;margin:0 0 6px}
+.td-tower-rail .shop{grid-template-columns:1fr;gap:6px;margin:0}
+.td-tower-rail .shop button{padding:.38rem .45rem;font-size:.74rem;line-height:1.25;border-radius:9px}
+.td-tower-rail .shop .tdesc{display:none}
+.td-actions{right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;width:118px}
+.td-actions button{padding:.55rem .5rem;font-size:.9rem}
+.td-actions button.toggle-on{outline:3px solid var(--gold);outline-offset:1px}
+.td-actions .needs-attn{border-color:var(--gold);background:var(--gold-bg)}
+#tdSaveBtn{background:var(--gold);border-color:var(--gold);color:#fff}
+.td-start-wrap{left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;justify-content:center;max-width:calc(100% - 20px)}
+.td-start-wrap button{font-size:1.02rem;padding:.65rem 1.4rem;border-radius:999px;max-width:calc(100vw - 24px)}
+/* Gate / save panels open over the middle of the map */
+#tdSavePanel #tdSlots{grid-template-columns:1fr}
+#tdGatePanel,#tdSavePanel{left:50%;right:auto;transform:translateX(-50%);top:64px;bottom:64px;width:min(460px,calc(100% - 24px));z-index:8}
+#tdTowerCard{left:50%;right:auto;transform:translateX(-50%);bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(600px,calc(100% - 260px));max-height:none;z-index:7}
+@media(max-height:560px){
+  .td-tower-rail{width:88px;padding:6px}
+  .td-rail-label{display:none}
+  .td-tower-rail .shop button{padding:.26rem .35rem;font-size:.68rem}
+  .td-actions{width:106px;gap:6px}
+  .td-actions button{padding:.4rem .4rem;font-size:.82rem}
+  .td-status{display:none}
+  #tdTowerCard{bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* Portrait phones: board spans the width mid-screen; resources + actions
+   spread across the grass above it, towers + Start across the grass below */
+@media(orientation:portrait) and (max-width:700px){
+  .td-hud{left:10px;transform:none;top:98px;justify-content:flex-start;max-width:calc(100% - 20px)}
+  .td-hud .stat{font-size:.76rem;padding:.16rem .48rem}
+  .td-actions{top:10px;right:10px;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:auto;max-width:calc(100% - 118px)}
+  .td-actions button{padding:.42rem .55rem;font-size:.82rem}
+  .td-status{bottom:auto;top:176px;max-width:calc(100% - 20px);font-size:.8rem;border-radius:14px}
+  .td-tower-rail{left:8px;right:8px;top:auto;transform:none;width:auto;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px}
+  .td-rail-label{display:none}
+  .td-tower-rail .shop{grid-template-columns:repeat(6,1fr);gap:5px}
+  .td-tower-rail .shop button{padding:.42rem .2rem;font-size:.66rem;text-align:center}
+  .td-tower-rail .shop .tname span{display:block!important;margin:0 auto .15em!important}
+  .td-start-wrap{left:8px;right:8px;transform:none}
+  .td-start-wrap button{flex:1;font-size:.95rem;padding:.6rem .8rem}
+  #tdGatePanel,#tdSavePanel{top:12px;bottom:12px}
+  #tdTowerCard{width:calc(100% - 16px);bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 /* ---- Chapter 6 : Doomspire Climb — Spire-style overhaul ---- */
 #view-ch6.on{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 .spire-shell{border-color:#3b2a4a;background:#14101f}
@@ -247,21 +312,25 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
 .spire-piles .pile{background:rgba(8,6,14,.8);border:1.5px solid rgba(232,201,106,.4);border-radius:999px;padding:.12rem .55rem}
 .potion-btn{background:#5d2f6e!important;border-color:#a06bb5!important;color:#fff!important}
 /* --- Spire map --- */
-#spMapPanel{width:min(680px,calc(100% - 12px))!important;max-height:calc(100% - 12px);display:none;flex-direction:column}
+#spMapPanel{width:min(760px,calc(100% - 12px))!important;max-height:calc(100% - 12px);display:none;flex-direction:column}
 #spMapPanel.open{display:flex}
+.spire-shell .game-status{color:#f3ead8}
 .spire-map-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem;font-weight:800}
-.spire-map-viewport{flex:1;min-height:0;overflow:auto;border-radius:12px;border:2px solid #6d4c2f;background:linear-gradient(180deg,#efe3c2,#e2cfa0);position:relative;-webkit-overflow-scrolling:touch}
+#spMapBody{flex:1;min-height:0;display:flex}
+#spMapPanel .overlay-head h3{white-space:nowrap}
+.spire-map-viewport{flex:1;min-height:0;min-width:0;overflow:auto;border-radius:12px;border:2px solid #6d4c2f;background:linear-gradient(180deg,#efe3c2,#e2cfa0);position:relative;-webkit-overflow-scrolling:touch}
 .spire-map-viewport.act2{background:linear-gradient(180deg,#ddd0ee,#b9a3d6)}
 .spire-map-viewport.act3{background:linear-gradient(180deg,#eec9c2,#c99a92)}
-.spire-map-canvas{position:relative;width:560px;height:760px;margin:0 auto}
+.spire-map-canvas{position:relative;width:640px;height:1000px;margin:0 auto}
 .spire-map-canvas svg.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.spire-map-canvas svg.paths path{fill:none;stroke:#7a6248;stroke-width:3;stroke-dasharray:7 6;opacity:.55}
-.spire-map-canvas svg.paths path.traveled{stroke:#2f6b3a;stroke-width:4.5;stroke-dasharray:none;opacity:.95}
-.spire-map-canvas svg.paths path.reachable{stroke:#b8860b;opacity:.95}
-.map-node-btn{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #5c4630;background:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:2;box-shadow:0 3px 8px rgba(60,40,10,.35)}
-.map-node-btn .nico{width:26px;height:26px;line-height:0}.map-node-btn .nico svg{width:100%;height:100%}
-.map-node-btn .nlab{font-size:.5rem;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:#4a351c}
-.map-node-btn.is-boss{width:66px;height:66px;border-color:#7a1f16;background:#ffe3dc}
+.spire-map-canvas svg.paths path{fill:none;stroke:#6b5138;stroke-width:4;stroke-dasharray:9 7;stroke-linecap:round;opacity:.62}
+.spire-map-canvas svg.paths path.traveled{stroke:#2f6b3a;stroke-width:6;stroke-dasharray:none;opacity:.95}
+.spire-map-canvas svg.paths path.reachable{stroke:#b8860b;stroke-width:5;opacity:1}
+.map-node-btn{position:absolute;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #5c4630;background:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:2;box-shadow:0 3px 8px rgba(60,40,10,.35)}
+.map-node-btn .nico{width:30px;height:30px;line-height:0}.map-node-btn .nico svg{width:100%;height:100%}
+.map-node-btn .nlab{font-size:.56rem;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:#4a351c}
+.map-node-btn.is-boss{width:78px;height:78px;border-color:#7a1f16;background:#ffe3dc}
+.map-node-btn.is-elite{width:68px;height:68px}
 .map-node-btn.is-elite{border-color:#4a2a6b;background:#efe6ff}
 .map-node-btn.done{opacity:.55;border-color:#2f6b3a}
 .map-node-btn.cur{border-color:#2f6b3a;box-shadow:0 0 0 4px rgba(47,107,58,.35),0 3px 8px rgba(60,40,10,.35)}
@@ -274,7 +343,18 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
 .spire-relic{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem;font-size:.8rem;font-weight:700;margin:2px}
 .decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:8px 0}
 #spPickPanel,#spDeckPanel,#spHelpPanel,#spTutorialPanel{border:3px solid #6d4c2f!important;box-shadow:0 14px 40px rgba(0,0,0,.5)!important}
-@media(max-width:560px){.play-card{width:102px;min-height:116px}.fighter{width:96px}.fighter-model{width:76px;height:92px}.stage-side{flex-basis:92px}.fighter-hero .fighter-model{width:84px;height:100px}.combat-stage{min-height:176px;padding-top:22px}.spire-map-canvas{width:500px;height:700px}}
+#view-ch6 .game-overlay{color:var(--ink)}
+/* --- Knowledge Surge: C chord or G chord listening questions --- */
+.chord-play{display:block;width:100%;min-height:3.1rem;font-size:1.05rem;margin:8px 0 4px}
+.chord-hint{font-size:.82rem;color:var(--ink2);font-weight:700;margin:2px 0 8px;text-align:center}
+.chord-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.chord-answers .opt{margin:0;min-height:4rem;text-align:center;font-size:1.18rem;font-weight:900}
+.chord-feedback{font-weight:900;font-size:1.02rem;margin:8px 0 4px;min-height:1.4em;text-align:center}
+.chord-voicing{display:block;font-size:.82rem;font-weight:700;color:var(--ink2)}
+.piano-wrap{text-align:center;margin:4px auto 8px;max-width:340px}
+.piano-wrap svg{width:100%;height:auto;display:block}
+.surge-next{display:block;width:100%;min-height:2.9rem;font-size:1rem;margin-top:6px}
+@media(max-width:560px){.play-card{width:102px;min-height:116px}.fighter{width:96px}.fighter-model{width:76px;height:92px}.stage-side{flex-basis:92px}.fighter-hero .fighter-model{width:84px;height:100px}.combat-stage{min-height:176px;padding-top:22px}.chord-answers{gap:8px}.chord-answers .opt{min-height:3.2rem;font-size:1.08rem;padding:.5rem .4rem}.piano-wrap{max-width:260px;margin-bottom:4px}.chord-play{min-height:2.7rem;margin:6px 0 2px}.chord-hint{margin:2px 0 4px}.chord-feedback{margin:6px 0 2px}.surge-next{min-height:2.6rem}#spMapDeckBtn{padding:.35rem .5rem;font-size:.85rem}#spMapPanel .overlay-head h3{font-size:.98rem}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}.play-card:hover:not(:disabled){transform:none}.fighter-model,.map-node-btn.avail{animation:none!important}}
 </style>
 </head>
@@ -312,12 +392,13 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
     </div>
     <div style="height:16px"></div>
     <div class="card">
-      <label for="homePool" style="margin-top:0">Question pool for the quiz chapters</label>
+      <label for="homePool" style="margin-top:0">Question pool</label>
       <div class="row">
         <select id="homePool" class="grow"></select>
         <button data-nav="pools">Make your own pool</button>
       </div>
       <p class="small" id="poolSummary"></p>
+      <p class="small">Chapter 6 Knowledge Surge starts with <strong>Chords: C or G</strong> listening questions — change its pool on the Doomspire map, or pick a pool above.</p>
     </div>
     <div style="height:16px"></div>
     <div class="grid cols2" id="homeGrid">
@@ -326,7 +407,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
       <button class="card chap" data-nav="ch3"><span class="num">Chapter 3</span><h3>Match-Up</h3><p>Match each word to its partner. Clear every set in your pool to finish the chapter.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="ch4"><span class="num">Chapter 4</span><h3>Tower Defense — Quiz Gate</h3><p>Soldier enemies march on the castle. Six tower types — Arrow, Cannon, Frost, Sniper, Tesla, and a Barracks that sends out defenders — with upgrades, bosses every 10 waves, and flying enemies. Answer 3 Quiz Gate questions to unlock each wave.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="ch5"><span class="num">Chapter 5</span><h3>Mine &amp; Build Trivia</h3><p>Start on the grass and dig straight down — dirt, then stone, then coal, iron, gold, and diamond the deeper you go. Answer one question to mine three blocks at once, craft at the table, and fill the marked surface plot with 12 blocks to finish the house.</p><span class="go">Play →</span></button>
-      <button class="card chap" data-nav="ch6"><span class="num">Chapter 6</span><h3>Doomspire Climb</h3><p>A deck-building roguelike in the style of Slay the Spire and Blooket's Tower of Doom. Climb 3 acts on a branching map — battles, elites, shops, rest sites, treasure, and mystery events — building your deck card by card, collecting relics and potions, and answering Knowledge Surge questions from your pool for bonus energy and Focus. Three bosses wait at the top of each act.</p><span class="go">Play →</span></button>
+      <button class="card chap" data-nav="ch6"><span class="num">Chapter 6</span><h3>Doomspire Climb</h3><p>A deck-building roguelike in the style of Slay the Spire and Blooket's Tower of Doom. Climb 3 acts on a branching map — battles, elites, shops, rest sites, treasure, and mystery events — building your deck card by card, collecting relics and potions, and answering Knowledge Surge questions for bonus energy and Focus — by default, listen and name the chord: C chord or G chord? Three bosses wait at the top of each act.</p><span class="go">Play →</span></button>
       <button class="card chap" data-nav="pools"><span class="num">Appendix</span><h3>Pool Maker</h3><p>Write your own question pools — multiple choice, true/false, and matching — and play every chapter with them.</p><span class="go">Open →</span></button>
     </div>
   </section>
@@ -334,7 +415,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   <!-- ============ POOL MAKER ============ -->
   <section class="view" id="view-pools">
     <h2>Pool Maker</h2>
-    <p class="small">Pools you make here stay on this device and work in Chapters 1–3 and at the Chapter 4 Quiz Gate and Chapter 5 digging questions. The starter pools are always here.</p>
+    <p class="small">Pools you make here stay on this device and work in Chapters 1–3, at the Chapter 4 Quiz Gate, Chapter 5 digging questions, and Chapter 6 Knowledge Surge. The starter pools are always here.</p>
     <p class="small" id="poolSyncNote" style="display:none"></p>
     <div class="grid cols2">
       <div class="card">
@@ -415,19 +496,12 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
   </section>
 
   <!-- ============ CH 4 : TOWER DEFENSE ============ -->
+  <!-- Opens straight onto the fight: the map is the whole page and the
+       options are spread around its edges. -->
   <section class="view" id="view-ch4">
-    <div class="game-shell">
-      <div class="game-hud">
-        <span class="stat">🪙 <span id="tdGold">180</span></span>
-        <span class="stat">❤️ <span id="tdLives">20</span></span>
-        <span class="stat">🌊 Wave <span id="tdWave">0</span></span>
-        <span class="stat">👾 <span id="tdField">0</span></span>
-        <span class="stat">🏰 <span id="tdTowers">0</span></span>
-        <span class="stat" id="tdKills">Wave 0 · 0 stopped</span>
-      </div>
-      <p class="game-status" id="tdMsg">Pick a tower, tap a grass square to build it, answer the 3 gate questions, then press Start Wave.</p>
-      <div class="game-board-wrap" id="tdBoardWrap">
-        <canvas class="game" id="tdCanvas" width="720" height="480" aria-label="Tower defense board. Tap a grass square to build the selected tower."></canvas>
+    <div class="game-shell td-shell">
+      <div class="game-board-wrap td-board" id="tdBoardWrap">
+        <canvas class="game" id="tdCanvas" width="720" height="480" aria-label="Tower defense battle map. Tap a grass square to build the selected tower."></canvas>
 
         <div class="game-overlay" id="tdGatePanel" role="dialog" aria-label="Quiz Gate">
           <div class="overlay-head"><h3>🚪 Quiz Gate — Wave <span id="tdGateWave">1</span></h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="tdGatePanel" aria-label="Close Quiz Gate">✕</button></div>
@@ -435,16 +509,10 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
           <div id="tdGateBody"></div>
         </div>
 
-        <div class="game-overlay" id="tdShopPanel" role="dialog" aria-label="Build a tower">
-          <div class="overlay-head"><h3>Build a tower</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="tdShopPanel" aria-label="Close tower shop">✕</button></div>
-          <p class="small" style="margin:0">Tap a tower to select it, close this menu, then tap a grass square on the board to build it.</p>
-          <div class="shop" id="tdShop"></div>
-        </div>
-
-        <div class="game-overlay" id="tdSavePanel" role="dialog" aria-label="Save game">
-          <div class="overlay-head"><h3>Save game</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="tdSavePanel" aria-label="Close save menu">✕</button></div>
+        <div class="game-overlay" id="tdSavePanel" role="dialog" aria-label="Save game and save code">
+          <div class="overlay-head"><h3>💾 Save game &amp; save code</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="tdSavePanel" aria-label="Close save menu">✕</button></div>
           <span class="small" id="tdSaveNote"></span>
-          <p class="small">Saves stay on this device and sync across devices with a code. Saving is available between waves.</p>
+          <p class="small">Save in a slot on this device, or use a save code — like the calendar code — to carry your saves and question pools to another device. Saving is available between waves.</p>
           <div id="tdSlots"></div>
           <div class="td-sync" id="tdSyncArea"></div>
         </div>
@@ -458,14 +526,35 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
           </div>
         </div>
       </div>
-      <div class="game-toolbar">
-        <button class="primary" id="tdStart">▶ Start wave</button>
+
+      <div class="td-float td-home-wrap"><button id="tdHomeBtn">⌂ Home</button></div>
+
+      <div class="game-hud td-float td-hud">
+        <span class="stat">🪙 <span id="tdGold">180</span></span>
+        <span class="stat">❤️ <span id="tdLives">20</span></span>
+        <span class="stat">🌊 Wave <span id="tdWave">0</span></span>
+        <span class="stat">👾 <span id="tdField">0</span></span>
+        <span class="stat">🏰 <span id="tdTowers">0</span></span>
+        <span class="stat" id="tdKills">Wave 0 · 0 stopped</span>
+      </div>
+
+      <p class="game-status td-float td-status" id="tdMsg">Pick a tower, tap a grass square to build it, answer the 3 gate questions, then press Start Wave.</p>
+
+      <nav class="td-float td-tower-rail" aria-label="Tower choices">
+        <p class="td-rail-label">Towers</p>
+        <div class="shop" id="tdShop"></div>
+      </nav>
+
+      <div class="td-float td-actions">
         <button id="tdGateBtn">🚪 Quiz Gate</button>
-        <button id="tdShopBtn">🏰 Towers</button>
-        <button id="tdSaveBtn">💾 Save</button>
+        <button id="tdSaveBtn">💾 Save / Code</button>
         <button id="tdPause">Pause</button>
         <button id="tdSpeed">Speed: 1×</button>
         <button id="tdRestart">Restart</button>
+      </div>
+
+      <div class="td-float td-start-wrap">
+        <button class="primary" id="tdStart">▶ Start wave</button>
         <button class="gold" id="tdPlayAgain" style="display:none">Play again</button>
       </div>
     </div>
@@ -541,6 +630,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
         <div class="game-overlay" id="spMapPanel" role="dialog" aria-label="Spire map">
           <div class="overlay-head"><h3>🗺️ The Doomspire</h3><span class="spacer"></span><button id="spMapDeckBtn">🃏 Deck / Relics</button><button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button></div>
           <div class="spire-map-head"><span id="spMapTitle">Act 1 — Floor 1/12</span><span>·</span><span>Dashed lines show where each room leads. Glowing rooms are your next step.</span></div>
+          <div class="row" style="margin:4px 0"><label for="spPoolSel" style="margin:0">Knowledge Surge pool</label><select id="spPoolSel" class="grow" aria-label="Knowledge Surge question pool"></select></div>
           <div id="spMapBody"></div>
           <div class="map-legend"><span>⚔️ Battle</span><span>💀 Elite</span><span>🔥 Rest</span><span>🛒 Shop</span><span>💰 Treasure</span><span>❓ Mystery</span><span>👑 Boss</span></div>
           <div class="row" style="margin-top:8px"><button id="spAbandon">Abandon run</button><span class="small" id="spMetaLine"></span></div>
@@ -563,7 +653,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
           <div class="small" style="line-height:1.55">
             <p><strong>Goal:</strong> climb 3 acts, 12 floors each, and beat the boss at the top of every act. Your HP, deck, gold, relics, and potions carry through the whole run. Fall to 0 HP and the run ends.</p>
             <p><strong>Combat:</strong> you get 3 energy and draw 5 cards each turn. Cards cost energy. Block (🛡️) soaks damage and resets at the start of your turn. The number above each enemy is its <em>intent</em> — what it will do when you end your turn. Statuses: <strong>Might</strong> adds damage to attacks, <strong>Frail</strong> cuts Block gained by 25%, <strong>Exposed</strong> makes its owner take 50% more damage, <strong>Venom</strong> deals damage at the start of a turn and then fades.</p>
-            <p><strong>Knowledge Surge:</strong> every battle starts with a question from your selected pool (2 for elites and bosses). Correct = +1 energy on turn 1 and +1 Focus. Spend 3 Focus any time in combat to draw 2 cards. Wrong answers cost nothing.</p>
+            <p><strong>Knowledge Surge:</strong> every battle starts with a question from your selected pool (2 for elites and bosses). The default pool is <strong>Chords: C or G</strong> — a chord plays and you name it: <strong>C chord</strong> (C–E–G) or <strong>G chord</strong> (G–B–D)? Tap Play chord to hear it again (key R), answer with the buttons or keys 1/2, and after answering the piano diagram shows the chord's notes. Change the Knowledge Surge pool on the map any time (picking a pool on the Home page changes it too). Correct = +1 energy on turn 1 and +1 Focus. Spend 3 Focus any time in combat to draw 2 cards. Wrong answers cost nothing.</p>
             <p><strong>Between fights:</strong> battles pay gold and offer 1 of 3 new cards (or skip). Elites drop relics. Rest sites heal 30% or upgrade a card (a + card is stronger). Shops sell cards, relics, and potions, and will remove a card for 75g. Treasure is free loot. Mystery events are choices with real tradeoffs.</p>
             <p><strong>Keys:</strong> 1–9 play a hand card, E or Enter ends the turn, Esc closes panels. Attacks that need a target: click the card (or press its number), then click the enemy's character model on the stage. On the map, follow the dashed lines — glowing nodes are the rooms you can enter next.</p>
             <p><strong>Winning:</strong> beat the Act 3 boss to win the run and unlock Spire Level +1 — a harder climb with tougher enemies and better rewards, stacking as high as you can go.</p>
@@ -576,7 +666,7 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
             <p>Three quick things before you climb:</p>
             <p>1️⃣ <strong>The map is your path.</strong> Tap a glowing node to move up. Plan ahead — rest sites 🏕️ heal you, elites 💀 drop powerful relics, and a boss 👑 guards the top of each act.</p>
             <p>2️⃣ <strong>Cards are your weapons.</strong> Each turn: 3 energy, 5 cards. Play attacks and block, watch the enemy's intent, then press <strong>End Turn</strong>. Win battles to add stronger cards to your deck.</p>
-            <p>3️⃣ <strong>Your quiz pool powers you up.</strong> Answer the Knowledge Surge question at the start of each battle — correct answers give bonus energy and Focus. Change pools any time on the Home page.</p>
+            <p>3️⃣ <strong>Your ears power you up.</strong> Each battle starts with a Knowledge Surge question — by default a chord plays and you name it: C chord or G chord? Correct answers give bonus energy and Focus. Change the surge pool on the map any time.</p>
           </div>
           <button class="primary" id="spTutStart">Start climbing →</button>
         </div>
@@ -614,6 +704,10 @@ body.game-mode .gamebar{padding:6px 0;flex:0 0 auto}
 function MC(q,a,b,c,d){return{type:"mc",q:q,options:[a,b,c,d],answer:0}}
 function TF(q,a){return{type:"tf",q:q,answer:a}}
 function MT(pairs){return{type:"match",pairs:pairs}}
+/* Listening question: a chord plays (MIDI notes, style block/strum/arpeggio)
+   and the player names it — C chord (C-E-G) or G chord (G-B-D). Note names
+   are only revealed after answering. */
+function CH(chord,notes,style,voicing){return{type:"chord",chord:chord,notes:notes,style:style,voicing:voicing,q:"Listen — C chord or G chord?"}}
 var pools=[
  {id:"starter-animals",name:"Animals & Nature (starter)",questions:[
   MC("Which animal is known as the king of the jungle?","Lion","Tiger","Elephant","Giraffe"),
@@ -652,9 +746,31 @@ var pools=[
  {id:"starter-music",name:"Music Trivia",questions:[
   MC("How many beats in a quarter note?","1","2","3","4"),
   MC("How many beats in a half note?","2","1","3","4"),
-  MC("How many beats in a whole note?","4","1","2","3")]}
+  MC("How many beats in a whole note?","4","1","2","3")]},
+ {id:"starter-chords-cg",name:"Chords: C or G (listening)",questions:[
+  CH("C",[48,52,55],"block","root position, low"),
+  CH("G",[43,47,50],"block","root position, low"),
+  CH("C",[60,64,67],"arpeggio","root position, arpeggiated"),
+  CH("G",[55,59,62],"arpeggio","root position, arpeggiated"),
+  CH("C",[52,55,60],"block","first inversion (E in the bass)"),
+  CH("G",[47,50,55],"block","first inversion (B in the bass)"),
+  CH("C",[55,60,64],"strum","second inversion (G in the bass), strummed"),
+  CH("G",[50,55,59],"strum","second inversion (D in the bass), strummed"),
+  CH("C",[64,67,72],"block","first inversion, high"),
+  CH("G",[59,62,67],"block","first inversion, high"),
+  CH("C",[43,48,52],"strum","second inversion, low and strummed"),
+  CH("G",[62,67,71],"strum","second inversion, high and strummed"),
+  CH("C",[72,76,79],"arpeggio","root position, high and arpeggiated"),
+  CH("G",[67,71,74],"arpeggio","root position, high and arpeggiated"),
+  CH("C",[48,55,64],"arpeggio","open voicing, arpeggiated"),
+  CH("G",[55,62,71],"arpeggio","open voicing, arpeggiated")]}
 ];
+/* Chapters 1-5 keep the Animals default. Doomspire's Knowledge Surge has
+   its own default — the C-or-G listening pool — selectable on the map;
+   picking a pool on Home also sets the surge pool, as before. */
 var activePoolId="starter-animals";
+var spPoolId="starter-chords-cg";
+function spPool(){return poolById(spPoolId)}
 function poolById(id){for(var i=0;i<pools.length;i++)if(pools[i].id===id)return pools[i];return pools[0]}
 function activePool(){return poolById(activePoolId)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -663,7 +779,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 /* ================= NAV ================= */
 function closeAllGameOverlays(){
   document.querySelectorAll(".game-overlay.open").forEach(function(el){el.classList.remove("open")});
-  document.querySelectorAll(".game-toolbar button.toggle-on,.mb-bottom button.toggle-on").forEach(function(b){b.classList.remove("toggle-on")});
+  document.querySelectorAll(".game-toolbar button.toggle-on,.mb-bottom button.toggle-on,.td-actions button.toggle-on").forEach(function(b){b.classList.remove("toggle-on")});
 }
 function toggleGameOverlay(id,btn){
   var el=document.getElementById(id);if(!el)return;
@@ -679,10 +795,11 @@ function showView(v){
   document.getElementById("view-"+v).classList.add("on");
   var inGame=(v==="ch4"||v==="ch5"||v==="ch6");
   document.body.classList.toggle("game-mode",inGame);
+  document.body.classList.toggle("td-mode",v==="ch4");
   closeAllGameOverlays();
   document.getElementById("mainHeader").style.display=inGame?"none":"flex";
   document.querySelector("footer").style.display=inGame?"none":"";
-  document.getElementById("gameBar").classList.toggle("show",inGame);
+  document.getElementById("gameBar").classList.toggle("show",inGame&&v!=="ch4");
   document.getElementById("gameBarTitle").textContent=v==="ch4"?"Chapter 4 · Tower Defense":(v==="ch5"?"Chapter 5 · Mine & Build Trivia":(v==="ch6"?"Chapter 6 · Doomspire Climb":""));
   if(v==="ch1")startQuiz("ch1","mc");
   if(v==="ch2")startQuiz("ch2","tf");
@@ -699,7 +816,7 @@ document.addEventListener("click",function(e){
 document.getElementById("gameHomeBtn").addEventListener("click",function(){showView("home")});
 /* In-window menu toggles: panels open inside the board, never as page sections */
 document.getElementById("tdGateBtn").addEventListener("click",function(){toggleGameOverlay("tdGatePanel",this);this.blur()});
-document.getElementById("tdShopBtn").addEventListener("click",function(){toggleGameOverlay("tdShopPanel",this);this.blur()});
+document.getElementById("tdHomeBtn").addEventListener("click",function(){showView("home")});
 document.getElementById("tdSaveBtn").addEventListener("click",function(){toggleGameOverlay("tdSavePanel",this);this.blur()});
 document.getElementById("mbInvBtn").addEventListener("click",function(){toggleGameOverlay("mbInvPanel",this);refocus()});
 document.getElementById("mbCraftBtn").addEventListener("click",function(){toggleGameOverlay("mbCraftPanel",this);refocus()});
@@ -717,11 +834,14 @@ function refreshPoolUI(){
   var sel=document.getElementById("homePool");sel.innerHTML="";
   pools.forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.name+" ("+p.questions.length+" questions)";sel.appendChild(o)});
   sel.value=activePoolId;
+  var spSel=document.getElementById("spPoolSel");
+  if(spSel){spSel.innerHTML="";pools.forEach(function(p2){var o2=document.createElement("option");o2.value=p2.id;o2.textContent=p2.name+" ("+p2.questions.length+" questions)";spSel.appendChild(o2)});spSel.value=spPoolId}
   var p=activePool();
   var mc=p.questions.filter(function(q){return q.type==="mc"}).length,
       tf=p.questions.filter(function(q){return q.type==="tf"}).length,
-      mt=p.questions.filter(function(q){return q.type==="match"}).length;
-  document.getElementById("poolSummary").textContent=p.name+": "+mc+" multiple choice · "+tf+" true/false · "+mt+" matching sets.";
+      mt=p.questions.filter(function(q){return q.type==="match"}).length,
+      ch=p.questions.filter(function(q){return q.type==="chord"}).length;
+  document.getElementById("poolSummary").textContent=p.name+": "+mc+" multiple choice · "+tf+" true/false · "+mt+" matching sets"+(ch?" · "+ch+" listening questions (C chord or G chord — played in Chapter 6)":"")+".";
   var add=document.getElementById("addToPool");add.innerHTML="";
   pools.forEach(function(pp){var o=document.createElement("option");o.value=pp.id;o.textContent=pp.name;add.appendChild(o)});
   var list=document.getElementById("poolList");list.innerHTML="";
@@ -729,16 +849,17 @@ function refreshPoolUI(){
     var d=document.createElement("div");d.className="row";d.style.margin="6px 0";
     d.innerHTML="<span class='grow'><strong>"+esc(pp.name)+"</strong> <span class='small'>"+pp.questions.length+" questions</span></span>";
     var b=document.createElement("button");b.textContent="Use this pool";
-    b.addEventListener("click",function(){activePoolId=pp.id;refreshPoolUI()});
+    b.addEventListener("click",function(){activePoolId=pp.id;spPoolId=pp.id;refreshPoolUI()});
     d.appendChild(b);list.appendChild(d);
   });
 }
-document.getElementById("homePool").addEventListener("change",function(){activePoolId=this.value;refreshPoolUI()});
+document.getElementById("homePool").addEventListener("change",function(){activePoolId=this.value;spPoolId=this.value;refreshPoolUI()});
+document.getElementById("spPoolSel").addEventListener("change",function(){spPoolId=this.value;refreshPoolUI();this.blur()});
 document.getElementById("createPoolBtn").addEventListener("click",function(){
   var n=document.getElementById("newPoolName").value.trim();
   var msg=document.getElementById("poolMsg");
   if(!n){msg.textContent="Give the pool a name first.";return}
-  var p={id:"pool-"+Date.now(),name:n,questions:[]};pools.push(p);activePoolId=p.id;
+  var p={id:"pool-"+Date.now(),name:n,questions:[]};pools.push(p);activePoolId=p.id;spPoolId=p.id;
   persistCustomPools();pushSync();
   document.getElementById("newPoolName").value="";msg.textContent="Pool created — add questions to it on the right.";
   refreshPoolUI();document.getElementById("addToPool").value=p.id;
@@ -965,8 +1086,8 @@ function tdWaveComposition(wave){
 }
 /* ---- Quiz Gate: 3 questions from the active pool (mc, true/false, and
    matching pairs turned into questions), wrong answers cost nothing. ---- */
-function tdBuildGateQuestions(){
-  var p=activePool(),usable=[],matchAnswers=[];
+function tdBuildGateQuestions(poolOverride){
+  var p=poolOverride||activePool(),usable=[],matchAnswers=[];
   p.questions.forEach(function(q){if(q.type==="match")q.pairs.forEach(function(pr){matchAnswers.push(pr[1])})});
   p.questions.forEach(function(q){
     if(q.type==="mc"&&q.options.length>=2)usable.push({prompt:q.q,options:shuffle(q.options),answer:q.options[q.answer],kindLabel:"Multiple choice"});
@@ -1057,7 +1178,8 @@ function tdSyncHud(){
     if(td.gold<def.cost)b.style.opacity="0.6";
     var detail=k==="barracks"?("Defenders hit for "+def.defenderDamage+", one every "+def.spawnEvery+"s"):("Dmg "+def.damage+" · Range "+Math.round(def.range/TD_CELL*10)/10);
     b.innerHTML="<span class='tname'><span style='display:inline-block;width:1.5em;text-align:center;border-radius:6px;color:#fff;background:"+def.dark+";margin-right:.4em'>"+def.letter+"</span>"+def.name+" — "+def.cost+"g</span><span class='tdesc'>"+def.desc+" · "+detail+"</span>";
-    b.addEventListener("click",function(){tdSelType=k;tdSyncHud();tdDraw();var sp=document.getElementById("tdShopPanel");if(sp)sp.classList.remove("open");var sb=document.getElementById("tdShopBtn");if(sb)sb.classList.remove("toggle-on");tdMsg(def.name+" selected — tap a grass square on the board to build it.")});
+    b.setAttribute("aria-label",def.name+", "+def.cost+" gold. "+def.desc+" · "+detail);b.title=def.desc+" · "+detail;
+    b.addEventListener("click",function(){tdSelType=k;tdSyncHud();tdDraw();tdMsg(def.name+" selected ("+def.cost+"g) — tap a grass square on the map to build it.");this.blur()});
     shop.appendChild(b);
   });
   var start=document.getElementById("tdStart");
@@ -1865,7 +1987,7 @@ window.addEventListener("keydown",function(e){
    card combat, relics, potions, events, and Knowledge Surge questions
    drawn from the active booklet pool. Run saves use their own
    localStorage keys and never touch the TD saves or save-code sync. */
-var spUid=1,spRun=null,spC=null,spSoundOn=true,spAudio=null;
+var spUid=1,spRun=null,spC=null,spSoundOn=true,spAudio=null,spSurgeKeys=null;
 var spMeta={runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false};
 var spLogLines=[];
 /* --- SVG character models (inline, no external images) --- */
@@ -2221,8 +2343,8 @@ function spOpenMap(){
   var title=document.getElementById("spMapTitle");if(title)title.textContent="Act "+spRun.act+" — Floor "+Math.min(12,spRun.floor+1)+"/12 · "+(spRun.act===1?"The Overgrowth":spRun.act===2?"The City": "The Beyond");
   var body=document.getElementById("spMapBody");body.innerHTML="";
   var avail=spAvailableNodes();
-  var W=560,H=760,padX=70,topY=52,rowGap=(H-110)/11;
-  function nodeXY(node){var floorNodes=spRun.map[node.floor];var n=floorNodes.length;var idx=floorNodes.indexOf(node);var spread=n===1?0:(n===2?150:190);var cx=W/2;var x=n===1?cx:cx-spread/2+(spread/(n-1))*idx;var y=topY+(11-node.floor)*rowGap;return{x:x,y:y}}
+  var W=640,H=1000,topY=70,rowGap=(H-140)/11;
+  function nodeXY(node){var floorNodes=spRun.map[node.floor];var n=floorNodes.length;var idx=floorNodes.indexOf(node);var spread=n===1?0:(n===2?260:400);var cx=W/2;var x=n===1?cx:cx-spread/2+(spread/(n-1))*idx;var y=topY+(11-node.floor)*rowGap;return{x:x,y:y}}
   var traveled={};if(spRun.currentNodeId){var cn=spNodeById(spRun.currentNodeId);/* mark done->done links */}
   var viewport=document.createElement("div");viewport.className="spire-map-viewport"+(spRun.act===2?" act2":spRun.act===3?" act3":"");
   var canvas=document.createElement("div");canvas.className="spire-map-canvas";
@@ -2232,7 +2354,7 @@ function spOpenMap(){
   for(var f2=0;f2<12;f2++){spRun.map[f2].forEach(function(node){var pos=nodeXY(node);var b=document.createElement("button");b.className="map-node-btn"+(node.type==="boss"?" is-boss":"")+(node.type==="elite"?" is-elite":"");var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");if(!isAvail&&!isCur&&!node.done)b.classList.add("dim");b.style.left=pos.x+"px";b.style.top=pos.y+"px";b.title=NODE_NAME[node.type]+" — Floor "+(node.floor+1);b.setAttribute("aria-label",NODE_NAME[node.type]+" floor "+(node.floor+1));b.innerHTML="<span class='nico'>"+spNodeIconSVG(node.type)+"</span><span class='nlab'>"+NODE_NAME[node.type]+"</span>"+(isCur?"<span class='map-you'>YOU</span>":"");b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});canvas.appendChild(b)})}
   viewport.appendChild(canvas);body.appendChild(viewport);
   spSyncSpire();spOpenOverlay("spMapPanel");
-  setTimeout(function(){var cur=viewport.querySelector(".map-node-btn.cur")||viewport.querySelector(".map-node-btn.avail");if(cur)viewport.scrollTop=Math.max(0,cur.offsetTop-viewport.clientHeight*0.55)},30);
+  setTimeout(function(){var focus=viewport.querySelectorAll(".map-node-btn.cur,.map-node-btn.avail");if(!focus.length)focus=viewport.querySelectorAll(".map-node-btn.avail");if(focus.length){var ax=0,ay=0;focus.forEach(function(el){ax+=el.offsetLeft;ay+=el.offsetTop});ax/=focus.length;ay/=focus.length;viewport.scrollTop=Math.max(0,ay-viewport.clientHeight*0.55);viewport.scrollLeft=Math.max(0,ax-viewport.clientWidth/2)}},30);
 }
 function spCompleteNode(node){
   node.done=true;spRun.currentNodeId=node.id;spRun.floor=node.floor+1;spRun.stats.floors++;spRun.score+=5;
@@ -2249,36 +2371,127 @@ function spEnterNode(node){
 }
 
 /* ---------- Knowledge Surge (quiz from the active pool) ---------- */
+/* Default pool is "Chords: C or G": a chord plays and the player names it.
+   Other pools keep the classic text questions. Rewards are unchanged. */
+var SP_CHORD_NOTES={C:["C","E","G"],G:["G","B","D"]};
 function spBuildQuiz(n){
-  var all=tdBuildGateQuestions();
+  var chordQs=spPool().questions.filter(function(q){return q.type==="chord"}).map(function(q){
+    return{kind:"chord",chord:q.chord,notes:q.notes,style:q.style,voicing:q.voicing,
+      prompt:"Listen — C chord or G chord?",options:["C chord","G chord"],answer:q.chord+" chord",kindLabel:"Listening"};
+  });
+  var all=shuffle(chordQs.concat(tdBuildGateQuestions(spPool())));
   var qs=[];
-  var pool=all.slice();
-  while(qs.length<n&&pool.length)qs.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  while(qs.length<n&&all.length)qs.push(all.splice(Math.floor(Math.random()*all.length),1)[0]);
   while(qs.length<n)qs.push({prompt:"What is 2 + 2?",options:["4","3","5","22"],answer:"4",kindLabel:"Warm-up"});
   return qs;
 }
+function spPlayChord(q){
+  if(!spSoundOn)return false;
+  try{
+    if(!spAudio)spAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(spAudio.state==="suspended")spAudio.resume();
+    var t0=spAudio.currentTime+0.03;
+    var gap=q.style==="arpeggio"?0.16:(q.style==="strum"?0.055:0);
+    var master=spAudio.createGain();master.gain.value=0.85;
+    var filter=spAudio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=3200;filter.Q.value=0.4;
+    master.connect(filter);filter.connect(spAudio.destination);
+    q.notes.forEach(function(midi,i){
+      var t=t0+i*gap,f=440*Math.pow(2,(midi-69)/12);
+      [["triangle",1,0.17],["sine",2,0.055],["sine",3,0.02]].forEach(function(part){
+        var o=spAudio.createOscillator(),g=spAudio.createGain();
+        o.type=part[0];o.frequency.value=f*part[1];
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(part[2],t+0.012);
+        g.gain.exponentialRampToValueAtTime(part[2]*0.45,t+0.35);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+        o.connect(g);g.connect(master);o.start(t);o.stop(t+2);
+      });
+    });
+    return true;
+  }catch(e){return false}
+}
+function spPianoSVG(chord){
+  var whites=["C","D","E","F","G","A","B","C"],tones=SP_CHORD_NOTES[chord],s="";
+  whites.forEach(function(name,i){
+    var hit=tones.indexOf(name)>=0;
+    s+="<rect x='"+(i*40+1)+"' y='1' width='38' height='108' rx='4' fill='"+(hit?"#ffd94d":"#fffdf6")+"' stroke='"+(hit?"#7a4d00":"#55504a")+"' stroke-width='"+(hit?2.5:1.5)+"'/>";
+    s+="<text x='"+(i*40+20)+"' y='100' text-anchor='middle' font-size='15' font-weight='"+(hit?900:600)+"' fill='"+(hit?"#5c3a00":"#8a8378")+"'>"+name+"</text>";
+  });
+  [0,1,3,4,5].forEach(function(i){
+    s+="<rect x='"+((i+1)*40-12)+"' y='1' width='24' height='66' rx='3' fill='#23201d'/>";
+  });
+  return "<svg viewBox='0 0 320 112' role='img' aria-label='Piano keyboard with the "+chord+" chord notes "+tones.join(", ")+" highlighted'>"+s+"</svg>";
+}
 function spKnowledgeSurge(count,done){
-  var qs=spBuildQuiz(count);var idx=0,correct=0;
-  spShowPick("✨ Knowledge Surge — "+activePool().name,function(body){
+  var qs=spBuildQuiz(count);var idx=0,correct=0,finished=false;
+  function finish(){if(finished)return;finished=true;spSurgeKeys=null;spClosePick();done(correct)}
+  spShowPick("✨ Knowledge Surge — "+spPool().name,function(body){
     function renderQ(){
       body.innerHTML="";
       if(idx>=qs.length){
         body.innerHTML="<p style='font-weight:700'>"+(correct?("⚡ "+correct+" correct! +"+correct+" Energy this turn and +"+correct+" Focus (you now have "+spRun.focus+")."):"No bonus this time — the fight goes on just the same.")+"</p>";
-        var b=document.createElement("button");b.className="primary";b.textContent="To battle!";b.addEventListener("click",function(){spClosePick();done(correct)});
-        body.appendChild(b);return;
-      }
-      var q=qs[idx];
-      var p=document.createElement("p");p.style.fontWeight="800";p.textContent="Question "+(idx+1)+" of "+qs.length+": "+q.prompt;body.appendChild(p);
-      q.options.forEach(function(opt){
-        var b=document.createElement("button");b.className="opt";b.textContent=opt;
-        b.addEventListener("click",function(){
-          body.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-          if(opt===q.answer){b.classList.add("right");correct++;spRun.focus++;spBeep("good")}
-          else{b.classList.add("wrong");body.querySelectorAll(".opt").forEach(function(x){if(x.textContent===q.answer)x.classList.add("right")});spBeep("hurt")}
-          idx++;setTimeout(renderQ,750);
-        });
+        var b=document.createElement("button");b.className="primary surge-next";b.textContent="To battle!";
+        b.addEventListener("click",function(){finish()});
         body.appendChild(b);
+        spSurgeKeys={enter:finish};
+        return;
+      }
+      var q=qs[idx],isChord=q.kind==="chord",answered=false,btns=[];
+      var p=document.createElement("p");p.style.fontWeight="800";p.style.margin="4px 0";
+      p.textContent="Question "+(idx+1)+" of "+qs.length+": "+q.prompt;body.appendChild(p);
+      var feedback=null,pianoBox=null,nextBtn=null,playBtn=null,hint=null;
+      function play(){
+        if(!spSoundOn){if(hint)hint.textContent="🔇 Sound is muted — tap the 🔊 Sound button below the arena to unmute, then play the chord.";return}
+        spPlayChord(q);
+        if(playBtn)playBtn.textContent="↻ Play chord again";
+        if(hint)hint.textContent="Keys: 1 = C chord · 2 = G chord · R = replay";
+      }
+      if(isChord){
+        playBtn=document.createElement("button");playBtn.className="primary chord-play";playBtn.textContent="▶ Play chord";
+        playBtn.addEventListener("click",function(){play();this.blur()});
+        body.appendChild(playBtn);
+        hint=document.createElement("p");hint.className="chord-hint";
+        hint.textContent=spSoundOn?"Listen, then name the chord. Keys: 1 = C chord · 2 = G chord · R = replay":"🔇 Sound is muted — tap the 🔊 Sound button below the arena to unmute, then play the chord.";
+        body.appendChild(hint);
+      }
+      var answers=document.createElement("div");
+      if(isChord)answers.className="chord-answers";
+      body.appendChild(answers);
+      if(isChord){
+        feedback=document.createElement("p");feedback.className="chord-feedback";feedback.setAttribute("aria-live","polite");
+        body.appendChild(feedback);
+        pianoBox=document.createElement("div");pianoBox.className="piano-wrap";body.appendChild(pianoBox);
+        nextBtn=document.createElement("button");nextBtn.className="primary surge-next";nextBtn.style.display="none";
+        nextBtn.textContent=idx+1<qs.length?"Next question →":"See result →";
+        nextBtn.addEventListener("click",function(){idx++;renderQ()});
+        body.appendChild(nextBtn);
+      }
+      function choose(opt,btn){
+        if(answered)return;answered=true;
+        btns.forEach(function(x){x.disabled=true});
+        var right=opt===q.answer;
+        if(right){btn.classList.add("right");correct++;spRun.focus++;spSyncSpire();if(!isChord)spBeep("good")}
+        else{btn.classList.add("wrong");btns.forEach(function(x){if(x.getAttribute("data-opt")===q.answer)x.classList.add("right")});if(!isChord)spBeep("hurt")}
+        if(isChord){
+          var tones=SP_CHORD_NOTES[q.chord];
+          feedback.innerHTML=(right?"✓ Correct — that was a ":"✕ Not quite — that was a ")+q.chord+" chord: "+tones.join(", ")+"."+
+            "<span class='chord-voicing'>"+esc(q.voicing)+" · "+tones.join("–")+" — tap Play chord to hear it again.</span>";
+          pianoBox.innerHTML=spPianoSVG(q.chord);
+          nextBtn.style.display="block";
+          spSurgeKeys={replay:play,enter:function(){idx++;renderQ()}};
+        }else{
+          spSurgeKeys=null;
+          setTimeout(function(){idx++;renderQ()},750);
+        }
+      }
+      q.options.forEach(function(opt,i){
+        var b=document.createElement("button");b.className="opt";b.setAttribute("data-opt",opt);
+        b.textContent=isChord?((i+1)+" · "+opt):opt;
+        b.addEventListener("click",function(){choose(opt,b);b.blur()});
+        answers.appendChild(b);btns.push(b);
       });
+      spSurgeKeys={chooseIndex:function(i){if(btns[i])choose(q.options[i],btns[i])},replay:isChord?play:null};
+      if(isChord)setTimeout(function(){if(!answered)play()},200);
     }
     renderQ();
   });
@@ -2692,9 +2905,16 @@ window.addEventListener("keydown",function(e){
   if(currentView!=="ch6")return;
   if(document.getElementById("quizModal").classList.contains("on"))return;
   if(e.key===" "){e.preventDefault();return}
-  if(e.key==="Escape"){closeAllGameOverlays();if(spC)spC.pending=-1;spRenderArena();return}
+  if(e.key==="Escape"){spSurgeKeys=null;closeAllGameOverlays();if(spC)spC.pending=-1;spRenderArena();return}
   var tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  /* Knowledge Surge keys work while its panel is open: 1/2 (or 1-4) answer,
+     R replays the chord, Enter moves on after the feedback. */
+  if(spSurgeKeys&&document.getElementById("spPickPanel").classList.contains("open")){
+    if(e.key>="1"&&e.key<="9"&&spSurgeKeys.chooseIndex){e.preventDefault();spSurgeKeys.chooseIndex(parseInt(e.key,10)-1);return}
+    if((e.key==="r"||e.key==="R"||e.key==="p"||e.key==="P")&&spSurgeKeys.replay){e.preventDefault();spSurgeKeys.replay();return}
+    if(e.key==="Enter"&&spSurgeKeys.enter){e.preventDefault();spSurgeKeys.enter();return}
+  }
   var anyOverlay=document.querySelector("#view-ch6 .game-overlay.open");
   if(anyOverlay)return;
   if(!spC||spC.over||spC.quizActive)return;
@@ -2744,8 +2964,9 @@ function applySyncData(data){
     pools=pools.filter(function(p){return !(p.id&&p.id.indexOf("pool-")===0)});
     data.pools.forEach(function(p){if(p&&p.id&&p.id.indexOf("pool-")===0&&p.name&&p.questions)pools.push(p)});
     persistCustomPools();
-    var found=false;pools.forEach(function(p){if(p.id===activePoolId)found=true});
-    if(!found)activePoolId=pools[0].id;
+    var found=false,spFound=false;pools.forEach(function(p){if(p.id===activePoolId)found=true;if(p.id===spPoolId)spFound=true});
+    if(!found)activePoolId="starter-animals";
+    if(!spFound)spPoolId="starter-chords-cg";
     refreshPoolUI();
   }
   if(td)tdSyncHud();else if(document.getElementById("tdSlots"))tdRenderSlots();
@@ -2801,7 +3022,7 @@ function renderSyncUI(){
     if(note){note.style.display="none";note.textContent=""}
     var h2=document.createElement("h4");h2.textContent="Sync with code";area.appendChild(h2);
     var p=document.createElement("p");p.className="small";p.style.margin="0 0 8px";
-    p.textContent="One code syncs your tower-defense saves and custom pools across devices — like the task app.";
+    p.textContent="One code syncs your tower-defense saves and custom pools across devices — like your calendar code. Create one here, or open a code from another device.";
     area.appendChild(p);
     var row2=document.createElement("div");row2.className="row";
     var create=document.createElement("button");create.className="primary";create.textContent="Create save code";
