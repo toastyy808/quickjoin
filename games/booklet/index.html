@@ -236,8 +236,23 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
 }
 /* ---- Chapter 6 : Doomspire Climb — Spire-style overhaul ---- */
 #view-ch6.on{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
-.spire-shell{border-color:#3b2a4a;background:#14101f}
-.spire-arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;color:#f3ead8;padding:6px 8px 8px;background:#1a1426}
+/* Chapter 6 fills the whole screen edge to edge, like Tower Defense:
+   Home + resources + Save/Code across the top, fight in the middle,
+   controls spread along the bottom. */
+body.spire-mode{background:#14101f}
+body.spire-mode .wrap{max-width:none;padding:0;height:100dvh}
+#view-ch6.on{height:100dvh}
+.spire-shell{border:0;border-radius:0;box-shadow:none;padding:0;gap:0;background:#14101f}
+.sp-topbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:rgba(10,8,18,.94);color:#f3ead8;z-index:3}
+.sp-hud{flex:1;justify-content:center;margin:0}
+.sp-hud .stat{background:rgba(255,248,230,.12);border-color:rgba(232,201,106,.45);color:#f3ead8}
+.sp-save-btn{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.spire-shell .game-status{padding:5px 12px;background:rgba(10,8,18,.78);color:#f3ead8;text-align:center;max-height:none}
+#spMain{justify-content:center}
+.sp-toolbar{justify-content:space-between;gap:8px;padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,8,18,.94)}
+.sp-tool-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sp-toolbar button{padding:.5rem .8rem}
+.spire-arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:0;color:#f3ead8;padding:6px 10px 8px;background:#1a1426}
 .spire-arena[data-act="1"]{background:radial-gradient(120% 90% at 50% 0%,#3d5a3a 0%,#24382e 42%,#171423 100%)}
 .spire-arena[data-act="2"]{background:radial-gradient(120% 90% at 50% 0%,#4b2e6b 0%,#2e1e4a 45%,#171423 100%)}
 .spire-arena[data-act="3"]{background:radial-gradient(120% 90% at 50% 0%,#6b2323 0%,#3d1626 48%,#120e1a 100%)}
@@ -271,7 +286,7 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
 .fighter-plate .fname{font-weight:900;font-size:.76rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hpbar{height:9px;background:#0a0810;border:1px solid rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:3px 0 2px;position:relative}
 .hpbar i{display:block;height:100%;background:linear-gradient(90deg,#e23b2e,#ff7a4d);transition:width .35s ease}
-.hpbar.hero i{background:linear-gradient(90deg,#2fbf71,#8be26a)}
+.hpbar.hp-hero i{background:linear-gradient(90deg,#2fbf71,#8be26a)}
 .fighter-plate .fhp{font-size:.7rem;font-weight:800;line-height:1}
 .fstatus{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:3px;min-height:16px}
 .fstatus .st{font-size:.62rem;font-weight:900;background:#2b2140;border:1px solid #6b5a8f;border-radius:99px;padding:0 5px;line-height:1.5}
@@ -311,35 +326,49 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
 .spire-piles{position:relative;z-index:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;font-size:.74rem;font-weight:800}
 .spire-piles .pile{background:rgba(8,6,14,.8);border:1.5px solid rgba(232,201,106,.4);border-radius:999px;padding:.12rem .55rem}
 .potion-btn{background:#5d2f6e!important;border-color:#a06bb5!important;color:#fff!important}
-/* --- Spire map --- */
-#spMapPanel{width:min(760px,calc(100% - 12px))!important;max-height:calc(100% - 12px);display:none;flex-direction:column}
-#spMapPanel.open{display:flex}
-.spire-shell .game-status{color:#f3ead8}
-.spire-map-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.78rem;font-weight:800}
-#spMapBody{flex:1;min-height:0;display:flex}
-#spMapPanel .overlay-head h3{white-space:nowrap}
-.spire-map-viewport{flex:1;min-height:0;min-width:0;overflow:auto;border-radius:12px;border:2px solid #6d4c2f;background:linear-gradient(180deg,#efe3c2,#e2cfa0);position:relative;-webkit-overflow-scrolling:touch}
-.spire-map-viewport.act2{background:linear-gradient(180deg,#ddd0ee,#b9a3d6)}
-.spire-map-viewport.act3{background:linear-gradient(180deg,#eec9c2,#c99a92)}
-.spire-map-canvas{position:relative;width:640px;height:1000px;margin:0 auto}
+/* --- Spire map: the whole screen, nodes spread far apart --- */
+#spMapPanel{position:fixed;inset:0;width:auto;max-height:none;display:none;padding:0;border:0;border-radius:0;box-shadow:none;background:#e2cfa0;z-index:40;overflow:hidden}
+#spMapPanel.open{display:block}
+#spMapBody{position:absolute;inset:0}
+.spire-map-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.82rem;font-weight:800}
+.spire-map-viewport{position:absolute;inset:0;overflow:auto;border:0;border-radius:0;background:radial-gradient(90% 60% at 50% 0%,#f7ecc9 0%,transparent 60%),linear-gradient(180deg,#efe3c2,#e2cfa0);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.spire-map-viewport.act2{background:radial-gradient(90% 60% at 50% 0%,#efe6ff 0%,transparent 60%),linear-gradient(180deg,#ddd0ee,#b9a3d6)}
+.spire-map-viewport.act3{background:radial-gradient(90% 60% at 50% 0%,#ffe9e2 0%,transparent 60%),linear-gradient(180deg,#eec9c2,#c99a92)}
+.spire-map-canvas{position:relative;margin:0 auto}
 .spire-map-canvas svg.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.spire-map-canvas svg.paths path{fill:none;stroke:#6b5138;stroke-width:4;stroke-dasharray:9 7;stroke-linecap:round;opacity:.62}
-.spire-map-canvas svg.paths path.traveled{stroke:#2f6b3a;stroke-width:6;stroke-dasharray:none;opacity:.95}
-.spire-map-canvas svg.paths path.reachable{stroke:#b8860b;stroke-width:5;opacity:1}
-.map-node-btn{position:absolute;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #5c4630;background:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:2;box-shadow:0 3px 8px rgba(60,40,10,.35)}
-.map-node-btn .nico{width:30px;height:30px;line-height:0}.map-node-btn .nico svg{width:100%;height:100%}
-.map-node-btn .nlab{font-size:.56rem;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.02em;color:#4a351c}
-.map-node-btn.is-boss{width:78px;height:78px;border-color:#7a1f16;background:#ffe3dc}
-.map-node-btn.is-elite{width:68px;height:68px}
-.map-node-btn.is-elite{border-color:#4a2a6b;background:#efe6ff}
+.spire-map-canvas svg.paths path{fill:none;stroke:#6b5138;stroke-width:5;stroke-dasharray:10 8;stroke-linecap:round;opacity:.6}
+.spire-map-canvas svg.paths path.traveled{stroke:#2f6b3a;stroke-width:7;stroke-dasharray:none;opacity:.95}
+.spire-map-canvas svg.paths path.reachable{stroke:#b8860b;stroke-width:7;stroke-dasharray:none;opacity:1}
+.map-node-btn{position:absolute;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #5c4630;background:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;z-index:2;box-shadow:0 4px 12px rgba(60,40,10,.4)}
+.map-node-btn .nico{width:40px;height:40px;line-height:0}.map-node-btn .nico svg{width:100%;height:100%}
+.map-node-btn .nlab{font-size:.68rem;font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;color:#4a351c}
+.map-node-btn.is-boss{width:108px;height:108px;border-color:#7a1f16;background:#ffe3dc}
+.map-node-btn.is-boss .nico{width:50px;height:50px}
+.map-node-btn.is-elite{width:94px;height:94px;border-color:#4a2a6b;background:#efe6ff}
 .map-node-btn.done{opacity:.55;border-color:#2f6b3a}
-.map-node-btn.cur{border-color:#2f6b3a;box-shadow:0 0 0 4px rgba(47,107,58,.35),0 3px 8px rgba(60,40,10,.35)}
-.map-node-btn.avail{border-color:#e0aa3e;background:#fff3c4;animation:spNodePulse 1.4s ease-in-out infinite;cursor:pointer}
-@keyframes spNodePulse{0%,100%{box-shadow:0 0 0 0 rgba(224,170,62,.55)}50%{box-shadow:0 0 0 9px rgba(224,170,62,0)}}
+.map-node-btn.cur{border-color:#2f6b3a;box-shadow:0 0 0 5px rgba(47,107,58,.4),0 4px 12px rgba(60,40,10,.4);z-index:3}
+.map-node-btn.avail{border-color:#e0aa3e;background:#fff3c4;animation:spNodePulse 1.4s ease-in-out infinite;cursor:pointer;z-index:3}
+@keyframes spNodePulse{0%,100%{box-shadow:0 0 0 0 rgba(224,170,62,.6)}50%{box-shadow:0 0 0 13px rgba(224,170,62,0)}}
 .map-node-btn.dim{opacity:.38;filter:grayscale(.6)}
 .map-node-btn:disabled{cursor:default}
-.map-you{position:absolute;top:-11px;right:-11px;background:#2f6b3a;color:#fff;font-size:.55rem;font-weight:900;border-radius:99px;padding:1px 6px;border:2px solid #fff;z-index:3}
-.map-legend{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:.72rem;font-weight:700;margin-top:6px}
+.map-you{position:absolute;top:-12px;right:-12px;background:#2f6b3a;color:#fff;font-size:.6rem;font-weight:900;border-radius:99px;padding:1px 7px;border:2px solid #fff;z-index:3}
+/* Map controls spread around the edges, over the parchment */
+.sp-map-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 12px 30px;background:linear-gradient(180deg,rgba(20,16,31,.9),rgba(20,16,31,.72) 65%,transparent);color:#f3ead8;pointer-events:none}
+.sp-map-title h3{margin:0;font-size:1.3rem;line-height:1.15}
+.sp-map-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sp-map-top button,.sp-map-bottom button,.sp-map-bottom select{pointer-events:auto}
+.sp-map-bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:34px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(0deg,rgba(20,16,31,.92),rgba(20,16,31,.74) 65%,transparent);color:#f3ead8;pointer-events:none}
+.sp-map-pool{display:flex;align-items:center;gap:8px;flex:0 1 480px;min-width:0}
+.sp-map-pool label{margin:0;color:#f3ead8;white-space:nowrap}
+.sp-map-pool select{flex:1;min-width:0}
+.map-legend{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:center;text-align:center;font-size:.78rem;font-weight:700}
+.sp-map-foot-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sp-map-foot-actions .small{color:#e8ddc4;text-align:right;max-width:270px}
+/* Save/Code + deck panels open over the full-screen map */
+#spSavePanel{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);z-index:60;border:3px solid #6d4c2f;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#spDeckPanel{position:fixed;top:12px;right:12px;bottom:12px;z-index:55}
+.sp-sync{border-top:0;margin-top:0;padding-top:4px}
+@media(max-height:560px){.sp-map-hint,.map-legend{display:none}.sp-map-top{padding-bottom:18px}.sp-map-bottom{padding-top:18px}}
 .spire-relic{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:.2rem .5rem;font-size:.8rem;font-weight:700;margin:2px}
 .decklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:8px 0}
 #spPickPanel,#spDeckPanel,#spHelpPanel,#spTutorialPanel{border:3px solid #6d4c2f!important;box-shadow:0 14px 40px rgba(0,0,0,.5)!important}
@@ -354,7 +383,7 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
 .piano-wrap{text-align:center;margin:4px auto 8px;max-width:340px}
 .piano-wrap svg{width:100%;height:auto;display:block}
 .surge-next{display:block;width:100%;min-height:2.9rem;font-size:1rem;margin-top:6px}
-@media(max-width:560px){.play-card{width:102px;min-height:116px}.fighter{width:96px}.fighter-model{width:76px;height:92px}.stage-side{flex-basis:92px}.fighter-hero .fighter-model{width:84px;height:100px}.combat-stage{min-height:176px;padding-top:22px}.chord-answers{gap:8px}.chord-answers .opt{min-height:3.2rem;font-size:1.08rem;padding:.5rem .4rem}.piano-wrap{max-width:260px;margin-bottom:4px}.chord-play{min-height:2.7rem;margin:6px 0 2px}.chord-hint{margin:2px 0 4px}.chord-feedback{margin:6px 0 2px}.surge-next{min-height:2.6rem}#spMapDeckBtn{padding:.35rem .5rem;font-size:.85rem}#spMapPanel .overlay-head h3{font-size:.98rem}}
+@media(max-width:560px){.play-card{width:102px;min-height:116px}.fighter{width:96px}.fighter-model{width:76px;height:92px}.stage-side{flex-basis:92px}.fighter-hero .fighter-model{width:84px;height:100px}.combat-stage{min-height:176px;padding-top:22px}.chord-answers{gap:8px}.chord-answers .opt{min-height:3.2rem;font-size:1.08rem;padding:.5rem .4rem}.piano-wrap{max-width:260px;margin-bottom:4px}.chord-play{min-height:2.7rem;margin:6px 0 2px}.chord-hint{margin:2px 0 4px}.chord-feedback{margin:6px 0 2px}.surge-next{min-height:2.6rem}.sp-topbar{padding:6px 8px;gap:6px}.sp-hud{order:3;flex-basis:100%;justify-content:flex-start}.sp-hud .stat{font-size:.74rem;padding:.16rem .48rem}.sp-toolbar{justify-content:center;padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.sp-tool-group{justify-content:center}.sp-map-top{padding:8px 8px 24px}.sp-map-title h3{font-size:1.05rem}.sp-map-hint{display:none}.sp-map-actions{gap:5px}.sp-map-actions button{padding:.42rem .55rem;font-size:.84rem}.sp-map-bottom{flex-wrap:wrap;padding:26px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:7px}.sp-map-pool{flex:1 1 100%}.sp-map-pool label{font-size:.76rem}.map-legend{order:2;flex:1;justify-content:flex-start;font-size:.68rem;gap:2px 8px}.sp-map-foot-actions{order:3;flex-direction:row;align-items:center}#spMetaLine{display:none}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}.play-card:hover:not(:disabled){transform:none}.fighter-model,.map-node-btn.avail{animation:none!important}}
 </style>
 </head>
@@ -512,7 +541,7 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
         <div class="game-overlay" id="tdSavePanel" role="dialog" aria-label="Save game and save code">
           <div class="overlay-head"><h3>💾 Save game &amp; save code</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="tdSavePanel" aria-label="Close save menu">✕</button></div>
           <span class="small" id="tdSaveNote"></span>
-          <p class="small">Save in a slot on this device, or use a save code — like the calendar code — to carry your saves and question pools to another device. Saving is available between waves.</p>
+          <p class="small">Save in a slot on this device, or use a save code — like the calendar code — to carry your saves, Doomspire run, and question pools to another device. Saving is available between waves.</p>
           <div id="tdSlots"></div>
           <div class="td-sync" id="tdSyncArea"></div>
         </div>
@@ -605,7 +634,9 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
   <!-- ============ CH 6 : DOOMSPIRE CLIMB ============ -->
   <section class="view" id="view-ch6">
     <div class="game-shell spire-shell">
-      <div class="game-hud">
+      <div class="sp-topbar">
+        <button id="spHomeBtn">⌂ Home</button>
+        <div class="game-hud sp-hud">
         <span class="stat">❤️ <span id="spHp">75</span>/<span id="spMaxHp">75</span></span>
         <span class="stat">🪙 <span id="spGold">99</span></span>
         <span class="stat">🗼 Act <span id="spAct">1</span> · Floor <span id="spFloor">0</span></span>
@@ -614,6 +645,8 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
         <span class="stat">⭐ Score <span id="spScore">0</span></span>
         <span class="stat" id="spLevel">Spire Lv 0</span>
         <span class="stat" id="spPotions"></span>
+        </div>
+        <button class="sp-save-btn" id="spSaveBtn">💾 Save / Code</button>
       </div>
       <p class="game-status" id="spMsg">Welcome to the Doomspire.</p>
       <div class="spire-arena" id="spArena">
@@ -627,13 +660,30 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
           <div class="spire-hand" id="spHand"></div>
         </div>
 
-        <div class="game-overlay" id="spMapPanel" role="dialog" aria-label="Spire map">
-          <div class="overlay-head"><h3>🗺️ The Doomspire</h3><span class="spacer"></span><button id="spMapDeckBtn">🃏 Deck / Relics</button><button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button></div>
-          <div class="spire-map-head"><span id="spMapTitle">Act 1 — Floor 1/12</span><span>·</span><span>Dashed lines show where each room leads. Glowing rooms are your next step.</span></div>
-          <div class="row" style="margin:4px 0"><label for="spPoolSel" style="margin:0">Knowledge Surge pool</label><select id="spPoolSel" class="grow" aria-label="Knowledge Surge question pool"></select></div>
+        <div class="game-overlay sp-map-panel" id="spMapPanel" role="dialog" aria-label="Spire map">
           <div id="spMapBody"></div>
-          <div class="map-legend"><span>⚔️ Battle</span><span>💀 Elite</span><span>🔥 Rest</span><span>🛒 Shop</span><span>💰 Treasure</span><span>❓ Mystery</span><span>👑 Boss</span></div>
-          <div class="row" style="margin-top:8px"><button id="spAbandon">Abandon run</button><span class="small" id="spMetaLine"></span></div>
+          <div class="sp-map-top">
+            <div class="sp-map-title">
+              <h3>🗺️ The Doomspire</h3>
+              <div class="spire-map-head"><span id="spMapTitle">Act 1 — Floor 1/12</span><span class="sp-map-hint">· Dashed lines show where each room leads. Glowing rooms are your next step — scroll or drag to look around.</span></div>
+            </div>
+            <div class="sp-map-actions">
+              <button id="spMapDeckBtn">🃏 Deck / Relics</button>
+              <button class="sp-save-btn" id="spMapSaveBtn">💾 Save / Code</button>
+              <button class="overlay-close" data-close-overlay="spMapPanel" aria-label="Close map">✕</button>
+            </div>
+          </div>
+          <div class="sp-map-bottom">
+            <div class="sp-map-pool"><label for="spPoolSel">Knowledge Surge pool</label><select id="spPoolSel" aria-label="Knowledge Surge question pool"></select></div>
+            <div class="map-legend"><span>⚔️ Battle</span><span>💀 Elite</span><span>🔥 Rest</span><span>🛒 Shop</span><span>💰 Treasure</span><span>❓ Mystery</span><span>👑 Boss</span></div>
+            <div class="sp-map-foot-actions"><button id="spAbandon">Abandon run</button><span class="small" id="spMetaLine"></span></div>
+          </div>
+        </div>
+
+        <div class="game-overlay sp-save-panel" id="spSavePanel" role="dialog" aria-label="Save game and save code">
+          <div class="overlay-head"><h3>💾 Save game &amp; save code</h3><span class="spacer"></span><button class="overlay-close" data-close-overlay="spSavePanel" aria-label="Close save menu">✕</button></div>
+          <p class="small">Your Doomspire run saves automatically on this device as you climb. Use a save code — like the calendar code — to carry this run, your tower-defense saves, and your question pools to another device.</p>
+          <div class="td-sync sp-sync" id="spSyncArea"></div>
         </div>
 
         <div class="game-overlay" id="spDeckPanel" role="dialog" aria-label="Your deck" style="width:min(560px,calc(100% - 16px))">
@@ -656,6 +706,7 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
             <p><strong>Knowledge Surge:</strong> every battle starts with a question from your selected pool (2 for elites and bosses). The default pool is <strong>Chords: C or G</strong> — a chord plays and you name it: <strong>C chord</strong> (C–E–G) or <strong>G chord</strong> (G–B–D)? Tap Play chord to hear it again (key R), answer with the buttons or keys 1/2, and after answering the piano diagram shows the chord's notes. Change the Knowledge Surge pool on the map any time (picking a pool on the Home page changes it too). Correct = +1 energy on turn 1 and +1 Focus. Spend 3 Focus any time in combat to draw 2 cards. Wrong answers cost nothing.</p>
             <p><strong>Between fights:</strong> battles pay gold and offer 1 of 3 new cards (or skip). Elites drop relics. Rest sites heal 30% or upgrade a card (a + card is stronger). Shops sell cards, relics, and potions, and will remove a card for 75g. Treasure is free loot. Mystery events are choices with real tradeoffs.</p>
             <p><strong>Keys:</strong> 1–9 play a hand card, E or Enter ends the turn, Esc closes panels. Attacks that need a target: click the card (or press its number), then click the enemy's character model on the stage. On the map, follow the dashed lines — glowing nodes are the rooms you can enter next.</p>
+            <p><strong>Saving:</strong> your run saves automatically on this device as you climb. Tap <strong>💾 Save / Code</strong> (top of the screen or on the map) to create a save code — like the calendar code — and open it on another device to carry your run, tower-defense saves, and question pools with you.</p>
             <p><strong>Winning:</strong> beat the Act 3 boss to win the run and unlock Spire Level +1 — a harder climb with tougher enemies and better rewards, stacking as high as you can go.</p>
           </div>
         </div>
@@ -671,19 +722,25 @@ body.td-mode #tdCanvas{width:min(100%,calc(100vh*1.5));width:min(100%,calc(100dv
           <button class="primary" id="spTutStart">Start climbing →</button>
         </div>
       </div>
-      <div class="game-toolbar">
-        <button class="primary" id="spEndTurn">⏭️ End Turn (E)</button>
-        <button id="spMapBtn">🗺️ Map</button>
-        <button id="spDeckBtn">🃏 Deck</button>
-        <button id="spFocusBtn">🎯 Focus: draw (3)</button>
-        <button id="spHelpBtn">📖 Help</button>
-        <button id="spSoundBtn">🔊 Sound</button>
-        <button id="spNewRunBtn">↺ New run</button>
+      <div class="game-toolbar sp-toolbar">
+        <div class="sp-tool-group">
+          <button class="primary" id="spEndTurn">⏭️ End Turn (E)</button>
+          <button id="spMapBtn">🗺️ Map</button>
+        </div>
+        <div class="sp-tool-group">
+          <button id="spDeckBtn">🃏 Deck</button>
+          <button id="spFocusBtn">🎯 Focus: draw (3)</button>
+        </div>
+        <div class="sp-tool-group">
+          <button id="spHelpBtn">📖 Help</button>
+          <button id="spSoundBtn">🔊 Sound</button>
+          <button id="spNewRunBtn">↺ New run</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>The Booklet — six chapters, one question pool at a time. Pools and tower-defense saves stay on this device and sync across devices with a code. Doomspire runs save on this device too.</footer>
+  <footer>The Booklet — six chapters, one question pool at a time. Pools, tower-defense saves, and Doomspire runs stay on this device and sync across devices with a code.</footer>
 </div>
 
 <!-- Quiz modal (Quiz Gate + digging questions) -->
@@ -779,7 +836,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 /* ================= NAV ================= */
 function closeAllGameOverlays(){
   document.querySelectorAll(".game-overlay.open").forEach(function(el){el.classList.remove("open")});
-  document.querySelectorAll(".game-toolbar button.toggle-on,.mb-bottom button.toggle-on,.td-actions button.toggle-on").forEach(function(b){b.classList.remove("toggle-on")});
+  document.querySelectorAll(".game-toolbar button.toggle-on,.mb-bottom button.toggle-on,.td-actions button.toggle-on,.sp-map-actions button.toggle-on").forEach(function(b){b.classList.remove("toggle-on")});
 }
 function toggleGameOverlay(id,btn){
   var el=document.getElementById(id);if(!el)return;
@@ -796,10 +853,11 @@ function showView(v){
   var inGame=(v==="ch4"||v==="ch5"||v==="ch6");
   document.body.classList.toggle("game-mode",inGame);
   document.body.classList.toggle("td-mode",v==="ch4");
+  document.body.classList.toggle("spire-mode",v==="ch6");
   closeAllGameOverlays();
   document.getElementById("mainHeader").style.display=inGame?"none":"flex";
   document.querySelector("footer").style.display=inGame?"none":"";
-  document.getElementById("gameBar").classList.toggle("show",inGame&&v!=="ch4");
+  document.getElementById("gameBar").classList.toggle("show",inGame&&v!=="ch4"&&v!=="ch6");
   document.getElementById("gameBarTitle").textContent=v==="ch4"?"Chapter 4 · Tower Defense":(v==="ch5"?"Chapter 5 · Mine & Build Trivia":(v==="ch6"?"Chapter 6 · Doomspire Climb":""));
   if(v==="ch1")startQuiz("ch1","mc");
   if(v==="ch2")startQuiz("ch2","tf");
@@ -1986,8 +2044,10 @@ window.addEventListener("keydown",function(e){
 /* Deck-building roguelike: 3 acts x 12 floors, branching map, turn-based
    card combat, relics, potions, events, and Knowledge Surge questions
    drawn from the active booklet pool. Run saves use their own
-   localStorage keys and never touch the TD saves or save-code sync. */
+   localStorage keys and ride along in the shared save-code dataset
+   (see PERSISTENCE + SAVE CODES) as {doomspire:{run,meta}} strings. */
 var spUid=1,spRun=null,spC=null,spSoundOn=true,spAudio=null,spSurgeKeys=null;
+var pendingDoomspireSync=null,spMapViewportW=0;
 var spMeta={runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false};
 var spLogLines=[];
 /* --- SVG character models (inline, no external images) --- */
@@ -2250,11 +2310,16 @@ function spAvailableNodes(){
 }
 
 /* ---------- Run lifecycle & persistence (own keys, additive) ---------- */
-function spSaveRun(){try{if(spRun&&!spRun.over)localStorage.setItem("booklet-doomspire-run",JSON.stringify(spRun));else localStorage.removeItem("booklet-doomspire-run")}catch(e){}}
-function spSaveMeta(){try{localStorage.setItem("booklet-doomspire-meta",JSON.stringify(spMeta))}catch(e){}}
+function spSaveRun(){try{if(spRun&&!spRun.over)localStorage.setItem("booklet-doomspire-run",JSON.stringify(spRun));else localStorage.removeItem("booklet-doomspire-run")}catch(e){}if(typeof gameCode!=="undefined"&&gameCode&&!applyingSyncData)pushSync()}
+function spSaveMeta(){try{localStorage.setItem("booklet-doomspire-meta",JSON.stringify(spMeta))}catch(e){}if(typeof gameCode!=="undefined"&&gameCode&&!applyingSyncData)pushSync()}
 function spLoadMeta(){try{var r=localStorage.getItem("booklet-doomspire-meta");if(r){var m=JSON.parse(r);if(m)spMeta=Object.assign(spMeta,m)}}catch(e){}}
 function spLoadRun(){try{var r=localStorage.getItem("booklet-doomspire-run");if(!r)return null;var run=JSON.parse(r);if(!run||!run.deck||!run.map)return null;run.deck.forEach(function(cd){if(cd.uid>=spUid)spUid=cd.uid+1});return run}catch(e){return null}}
 function spNewRun(){
+  if(pendingDoomspireSync&&spMaybeApplyPendingDoomspire()&&spRun&&!spRun.over){
+    spOpenMap();
+    spMsg("A newer Doomspire run synced in from your save code — loaded it instead of starting over.");
+    return;
+  }
   var deck=[];
   for(var i=0;i<4;i++)deck.push(spMakeCard("strike"));
   for(var j=0;j<4;j++)deck.push(spMakeCard("defend"));
@@ -2263,7 +2328,7 @@ function spNewRun(){
   spC=null;spMeta.runs++;spSaveMeta();spSaveRun();
   spLogLines=[];spLog("A new climb begins at Spire Level "+spRun.spireLevel+".");
   spSyncSpire();spOpenMap();
-  spMsg("Run started! Tap a glowing node on the map to climb. Your run saves automatically on this device.");
+  spMsg("Run started! Tap a glowing node on the map to climb. Your run saves automatically on this device — tap Save / Code to carry it to another device.");
 }
 function spEndRun(won){
   spRun.over=true;spRun.won=won;
@@ -2286,14 +2351,19 @@ function spEndRun(won){
 function spEnter(){
   spLoadMeta();
   if(!spRun){var saved=spLoadRun();if(saved)spRun=saved}
+  spMaybeApplyPendingDoomspire();
   spSyncSpire();spRenderArena();
-  if(spRun&&!spRun.over&&!spC)spMsg("Run resumed — Act "+spRun.act+", "+spRun.hp+"/"+spRun.maxHp+" HP. Open the Map to keep climbing.");
-  if(!spRun&&!spMeta.tutorialSeen){spOpenOverlay("spTutorialPanel")}
-  else if(spRun&&!spC&&!spRun.over){/* stay on arena with prompt */}
+  if(spRun&&!spRun.over&&!spC){
+    spMsg("Run resumed — Act "+spRun.act+", "+spRun.hp+"/"+spRun.maxHp+" HP. Tap a glowing node to keep climbing.");
+    spOpenMap();
+    return;
+  }
+  if(!spRun&&!spMeta.tutorialSeen)spOpenOverlay("spTutorialPanel");
   if(!spRun)spMsg("No run in progress. Press New Run to start your climb!");
 }
 function spSyncSpire(){
-  if(!spRun){document.getElementById("spHp").textContent="—";document.getElementById("spPotions").textContent="";return}
+  if(!spRun){document.getElementById("spHp").textContent="—";var pot0=document.getElementById("spPotions");pot0.textContent="";pot0.style.display="none";return}
+  document.getElementById("spPotions").style.display="";
   document.getElementById("spHp").textContent=spRun.hp;
   document.getElementById("spMaxHp").textContent=spRun.maxHp;
   document.getElementById("spGold").textContent=spRun.gold;
@@ -2340,21 +2410,34 @@ function spCardButton(inst,cb,price){
 /* ---------- Map UI ---------- */
 function spOpenMap(){
   if(!spRun)return;
+  /* A synced run that arrived mid-battle loads here, at the map. */
+  if(pendingDoomspireSync&&spMaybeApplyPendingDoomspire()){
+    if(!spRun||spRun.over){spSyncSpire();spRenderArena();return}
+  }
   var title=document.getElementById("spMapTitle");if(title)title.textContent="Act "+spRun.act+" — Floor "+Math.min(12,spRun.floor+1)+"/12 · "+(spRun.act===1?"The Overgrowth":spRun.act===2?"The City": "The Beyond");
   var body=document.getElementById("spMapBody");body.innerHTML="";
   var avail=spAvailableNodes();
-  var W=640,H=1000,topY=70,rowGap=(H-140)/11;
-  function nodeXY(node){var floorNodes=spRun.map[node.floor];var n=floorNodes.length;var idx=floorNodes.indexOf(node);var spread=n===1?0:(n===2?260:400);var cx=W/2;var x=n===1?cx:cx-spread/2+(spread/(n-1))*idx;var y=topY+(11-node.floor)*rowGap;return{x:x,y:y}}
-  var traveled={};if(spRun.currentNodeId){var cn=spNodeById(spRun.currentNodeId);/* mark done->done links */}
+  /* The map canvas is sized to the screen: at least ~2 phone-widths wide
+     and ~2 screen-heights tall, so nodes sit far apart with big tap
+     targets and the map pans internally. It opens on your current floor. */
+  var vw=window.innerWidth||640,vh=window.innerHeight||800;
+  spMapViewportW=vw;
+  var W=Math.round(vw<=700?640:Math.max(720,Math.min(1240,vw*0.96)));
+  var H=Math.round(Math.max(1480,Math.min(1900,vh*1.9)));
+  var topPad=132,bottomPad=vw<=700?216:156,rowGap=(H-topPad-bottomPad)/11;
+  function nodeXY(node){var floorNodes=spRun.map[node.floor];var n=floorNodes.length;var idx=floorNodes.indexOf(node);var spread=n===1?0:(n===2?Math.min(W*0.52,Math.max(260,vw-116)):Math.min(W*0.76,Math.max(430,(vw-116)*1.7)));var cx=W/2;var x=n===1?cx:cx-spread/2+(spread/(n-1))*idx;var y=topPad+(11-node.floor)*rowGap;return{x:x,y:y}}
   var viewport=document.createElement("div");viewport.className="spire-map-viewport"+(spRun.act===2?" act2":spRun.act===3?" act3":"");
   var canvas=document.createElement("div");canvas.className="spire-map-canvas";
+  canvas.style.width=W+"px";canvas.style.height=H+"px";
   var svgNS="http://www.w3.org/2000/svg";var svg=document.createElementNS(svgNS,"svg");svg.setAttribute("class","paths");svg.setAttribute("viewBox","0 0 "+W+" "+H);
-  for(var f=0;f<11;f++){spRun.map[f].forEach(function(node){node.next.forEach(function(ni){var target=spRun.map[f+1][ni];if(!target)return;var a=nodeXY(node),b=nodeXY(target);var p=document.createElementNS(svgNS,"path");var my=(a.y+b.y)/2;p.setAttribute("d","M "+a.x+" "+a.y+" C "+a.x+" "+my+", "+b.x+" "+my+", "+b.x+" "+b.y);var isTrav=node.done&&target.done;var isReach=node.done&&avail.indexOf(target)>=0||(!spRun.currentNodeId&&node.floor===0&&avail.indexOf(target)>=0);if(isTrav)p.setAttribute("class","traveled");else if(avail.indexOf(target)>=0&&(node.done||!spRun.currentNodeId))p.setAttribute("class","reachable");svg.appendChild(p)})})}
+  for(var f=0;f<11;f++){spRun.map[f].forEach(function(node){node.next.forEach(function(ni){var target=spRun.map[f+1][ni];if(!target)return;var a=nodeXY(node),b=nodeXY(target);var p=document.createElementNS(svgNS,"path");var my=(a.y+b.y)/2;p.setAttribute("d","M "+a.x+" "+a.y+" C "+a.x+" "+my+", "+b.x+" "+my+", "+b.x+" "+b.y);var isTrav=node.done&&target.done;if(isTrav)p.setAttribute("class","traveled");else if(avail.indexOf(target)>=0&&(node.done||!spRun.currentNodeId))p.setAttribute("class","reachable");svg.appendChild(p)})})}
   canvas.appendChild(svg);
-  for(var f2=0;f2<12;f2++){spRun.map[f2].forEach(function(node){var pos=nodeXY(node);var b=document.createElement("button");b.className="map-node-btn"+(node.type==="boss"?" is-boss":"")+(node.type==="elite"?" is-elite":"");var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");if(!isAvail&&!isCur&&!node.done)b.classList.add("dim");b.style.left=pos.x+"px";b.style.top=pos.y+"px";b.title=NODE_NAME[node.type]+" — Floor "+(node.floor+1);b.setAttribute("aria-label",NODE_NAME[node.type]+" floor "+(node.floor+1));b.innerHTML="<span class='nico'>"+spNodeIconSVG(node.type)+"</span><span class='nlab'>"+NODE_NAME[node.type]+"</span>"+(isCur?"<span class='map-you'>YOU</span>":"");b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});canvas.appendChild(b)})}
+  for(var f2=0;f2<12;f2++){spRun.map[f2].forEach(function(node){var pos=nodeXY(node);var b=document.createElement("button");b.className="map-node-btn"+(node.type==="boss"?" is-boss":"")+(node.type==="elite"?" is-elite":"");var isAvail=avail.indexOf(node)>=0,isCur=spRun.currentNodeId===node.id;if(isCur)b.classList.add("cur");if(isAvail)b.classList.add("avail");if(node.done)b.classList.add("done");if(!isAvail&&!isCur&&!node.done)b.classList.add("dim");b.style.left=pos.x+"px";b.style.top=pos.y+"px";b.title=NODE_NAME[node.type]+" — Floor "+(node.floor+1);b.setAttribute("aria-label",NODE_NAME[node.type]+" floor "+(node.floor+1)+(isAvail?", available":""));b.innerHTML="<span class='nico'>"+spNodeIconSVG(node.type)+"</span><span class='nlab'>"+NODE_NAME[node.type]+"</span>"+(isCur?"<span class='map-you'>YOU</span>":"");b.disabled=!isAvail||(spC&&!spC.over)||spRun.over;b.addEventListener("click",function(){spCloseOverlay("spMapPanel");spEnterNode(node)});canvas.appendChild(b)})}
   viewport.appendChild(canvas);body.appendChild(viewport);
-  spSyncSpire();spOpenOverlay("spMapPanel");
-  setTimeout(function(){var focus=viewport.querySelectorAll(".map-node-btn.cur,.map-node-btn.avail");if(!focus.length)focus=viewport.querySelectorAll(".map-node-btn.avail");if(focus.length){var ax=0,ay=0;focus.forEach(function(el){ax+=el.offsetLeft;ay+=el.offsetTop});ax/=focus.length;ay/=focus.length;viewport.scrollTop=Math.max(0,ay-viewport.clientHeight*0.55);viewport.scrollLeft=Math.max(0,ax-viewport.clientWidth/2)}},30);
+  spSyncSpire();spRenderArena();
+  /* Open over whatever is beneath (arena, or the save panel stays on top) */
+  document.getElementById("spMapPanel").classList.add("open");
+  setTimeout(function(){var focus=viewport.querySelectorAll(".map-node-btn.cur,.map-node-btn.avail");if(focus.length){var ax=0,ay=0;focus.forEach(function(el){ax+=el.offsetLeft;ay+=el.offsetTop});ax/=focus.length;ay/=focus.length;viewport.scrollTop=Math.max(0,ay-viewport.clientHeight*0.52);viewport.scrollLeft=Math.max(0,ax-viewport.clientWidth/2)}},30);
 }
 function spCompleteNode(node){
   node.done=true;spRun.currentNodeId=node.id;spRun.floor=node.floor+1;spRun.stats.floors++;spRun.score+=5;
@@ -2568,7 +2651,7 @@ function spRenderArena(){
   /* Hero fighter */
   var hero=document.createElement("div");hero.className="fighter fighter-hero"+(c.heroHit?" hitflash":"")+(c.heroLunge?" lunge-r":"")+(c.block>0?" shielded":"");
   var heroSt=[];if(c.playerStatus.might)heroSt.push("<span class='st'>💪 Might "+c.playerStatus.might+"</span>");if(c.playerStatus.frail)heroSt.push("<span class='st'>🌀 Frail "+c.playerStatus.frail+"</span>");if(c.playerStatus.exposed)heroSt.push("<span class='st'>👁 Exposed "+c.playerStatus.exposed+"</span>");if(c.playerStatus.venom)heroSt.push("<span class='st venom'>☠ Venom "+c.playerStatus.venom+"</span>");if(c.block)heroSt.push("<span class='st blockst'>🛡 Block "+c.block+"</span>");
-  hero.innerHTML="<div class='fighter-model'>"+spHeroSVG()+"<span class='shield-flare'></span>"+(c.heroDmg?"<span class='float-dmg'>-"+c.heroDmg+"</span>":"")+"</div><div class='fighter-shadow'></div><div class='fighter-plate'><div class='fname'>Knight Scholar</div><div class='hpbar hero'><i style='width:"+Math.max(0,100*spRun.hp/spRun.maxHp)+"%'></i></div><div class='fhp'>❤️ "+Math.max(0,spRun.hp)+"/"+spRun.maxHp+(c.block?" · 🛡️ "+c.block:"")+"</div><div class='fstatus'>"+heroSt.join("")+"</div></div>";
+  hero.innerHTML="<div class='fighter-model'>"+spHeroSVG()+"<span class='shield-flare'></span>"+(c.heroDmg?"<span class='float-dmg'>-"+c.heroDmg+"</span>":"")+"</div><div class='fighter-shadow'></div><div class='fighter-plate'><div class='fname'>Knight Scholar</div><div class='hpbar hp-hero'><i style='width:"+Math.max(0,100*spRun.hp/spRun.maxHp)+"%'></i></div><div class='fhp'>❤️ "+Math.max(0,spRun.hp)+"/"+spRun.maxHp+(c.block?" · 🛡️ "+c.block:"")+"</div><div class='fstatus'>"+heroSt.join("")+"</div></div>";
   stage.appendChild(hero);
   var vs=document.createElement("div");vs.className="stage-vs";vs.textContent="VS";stage.appendChild(vs);
   var foes=document.createElement("div");foes.className="stage-foes";
@@ -2880,9 +2963,26 @@ function spRenderDeck(){
     var b=spCardButton(inst,function(){});b.style.cursor="default";list.appendChild(b);
   });
 }
-document.getElementById("spMapBtn").addEventListener("click",function(){if(spRun&&!spC)spOpenMap();else if(spC)spMsg("Finish this fight first — the map waits.");this.blur()});
+function spOpenSavePanel(){
+  spMaybeApplyPendingDoomspire();
+  renderSyncUI();
+  document.getElementById("spSavePanel").classList.add("open");
+}
+document.getElementById("spHomeBtn").addEventListener("click",function(){showView("home")});
+document.getElementById("spSaveBtn").addEventListener("click",function(){spOpenSavePanel();this.blur()});
+document.getElementById("spMapSaveBtn").addEventListener("click",function(){spOpenSavePanel();this.blur()});
+document.getElementById("spMapBtn").addEventListener("click",function(){if(spRun&&!spC)spOpenMap();else if(spC)spMsg("Finish this fight first — the map waits.");else spMsg("Start a new run first — the map appears when your climb begins.");this.blur()});
+var spResizeTimer=null;
+window.addEventListener("resize",function(){
+  if(currentView!=="ch6")return;
+  var panel=document.getElementById("spMapPanel");
+  if(!panel||!panel.classList.contains("open")||!spRun)return;
+  if(Math.abs((window.innerWidth||0)-spMapViewportW)<60)return;
+  clearTimeout(spResizeTimer);
+  spResizeTimer=setTimeout(function(){if(document.getElementById("spMapPanel").classList.contains("open"))spOpenMap()},250);
+});
 document.getElementById("spDeckBtn").addEventListener("click",function(){spRenderDeck();toggleGameOverlay("spDeckPanel",this);this.blur()});
-var spMapDeckBtnEl=document.getElementById("spMapDeckBtn");if(spMapDeckBtnEl)spMapDeckBtnEl.addEventListener("click",function(){spRenderDeck();spOpenOverlay("spDeckPanel");this.blur()});
+var spMapDeckBtnEl=document.getElementById("spMapDeckBtn");if(spMapDeckBtnEl)spMapDeckBtnEl.addEventListener("click",function(){spRenderDeck();document.getElementById("spDeckPanel").classList.add("open");this.blur()});
 document.getElementById("spHelpBtn").addEventListener("click",function(){toggleGameOverlay("spHelpPanel",this);this.blur()});
 document.getElementById("spEndTurn").addEventListener("click",function(){spEndTurn();this.blur()});
 document.getElementById("spFocusBtn").addEventListener("click",function(){
@@ -2905,7 +3005,12 @@ window.addEventListener("keydown",function(e){
   if(currentView!=="ch6")return;
   if(document.getElementById("quizModal").classList.contains("on"))return;
   if(e.key===" "){e.preventDefault();return}
-  if(e.key==="Escape"){spSurgeKeys=null;closeAllGameOverlays();if(spC)spC.pending=-1;spRenderArena();return}
+  if(e.key==="Escape"){
+    var spSave=document.getElementById("spSavePanel"),spDeck=document.getElementById("spDeckPanel");
+    if(spSave&&spSave.classList.contains("open")){spSave.classList.remove("open");return}
+    if(spDeck&&spDeck.classList.contains("open")&&document.getElementById("spMapPanel").classList.contains("open")){spDeck.classList.remove("open");return}
+    spSurgeKeys=null;closeAllGameOverlays();if(spC)spC.pending=-1;spRenderArena();return;
+  }
   var tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
   /* Knowledge Surge keys work while its panel is open: 1/2 (or 1-4) answer,
@@ -2927,8 +3032,12 @@ spLoadMeta();
 /* Layer 1: localStorage, so saves and custom pools survive a reload on
    this device with no code at all. Layer 2: an optional save code syncs
    the same data across devices via /api/game-saves (QuickJoin site only);
-   every API failure leaves the local layer untouched. */
+   every API failure leaves the local layer untouched. The synced dataset
+   is {tdSaves, pools, doomspire:{run,meta}} where run/meta are the exact
+   localStorage JSON strings for the Doomspire keys (or null when absent).
+   Older payloads without `doomspire` never touch the local Doomspire run. */
 var gameCode=null,gameVersion=0,syncPollTimer=null,syncStatusText="",syncMsgText="";
+var applyingSyncData=false,pushInFlight=false,pushQueued=false;
 function persistTdSaves(){try{localStorage.setItem("booklet-td-saves",JSON.stringify(tdSaves))}catch(e){}}
 function loadTdSaves(){
   try{
@@ -2953,7 +3062,95 @@ function loadCustomPools(){
     });
   }catch(e){}
 }
-function getSyncData(){return{tdSaves:[tdSaves[0]||null,tdSaves[1]||null,tdSaves[2]||null],pools:customPoolsOnly()}}
+function doomspireSyncStrings(){
+  var run=null,meta=null;
+  try{run=localStorage.getItem("booklet-doomspire-run")}catch(e){}
+  try{meta=localStorage.getItem("booklet-doomspire-meta")}catch(e){}
+  return{run:run||null,meta:meta||null};
+}
+function getSyncData(){
+  return{tdSaves:[tdSaves[0]||null,tdSaves[1]||null,tdSaves[2]||null],pools:customPoolsOnly(),doomspire:doomspireSyncStrings()};
+}
+function parseDoomspireRun(str){
+  if(!str||typeof str!=="string")return null;
+  try{
+    var run=JSON.parse(str);
+    if(!run||!run.deck||typeof run.deck.length!=="number"||!run.map||typeof run.map.length!=="number")return null;
+    run.deck.forEach(function(cd){if(cd&&cd.uid>=spUid)spUid=cd.uid+1});
+    return run;
+  }catch(e){return null}
+}
+function spDoomspireApplySafe(){
+  /* Never swap the run out from under a fight or a choice panel
+     (shop / rest / event / reward / Knowledge Surge). The map and the
+     arena are safe screens. */
+  var pick=document.getElementById("spPickPanel");
+  return (!spC||spC.over)&&!(pick&&pick.classList.contains("open"));
+}
+function applyDoomspireSync(ds){
+  var mapPanel=document.getElementById("spMapPanel");
+  var mapWasOpen=!!(mapPanel&&mapPanel.classList.contains("open"));
+  applyingSyncData=true;
+  try{
+    if(Object.prototype.hasOwnProperty.call(ds,"meta")){
+      if(ds.meta){
+        try{
+          var m=JSON.parse(ds.meta);
+          if(m&&typeof m==="object"){spMeta=Object.assign({runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false},m);localStorage.setItem("booklet-doomspire-meta",ds.meta)}
+        }catch(e){}
+      }else{
+        spMeta={runs:0,wins:0,spireLevel:0,bestAct:1,tutorialSeen:false};
+        try{localStorage.removeItem("booklet-doomspire-meta")}catch(e){}
+      }
+    }
+    if(Object.prototype.hasOwnProperty.call(ds,"run")){
+      if(ds.run){
+        var run=parseDoomspireRun(ds.run);
+        if(run){spRun=run;spC=null;try{localStorage.setItem("booklet-doomspire-run",ds.run)}catch(e){}}
+      }else{
+        spRun=null;spC=null;
+        try{localStorage.removeItem("booklet-doomspire-run")}catch(e){}
+      }
+    }
+  }finally{applyingSyncData=false}
+  spSyncSpire();spRenderArena();
+  var deckPanel=document.getElementById("spDeckPanel");
+  if(deckPanel&&deckPanel.classList.contains("open"))spRenderDeck();
+  if(mapWasOpen){
+    if(spRun&&!spRun.over)spOpenMap();
+    else mapPanel.classList.remove("open");
+  }
+}
+function queueOrApplyDoomspire(ds){
+  if(!ds||typeof ds!=="object")return;
+  var local=doomspireSyncStrings();
+  var hasRun=Object.prototype.hasOwnProperty.call(ds,"run");
+  var hasMeta=Object.prototype.hasOwnProperty.call(ds,"meta");
+  var runSame=!hasRun||(ds.run||null)===local.run;
+  var metaSame=!hasMeta||(ds.meta||null)===local.meta;
+  if(runSame&&metaSame){pendingDoomspireSync=null;return}
+  /* Keep only well-formed values: a damaged run/meta string is ignored
+     rather than erasing the local one. Explicit null means "no run /
+     no meta in the synced dataset" and does clear the local copy. */
+  var clean={};
+  if(hasMeta){
+    if(!ds.meta)clean.meta=null;
+    else if(typeof ds.meta==="string"){try{var mm=JSON.parse(ds.meta);if(mm&&typeof mm==="object")clean.meta=ds.meta}catch(e){}}
+  }
+  if(hasRun){
+    if(!ds.run)clean.run=null;
+    else{var parsed=parseDoomspireRun(ds.run);if(parsed)clean.run=parsed.over?null:ds.run}
+  }
+  if(!Object.prototype.hasOwnProperty.call(clean,"run")&&!Object.prototype.hasOwnProperty.call(clean,"meta"))return;
+  if(spDoomspireApplySafe()){pendingDoomspireSync=null;applyDoomspireSync(clean)}
+  else pendingDoomspireSync=clean;
+}
+function spMaybeApplyPendingDoomspire(){
+  if(!pendingDoomspireSync||!spDoomspireApplySafe())return false;
+  var ds=pendingDoomspireSync;pendingDoomspireSync=null;
+  applyDoomspireSync(ds);
+  return true;
+}
 function applySyncData(data){
   if(!data)return;
   if(data.tdSaves&&typeof data.tdSaves.length==="number"){
@@ -2969,8 +3166,14 @@ function applySyncData(data){
     if(!spFound)spPoolId="starter-chords-cg";
     refreshPoolUI();
   }
+  /* Backward compatibility: a payload from before Doomspire sync has no
+     `doomspire` key — leave the local run exactly as it is, then push
+     once so the code's dataset gains the Doomspire run/meta. */
+  var hasDoomspire=Object.prototype.hasOwnProperty.call(data,"doomspire")&&data.doomspire&&typeof data.doomspire==="object";
+  if(hasDoomspire)queueOrApplyDoomspire(data.doomspire);
   if(td)tdSyncHud();else if(document.getElementById("tdSlots"))tdRenderSlots();
   renderSyncUI();
+  if(!hasDoomspire&&gameCode)pushSync();
 }
 function normalizeGameCode(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function formatGameCode(raw){
@@ -2979,30 +3182,26 @@ function formatGameCode(raw){
   return n.slice(0,4)+"-"+n.slice(4,8)+"-"+n.slice(8,12)+"-"+n.slice(12,16)+"-"+n.slice(16,20);
 }
 function setSyncStatus(t){
+  if(t==="Synced"&&pendingDoomspireSync)t="Synced — a newer Doomspire run will load when you reach the map";
   syncStatusText=t;
-  var el=document.getElementById("tdSyncStatus");
-  if(el)el.textContent=t;
+  ["tdSyncStatus","spSyncStatus"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=t});
 }
 function setSyncMsg(t){
   syncMsgText=t;
-  var el=document.getElementById("tdSyncMsg");
-  if(el)el.textContent=t;
+  ["tdSyncMsg","spSyncMsg"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=t});
 }
-function renderSyncUI(){
-  var area=document.getElementById("tdSyncArea");
+function renderSyncArea(area,prefix,blurb){
   if(!area)return;
   area.innerHTML="";
-  var note=document.getElementById("poolSyncNote");
   if(gameCode){
-    if(note){note.style.display="block";note.textContent="Your pools sync with save code "+formatGameCode(gameCode)+"."}
     var h=document.createElement("h4");h.textContent="Sync with code";area.appendChild(h);
     var row=document.createElement("div");row.className="row";
     var lab=document.createElement("span");lab.innerHTML="Your save code: <span class='code-display'>"+esc(formatGameCode(gameCode))+"</span>";
     row.appendChild(lab);
-    var bc=document.createElement("button");bc.textContent="Copy";
+    var bc=document.createElement("button");bc.textContent="Copy code";
     bc.addEventListener("click",function(){
       var txt=formatGameCode(gameCode);
-      function done(){bc.textContent="Copied!";setTimeout(function(){bc.textContent="Copy"},1500)}
+      function done(){bc.textContent="Copied!";setTimeout(function(){bc.textContent="Copy code"},1500)}
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
       else{
         var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
@@ -3016,27 +3215,35 @@ function renderSyncUI(){
     bs.addEventListener("click",function(){stopSyncing();bs.blur()});
     row.appendChild(bs);
     area.appendChild(row);
-    var st=document.createElement("p");st.className="small";st.id="tdSyncStatus";st.textContent=syncStatusText||"Synced";
+    var st=document.createElement("p");st.className="small";st.id=prefix+"SyncStatus";st.textContent=syncStatusText||"Synced";
     area.appendChild(st);
   }else{
-    if(note){note.style.display="none";note.textContent=""}
     var h2=document.createElement("h4");h2.textContent="Sync with code";area.appendChild(h2);
     var p=document.createElement("p");p.className="small";p.style.margin="0 0 8px";
-    p.textContent="One code syncs your tower-defense saves and custom pools across devices — like your calendar code. Create one here, or open a code from another device.";
+    p.textContent=blurb;
     area.appendChild(p);
     var row2=document.createElement("div");row2.className="row";
     var create=document.createElement("button");create.className="primary";create.textContent="Create save code";
     create.addEventListener("click",function(){createGameCode();create.blur()});
     row2.appendChild(create);
-    var inp=document.createElement("input");inp.id="tdCodeInput";inp.placeholder="XXXX-XXXX-XXXX-XXXX-XXXX";inp.setAttribute("aria-label","Save code");inp.autocomplete="off";inp.spellcheck=false;
+    var inp=document.createElement("input");inp.id=prefix+"CodeInput";inp.placeholder="XXXX-XXXX-XXXX-XXXX-XXXX";inp.setAttribute("aria-label","Save code");inp.autocomplete="off";inp.spellcheck=false;
     row2.appendChild(inp);
     var open=document.createElement("button");open.textContent="Open with code";
     open.addEventListener("click",function(){openGameCode(inp.value);open.blur()});
     row2.appendChild(open);
     area.appendChild(row2);
-    var m=document.createElement("p");m.className="small";m.id="tdSyncMsg";m.textContent=syncMsgText;
+    var m=document.createElement("p");m.className="small";m.id=prefix+"SyncMsg";m.textContent=syncMsgText;
     area.appendChild(m);
   }
+}
+function renderSyncUI(){
+  var note=document.getElementById("poolSyncNote");
+  if(note){
+    if(gameCode){note.style.display="block";note.textContent="Your pools sync with save code "+formatGameCode(gameCode)+"."}
+    else{note.style.display="none";note.textContent=""}
+  }
+  renderSyncArea(document.getElementById("tdSyncArea"),"td","One code syncs your tower-defense saves, Doomspire run, and custom pools across devices — like your calendar code. Create one here, or open a code from another device.");
+  renderSyncArea(document.getElementById("spSyncArea"),"sp","One code syncs your Doomspire run, tower-defense saves, and custom pools across devices — like your calendar code. Create one here, or open a code from another device.");
 }
 function activateGameCode(code,version){
   gameCode=normalizeGameCode(code);
@@ -3047,7 +3254,7 @@ function activateGameCode(code,version){
   renderSyncUI();
 }
 function stopSyncing(){
-  gameCode=null;gameVersion=0;syncStatusText="";syncMsgText="";
+  gameCode=null;gameVersion=0;syncStatusText="";syncMsgText="";pushQueued=false;pendingDoomspireSync=null;
   try{localStorage.removeItem("booklet-game-code")}catch(e){}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   stopSyncPolling();
@@ -3073,7 +3280,15 @@ function pullSync(){
 }
 function pushSync(){
   if(!gameCode)return;
+  if(pushInFlight){pushQueued=true;return}
+  pushInFlight=true;
   var localData=getSyncData();
+  if(pendingDoomspireSync){
+    /* A newer Doomspire run is waiting for a safe screen — don't let a
+       mid-battle autosave push the older local run over it on the server. */
+    if(Object.prototype.hasOwnProperty.call(pendingDoomspireSync,"run"))localData.doomspire.run=pendingDoomspireSync.run;
+    if(Object.prototype.hasOwnProperty.call(pendingDoomspireSync,"meta"))localData.doomspire.meta=pendingDoomspireSync.meta;
+  }
   setSyncStatus("Syncing…");
   fetch("/api/game-saves",{method:"POST",headers:{"Content-Type":"application/json","x-game-code":gameCode},body:JSON.stringify({action:"save",data:localData,version:gameVersion})})
     .then(function(res){
@@ -3092,7 +3307,11 @@ function pushSync(){
       if(!res.ok)throw new Error("push failed");
       return res.json().then(function(json){if(json&&typeof json.version==="number")gameVersion=json.version;setSyncStatus("Synced")});
     })
-    .catch(function(){setSyncStatus("Couldn't reach the server — your saves are still stored on this device")});
+    .catch(function(){setSyncStatus("Couldn't reach the server — your saves are still stored on this device")})
+    .then(function(){
+      pushInFlight=false;
+      if(pushQueued){pushQueued=false;if(gameCode)pushSync()}
+    });
 }
 function createGameCode(){
   setSyncMsg("Creating your code…");

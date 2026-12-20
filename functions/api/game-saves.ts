@@ -1,9 +1,11 @@
 // Shared game data for the Booklet Games on QuickJoin: tower-defense save
-// slots + custom question pools, keyed by a 20-character code, exactly like
-// the task app's lists (/api/lists). One code = one shared game dataset.
-// The D1 table is created lazily on first use so no dashboard step is needed.
+// slots, custom question pools, and Doomspire run/meta, keyed by a
+// 20-character code, exactly like the task app's lists (/api/lists).
+// One code = one shared game dataset. The D1 table is created lazily on
+// first use so no dashboard step is needed.
 type GameSlot = { data: string; wave: number; gold: number; lives: number; when: string };
-type GameData = { tdSaves: (GameSlot | null)[]; pools: any[] };
+type DoomspireData = { run: string | null; meta: string | null };
+type GameData = { tdSaves: (GameSlot | null)[]; pools: any[]; doomspire?: DoomspireData };
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
 async function digest(s: string) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), x => x.toString(16).padStart(2, '0')).join('') }
@@ -24,8 +26,16 @@ function validSlot(s: any): s is GameSlot {
 function validPool(p: any): boolean {
   return p && typeof p === 'object' && typeof p.id === 'string' && p.id.length > 0 && p.id.length <= 80 && typeof p.name === 'string' && p.name.trim().length > 0 && p.name.length <= 100 && Array.isArray(p.questions) && p.questions.length <= 200 && p.questions.every(validQuestion);
 }
+function validStoredJson(v: any): boolean {
+  if (v === null) return true;
+  if (typeof v !== 'string' || v.length > 150000) return false;
+  try { const parsed = JSON.parse(v); return parsed !== null && typeof parsed === 'object'; } catch { return false; }
+}
+function validDoomspire(d: any): boolean {
+  return d === undefined || (d && typeof d === 'object' && validStoredJson(d.run) && validStoredJson(d.meta));
+}
 function validData(d: any): d is GameData {
-  return d && typeof d === 'object' && Array.isArray(d.tdSaves) && d.tdSaves.length <= 3 && d.tdSaves.every(validSlot) && Array.isArray(d.pools) && d.pools.length <= 50 && d.pools.every(validPool) && new Set(d.pools.map((p: any) => p.id)).size === d.pools.length;
+  return d && typeof d === 'object' && Array.isArray(d.tdSaves) && d.tdSaves.length <= 3 && d.tdSaves.every(validSlot) && Array.isArray(d.pools) && d.pools.length <= 50 && d.pools.every(validPool) && new Set(d.pools.map((p: any) => p.id)).size === d.pools.length && validDoomspire(d.doomspire);
 }
 export async function handleGameSaves(req: Request, db: D1Database): Promise<Response> {
   try {
@@ -33,7 +43,7 @@ export async function handleGameSaves(req: Request, db: D1Database): Promise<Res
     if (req.method !== 'GET' && req.method !== 'POST') return reply({ error: 'Method not allowed.' }, 405);
     const origin = req.headers.get('origin'); if (origin && origin !== new URL(req.url).origin) return reply({ error: 'Request not allowed.' }, 403);
     if (req.method === 'POST' && !req.headers.get('content-type')?.includes('application/json')) return reply({ error: 'JSON required.' }, 415);
-    let body: any = {}; if (req.method === 'POST') { const raw = await req.text(); if (raw.length > 400000) return reply({ error: 'Game data too large.' }, 413); try { body = JSON.parse(raw); } catch { return reply({ error: 'Invalid request.' }, 400); } }
+    let body: any = {}; if (req.method === 'POST') { const raw = await req.text(); if (raw.length > 800000) return reply({ error: 'Game data too large.' }, 413); try { body = JSON.parse(raw); } catch { return reply({ error: 'Invalid request.' }, 400); } }
     await db.prepare('CREATE TABLE IF NOT EXISTS game_saves (code_hash TEXT PRIMARY KEY, data TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0)').run();
     const ip = req.headers.get('cf-connecting-ip') || 'local'; const now = Date.now(); const create = req.method === 'POST' && body.action === 'create';
     const window = create ? 86400000 : 60000; const bucket = await digest(`${ip}:${Math.floor(now / window)}:${create ? 'create' : 'access'}`);
